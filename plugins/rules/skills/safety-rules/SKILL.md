@@ -26,7 +26,7 @@ description: AI로 만든 웹앱 최소 안전 규칙(daewoong-coding-guide.md)�
 | 규칙 원문 | `https://daewoong-axtf.github.io/ax-kit/<path>` (예: `guides/safety-rules/1.3.0.md`) |
 | 변경 기록 | `https://raw.githubusercontent.com/daewoong-axtf/ax-kit/main/rules/safety-rules/CHANGELOG.md` |
 | 프로젝트의 규칙 파일 | 프로젝트 맨 위 폴더의 `daewoong-coding-guide.md` |
-| 프로젝트의 진입 파일 | 프로젝트 맨 위 폴더의 `CLAUDE.md` · `AGENTS.md` |
+| 프로젝트의 진입 파일 | 프로젝트 맨 위 폴더의 `CLAUDE.md` · `AGENTS.md` · `GEMINI.md` |
 
 프로젝트 맨 위 폴더는 `git rev-parse --show-toplevel`이 알려 주는 폴더다. git 저장소가 아니면 지금 폴더다. 프론트엔드와 백엔드가 한 저장소에 있어도 규칙 파일은 맨 위에 하나만 둔다.
 
@@ -40,7 +40,7 @@ description: AI로 만든 웹앱 최소 안전 규칙(daewoong-coding-guide.md)�
 
 2. **프로젝트에 지금 있는 버전을 읽는다.** 맨 위 폴더에서 아래를 차례로 본다.
    - `daewoong-coding-guide.md`가 있으면 그 첫 줄의 버전이 지금 버전이다.
-   - 없는데 `CLAUDE.md`나 `AGENTS.md`의 첫 줄이 규칙 파일 모양이면 **옛 방식**이다. 규칙 원문의 이름을 바꿔 진입 파일로 쓴 것이다. 그 첫 줄의 버전이 지금 버전이다.
+   - 없는데 `CLAUDE.md` · `AGENTS.md` · `GEMINI.md` 중 하나의 첫 줄이 규칙 파일 모양이면 **옛 방식**이다. 규칙 원문의 이름을 바꿔 진입 파일로 쓴 것이다. 그 첫 줄의 버전이 지금 버전이다.
    - 둘 다 아니면 처음 넣는 것이다.
 
 3. **같은 버전이면 멈춘다.** 지금 버전이 넣을 버전과 같고 옛 방식이 아니며 진입 파일이 이미 규칙 파일을 가리키면(6번) "이미 <버전>이다"라고 알리고 멈춘다. 아무것도 받지 않는다. 지금 버전이 넣을 버전보다 높으면 내리는 것이 맞는지 사용자에게 묻는다.
@@ -65,7 +65,7 @@ description: AI로 만든 웹앱 최소 안전 규칙(daewoong-coding-guide.md)�
    @daewoong-coding-guide.md
    ```
 
-   - 어느 파일에 넣는가: `CLAUDE.md`와 `AGENTS.md` 중 프로젝트에 있는 것 모두. 한쪽이 다른 쪽을 불러오면(`@AGENTS.md` 줄이 있거나 심볼릭 링크) 불러오는 대상에만 넣는다. 불러오는 쪽에 다른 내용이 더 있어도 같다. 둘 다 없으면 `CLAUDE.md`를 만들어 넣는다. Claude Code가 아닌 도구에서 이 스킬을 따르고 있으면 `AGENTS.md`를 만든다.
+   - 어느 파일에 넣는가: `CLAUDE.md` · `AGENTS.md` · `GEMINI.md` 중 프로젝트에 있는 것 모두. 한 파일이 다른 파일을 불러오면(`@AGENTS.md` 줄이 있거나 심볼릭 링크) 불러오는 대상에만 넣는다. 불러오는 쪽에 다른 내용이 더 있어도 같다. 셋 다 없으면 지금 이 스킬을 따르고 있는 도구의 진입 파일을 만들어 넣는다 — Claude Code는 `CLAUDE.md`, Gemini CLI는 `GEMINI.md`, 그 밖의 도구(Codex · Cursor 등)는 `AGENTS.md`. Gemini CLI도 `@` 줄로 파일을 불러오므로 블록은 어느 파일에나 같다.
    - 어디에 넣는가: 파일 첫 줄이 `# `로 시작하는 제목이면 그 바로 아래, 아니면 맨 위. 블록 앞뒤는 빈 줄 하나로 띄운다. 이미 있는 내용은 지우거나 옮기지 않는다.
    - 진입 파일에 `daewoong-coding-guide.md`를 가리키는 줄이 이미 있으면 넣지 않는다.
    - **옛 방식이면** 진입 파일 안의 규칙 원문을 위 블록으로 바꾼다. 규칙은 5번에서 `daewoong-coding-guide.md`로 옮겨졌다. 4번에서 덧붙인 내용이 나왔으면 바꾸기 전에 그 내용을 사용자에게 보여 주고 한 번 묻는다 — 블록 아래에 남길지, 버릴지. 답을 받기 전에는 진입 파일을 쓰지 않는다. 규칙을 고친 것은 남기지 않는다. 어느 줄이 어떻게 달랐는지 보고에 적는다.
