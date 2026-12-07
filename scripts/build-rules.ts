@@ -65,7 +65,7 @@ export function buildGuide(parts: { file: string; text: string }[], version: str
     '',
     '- 제공: AXTF',
     `- 기준일: ${date}`,
-    '- 용도: 코딩 에이전트로 업무용 웹앱을 새로 만들거나 이미 만든 앱에 적용할 때 넣는 규칙 파일 원문. 배포 시 Claude Code는 `CLAUDE.md`, 그 외 도구는 `AGENTS.md`로 이름을 바꿔 앱 폴더 맨 위에 둔다.',
+    '- 용도: 코딩 에이전트로 업무용 웹앱을 새로 만들거나 이미 만든 앱에 적용할 때 넣는 규칙 파일 원문. 앱 폴더 맨 위에 `daewoong-coding-guide.md` 이름 그대로 두고, 쓰는 AI 도구의 진입 파일(Claude Code `CLAUDE.md`, Codex·Cursor `AGENTS.md`, Gemini CLI `GEMINI.md`)에 "작업 전에 `daewoong-coding-guide.md`를 처음부터 끝까지 읽고 따른다"는 줄을 넣어 가리키게 한다. 이름을 바꿔 진입 파일로 쓰지 않는다. 도구가 진입 파일을 일정 크기에서 잘라 읽으면 뒤쪽 규칙이 빠진다.',
     '',
     `이 파일은 ${COUNT[parts.length] ?? parts.length} 부분으로 되어 있다.`,
     '',
