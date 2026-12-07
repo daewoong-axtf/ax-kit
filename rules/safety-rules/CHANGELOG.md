@@ -1,5 +1,17 @@
 # Changelog
 
+## [2.2.0](https://github.com/daewoong-axtf/ax-kit/compare/safety-rules-v2.1.0...safety-rules-v2.2.0) (2026-12-07)
+
+
+### 새로 추가된 기능
+
+* **safety-rules:** 규칙 문장을 AI 도구 중립으로 고침 ([#56](https://github.com/daewoong-axtf/ax-kit/issues/56)) ([d44f056](https://github.com/daewoong-axtf/ax-kit/commit/d44f056caa9e885b823272469fec762c19d708fc))
+
+
+### 수정된 문제
+
+* **safety-rules:** 앱허브 앱이면 소유 팀·유지보수 담당자를 묻지 않기 ([#53](https://github.com/daewoong-axtf/ax-kit/issues/53)) ([84736d0](https://github.com/daewoong-axtf/ax-kit/commit/84736d041a042815bb1d8bc37de8ff25d6165799))
+
 ## [2.1.0](https://github.com/daewoong-axtf/ax-kit/compare/safety-rules-v2.0.0...safety-rules-v2.1.0) (2026-11-27)
 
 
