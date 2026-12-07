@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0](https://github.com/daewoong-axtf/ax-kit/compare/rules-v1.1.0...rules-v1.2.0) (2026-12-07)
+
+
+### 새로 추가된 기능
+
+* **rules:** safety-rules 스킬의 진입 파일에 Gemini CLI의 GEMINI.md 추가 ([#55](https://github.com/daewoong-axtf/ax-kit/issues/55)) ([17b1a90](https://github.com/daewoong-axtf/ax-kit/commit/17b1a90c39b344cfbe82e5c170882dbb7718a88d))
+
 ## [1.1.0](https://github.com/daewoong-axtf/ax-kit/compare/rules-v1.0.0...rules-v1.1.0) (2026-11-25)
 
 
