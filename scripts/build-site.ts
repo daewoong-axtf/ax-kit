@@ -8,6 +8,7 @@ import { execFileSync } from 'node:child_process'
 import { cpSync, mkdirSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { stripReleaseMarkers } from './build-rules.ts'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const REPOSITORY = 'https://github.com/daewoong-axtf/ax-kit'
@@ -126,7 +127,8 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     const parsed = parseTag(tag)
     if (!parsed) continue
     const raw = readSource(tag, sourcePath(parsed.slug, tag))
-    const text = parsed.slug === 'design-system' ? fillPrompt(raw, tag) : raw
+    // 통합본의 release-please 표지(버전 · 기준일 줄)는 저장소에만 두고 게시본에서는 뗀다
+    const text = parsed.slug === 'design-system' ? fillPrompt(raw, tag) : stripReleaseMarkers(raw)
     mkdirSync(join(out, 'guides', parsed.slug), { recursive: true })
     writeFileSync(join(out, 'guides', parsed.slug, `${parsed.version}.md`), text)
     const files = parsed.slug === 'safety-rules' ? listParts(tag) : []

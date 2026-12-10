@@ -1,6 +1,9 @@
 // 최소 안전 규칙 조각(rules/safety-rules/parts/)을 합쳐 통합본(daewoong-coding-guide.md)을 만든다
 //   조각이 정본이다. 통합본은 생성 파일이라 직접 고치지 않는다
 //   버전은 version.txt에서 읽는다. 기준일은 버전이 그대로면 그대로 두고, 버전이 오르면 오늘(한국 시간)로 바꾼다
+//   첫머리의 버전 · 기준일 줄에는 release-please 표지(RELEASE_MARKERS)를 단다. 릴리즈 PR을 만들 때 release-please가
+//   그 줄의 버전 · 날짜를 새 값으로 바꾼다(release-please-config.json의 extra-files) — 릴리즈 PR만으로 통합본이 version.txt와 같아진다
+//   표지는 저장소 사본에만 있고 Pages에 올릴 때 뗀다(stripReleaseMarkers, scripts/build-site.ts)
 //   node scripts/build-rules.ts
 import { existsSync, readFileSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -48,6 +51,14 @@ export const PARTS = [
   },
 ] as const
 
+/** release-please generic 업데이터 표지. 이 표지가 있는 줄의 버전(x.y.z) · 날짜(YYYY-MM-DD)를 릴리즈 PR이 바꾼다 */
+export const RELEASE_MARKERS = { version: '<!-- x-release-please-version -->', date: '<!-- x-release-please-date -->' } as const
+
+/** 게시본에서 release-please 표지를 뗀다. 받는 쪽이 보는 첫 줄은 `# 제목 (vX.Y.Z)` 그대로다 */
+export function stripReleaseMarkers(text: string): string {
+  return text.replaceAll(/ <!-- x-release-please-[a-z-]+ -->/g, '')
+}
+
 const COUNT = ['', '한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉']
 
 /** 조각의 제목(첫 줄의 # 제목) */
@@ -76,10 +87,10 @@ export function buildGuide(parts: { file: string; text: string }[], version: str
     return `| ${partTitle(text, file)} | \`${file}\` | ${meta.summary} | ${meta.scope} |`
   })
   const head = [
-    `# AI로 만든 웹앱 최소 안전 규칙 (v${version})`,
+    `# AI로 만든 웹앱 최소 안전 규칙 (v${version}) ${RELEASE_MARKERS.version}`,
     '',
     '- 제공: AXTF',
-    `- 기준일: ${date}`,
+    `- 기준일: ${date} ${RELEASE_MARKERS.date}`,
     '- 용도: 코딩 에이전트로 업무용 웹앱을 새로 만들거나 이미 만든 앱에 적용할 때 넣는 규칙 파일 원문. 앱 폴더 맨 위에 `daewoong-coding-guide.md` 이름 그대로 두고, 쓰는 AI 도구의 진입 파일(Claude Code `CLAUDE.md`, Codex·Grok Build·Antigravity `AGENTS.md`)에 "작업 전에 `daewoong-coding-guide.md`를 처음부터 끝까지 읽고 따른다"는 줄을 넣어 가리키게 한다. 이름을 바꿔 진입 파일로 쓰지 않는다. 도구가 진입 파일을 일정 크기에서 잘라 읽으면 뒤쪽 규칙이 빠진다.',
     '',
     `이 파일은 ${COUNT[parts.length] ?? parts.length} 부분으로 되어 있다. 규칙 문장에 조각 파일 이름(\`AX-CHECK.md\` 등)이 나오면 이 파일에서는 아래 표에서 그 이름의 부분을 읽는다.`,
@@ -93,8 +104,8 @@ export function buildGuide(parts: { file: string; text: string }[], version: str
 
 /** 통합본 첫머리에 적힌 버전과 기준일 */
 export function readStamp(guide: string): { version: string; date: string } | null {
-  const version = guide.match(/^# .*\(v(\d+\.\d+\.\d+)\)\n/)?.[1]
-  const date = guide.match(/^- 기준일: (\d{4}-\d{2}-\d{2})$/m)?.[1]
+  const version = guide.match(/^# .*\(v(\d+\.\d+\.\d+)\)(?: <!-- [^\n]* -->)?\n/)?.[1]
+  const date = guide.match(/^- 기준일: (\d{4}-\d{2}-\d{2})(?: <!-- .* -->)?$/m)?.[1]
   return version && date ? { version, date } : null
 }
 

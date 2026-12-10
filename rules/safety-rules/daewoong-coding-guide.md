@@ -1,7 +1,7 @@
-# AI로 만든 웹앱 최소 안전 규칙 (v3.0.1)
+# AI로 만든 웹앱 최소 안전 규칙 (v3.0.1) <!-- x-release-please-version -->
 
 - 제공: AXTF
-- 기준일: 2026-12-10
+- 기준일: 2026-12-10 <!-- x-release-please-date -->
 - 용도: 코딩 에이전트로 업무용 웹앱을 새로 만들거나 이미 만든 앱에 적용할 때 넣는 규칙 파일 원문. 앱 폴더 맨 위에 `daewoong-coding-guide.md` 이름 그대로 두고, 쓰는 AI 도구의 진입 파일(Claude Code `CLAUDE.md`, Codex·Grok Build·Antigravity `AGENTS.md`)에 "작업 전에 `daewoong-coding-guide.md`를 처음부터 끝까지 읽고 따른다"는 줄을 넣어 가리키게 한다. 이름을 바꿔 진입 파일로 쓰지 않는다. 도구가 진입 파일을 일정 크기에서 잘라 읽으면 뒤쪽 규칙이 빠진다.
 
 이 파일은 아홉 부분으로 되어 있다. 규칙 문장에 조각 파일 이름(`AX-CHECK.md` 등)이 나오면 이 파일에서는 아래 표에서 그 이름의 부분을 읽는다.

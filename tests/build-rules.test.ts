@@ -1,7 +1,21 @@
 import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
-import { GUIDE_PATH, PARTS, PARTS_DIR, buildGuide, demote, kstToday, partTitle, readParts, readStamp, readVersion } from '../scripts/build-rules.ts'
+import {
+  GUIDE_PATH,
+  PARTS,
+  PARTS_DIR,
+  RULES_DIR,
+  RELEASE_MARKERS,
+  buildGuide,
+  demote,
+  kstToday,
+  partTitle,
+  readParts,
+  readStamp,
+  readVersion,
+  stripReleaseMarkers,
+} from '../scripts/build-rules.ts'
 
 const read = (p: string): string => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8')
 const parts = readParts()
@@ -80,6 +94,49 @@ test('공통 규칙은 1번부터 17번까지 빠짐없이 있다', () => {
   const text = parts.find((p) => p.file === 'SECURITY.md')!.text
   const numbers = [...text.matchAll(/^## (\d+)\. /gm)].map((m) => Number(m[1]))
   assert.deepEqual(numbers, Array.from({ length: 17 }, (_, i) => i + 1))
+})
+
+/**
+ * release-please generic 업데이터(extra-files의 type: generic)가 하는 일을 그대로 흉내 낸다
+ * 표지가 있는 줄에서 처음 나오는 x.y.z를 새 버전으로, x-release-please-date 줄의 YYYY-MM-DD를 새 날짜로 바꾼다
+ */
+function releasePleaseGeneric(text: string, version: string, date: string): string {
+  return text
+    .split('\n')
+    .map((line) => {
+      const scope = line.match(/x-release-please-(major|minor|patch|version-date|version|date)/)?.[1]
+      if (scope === 'version') return line.replace(/\d+\.\d+\.\d+(-[\w.]+)?(\+[-\w.]+)?/, version)
+      if (scope === 'date') return line.replace(/\d{4}-\d{2}-\d{2}/, date)
+      assert.equal(scope, undefined, `통합본에 쓰지 않는 release-please 표지: ${line}`)
+      return line
+    })
+    .join('\n')
+}
+
+test('release-please가 릴리즈 PR에서 통합본의 버전 · 기준일을 바꾼다 — 릴리즈 PR만으로 통합본이 version.txt와 같아진다', () => {
+  const config = JSON.parse(read('release-please-config.json'))
+  const pkg = config.packages[RULES_DIR]
+  assert.equal(pkg.component, 'safety-rules')
+  assert.deepEqual(pkg['extra-files'], [{ type: 'generic', path: GUIDE_PATH.slice(RULES_DIR.length + 1) }])
+  // 표지는 첫 줄(제목 · 버전)과 기준일 줄에만 있다
+  const marked = guide.split('\n').flatMap((line, i) => (line.includes('x-release-please') ? [i] : []))
+  assert.deepEqual(marked, [0, 3])
+  assert.doesNotMatch(guide, /x-release-please-start/)
+  // release-please가 바꾼 통합본은 새 버전 · 날짜로 다시 만든 통합본과 같다 → 릴리즈 PR에서 pnpm test · build:rules 차이가 없다
+  assert.equal(releasePleaseGeneric(guide, '9.8.7', '2026-12-31'), buildGuide(parts, '9.8.7', '2026-12-31'))
+})
+
+test('조각에는 release-please 표지가 없다 — 조각은 버전 없이 그대로 게시된다', () => {
+  for (const { file, text } of parts) assert.doesNotMatch(text, /x-release-please/, file)
+})
+
+test('게시본에서는 release-please 표지를 떼고, 첫 줄은 "# 제목 (vX.Y.Z)" 그대로다', () => {
+  const out = stripReleaseMarkers(buildGuide(parts, '9.8.7', '2026-12-31'))
+  assert.doesNotMatch(out, /x-release-please|<!--/)
+  assert.equal(out.split('\n')[0], '# AI로 만든 웹앱 최소 안전 규칙 (v9.8.7)')
+  assert.match(out, /^- 기준일: 2026-12-31$/m)
+  assert.deepEqual(readStamp(out), { version: '9.8.7', date: '2026-12-31' }, '표지가 없는 옛 통합본도 읽는다')
+  assert.ok(buildGuide(parts, '9.8.7', '2026-12-31').includes(RELEASE_MARKERS.version))
 })
 
 test('최소 안전 규칙 릴리즈 PR에 통합본을 다시 만들어 넣는다', () => {
