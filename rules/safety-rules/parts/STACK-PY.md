@@ -94,7 +94,7 @@ tests/
 
 ## PY-8. FastAPI + HTML 화면
 
-FastAPI가 HTML 화면을 직접 제공하는 구조는 새 앱과 기존 앱 모두 쓸 수 있다. 기존 앱은 Next.js로 옮기지 않아도 되고, 새 앱은 "스택 판별"의 기준으로 정한다. 이 구조에는 TS 규칙(TS-1~TS-9)을 적용하지 않고 아래를 따른다.
+FastAPI가 HTML 화면을 직접 제공하는 구조는 새 앱과 기존 앱 모두 쓸 수 있다. 기존 앱은 Next.js로 옮기지 않아도 되고, 새 앱은 "스택 판별"의 기준으로 정한다. 이 구조에는 TS 규칙(TS-1~TS-10)을 적용하지 않고 아래를 따른다.
 
 - HTML은 `app/templates/`, JavaScript·CSS는 `app/static/`에 둔다. 실제 업무 데이터는 두지 않는다(3번). 한 파일이 300줄을 넘으면 기능별로 나눈다.
 - 화면은 그리기와 API 호출만 맡는다. 업무 로직, DB 접근, 권한 판단은 백엔드에 둔다(10번).
@@ -121,13 +121,13 @@ path = os.path.join(UPLOAD_DIR, file.filename)
 
 ## PY-10. 앱 시작 명령 (Procfile)
 
-FastAPI(Python) 앱은 프로젝트 맨 위 폴더에 **`Procfile`** 파일이 꼭 있어야 한다. 서버가 앱을 어떻게 실행할지 이 파일을 보고 정한다. 없으면 빌드가 실패한다.
+FastAPI(Python) 앱은 `pyproject.toml`이 있는 폴더에 **`Procfile`** 파일이 꼭 있어야 한다. 화면과 백엔드를 나누지 않은 앱은 프로젝트 맨 위 폴더, 화면과 백엔드를 나눈 앱은 `backend/` 폴더다(13번). 서버가 앱을 어떻게 실행할지 이 파일을 보고 정한다. 없으면 빌드가 실패한다.
 
 FastAPI 프로젝트를 만들어도 이 파일은 자동으로 생기지 않으니 직접 만든다. (Next.js·Spring Boot는 필요 없다.)
 
 ### 만드는 법
 
-프로젝트 맨 위 폴더(`pyproject.toml`이 있는 곳)에 확장자 없이 `Procfile`이라는 파일을 만들고 한 줄을 적는다.
+`pyproject.toml`이 있는 폴더(맨 위 폴더 또는 `backend/`)에 확장자 없이 `Procfile`이라는 파일을 만들고 한 줄을 적는다.
 
 ```txt
 web: uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8080}
@@ -137,7 +137,7 @@ web: uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8080}
 
 | 내 코드 위치 | Procfile |
 | --- | --- |
-| `main.py` (맨 위 폴더) | `web: uvicorn main:app --host 0.0.0.0 --port ${PORT:-8080}` |
+| `main.py` (`pyproject.toml`과 같은 폴더) | `web: uvicorn main:app --host 0.0.0.0 --port ${PORT:-8080}` |
 | `app/main.py` | `web: uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8080}` |
 | `src/myapp/main.py` | `web: uvicorn myapp.main:app --app-dir src --host 0.0.0.0 --port ${PORT:-8080}` |
 
@@ -154,9 +154,27 @@ web: alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-
 
 포트는 서버가 환경 변수 `PORT`로 알려 준다. 위 예시처럼 **`${PORT:-8080}`으로** 적어야 한다. `--port 8000`처럼 숫자를 적으면 빌드는 되지만 앱이 열리지 않는다. `PORT`는 서버가 자동으로 넣어 주므로 앱허브 '환경변수'에 넣지 않아도 된다.
 
+화면과 백엔드를 나눈 앱의 `backend/Procfile`은 기본값을 8081로 적는다(`--port ${PORT:-8081}`). 개발환경은 백엔드에 `PORT`로 8081을 넣고, 내 PC에서 `PORT` 없이 켜도 화면의 기본 연결 주소(`http://127.0.0.1:8081`, TS-10)와 맞는다.
+
 ### Dockerfile은 쓰이지 않는다
 
 서버는 Dockerfile을 읽지 않는다. Dockerfile에 실행 명령을 적어도 반영되지 않으니 실행 명령은 꼭 `Procfile`에 적는다.
+
+### 화면과 백엔드를 나눈 앱의 백엔드
+
+화면(`frontend/`)과 백엔드(`backend/`)를 나눈 앱(13번)의 백엔드는 위에 더해 아래를 지킨다.
+
+- API 주소는 모두 `/api/…`로 시작한다(라우터를 `prefix="/api"`로 등록한다). 화면은 `/api/…` 요청만 백엔드로 넘긴다(TS-10).
+- 상태 확인 주소 `/healthz`를 두고 로그인 없이 200을 돌려준다. 본문에는 상태만 싣는다(`{"status": "ok"}`). 개발환경이 이 주소로 앱이 준비됐는지 보고, 없거나 200이 아니면 앱 전체가 켜지지 않은 것으로 본다.
+- 로그인 없이 받는 주소는 `/healthz` 하나뿐이다. 그 밖의 모든 요청은 `x-goog-iap-jwt-assertion` 헤더의 토큰을 검증해 로그인한 사람을 정하고, 토큰이 없거나 틀리면 401로 거절한다(10번).
+  - 검증은 서명·발급자·대상(audience)·만료를 모두 확인한다. 하나도 빼지 않는다.
+  - 요청이 `127.0.0.1`에서 왔다는 것이나 다른 `x-goog-…` 헤더만으로 믿지 않는다.
+  - 검증 함수는 `core/security.py`(PY-3)에 두고 모든 라우터가 `Depends`로 쓴다. `/healthz`와 앞부분이 같은 주소, API 문서 화면(PY-5), 관리용 주소까지 로그인 없이 열지 않는다.
+- DB 접속 정보와 DB 구조 적용(`alembic upgrade head && …`)은 백엔드에만 둔다. 적용 명령은 `backend/Procfile`의 `web:` 줄에 붙인다. 화면은 DB에 접근하지 않고 백엔드의 `/api/…`를 불러 데이터를 받는다(TS-4).
+
+```txt
+web: alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8081}
+```
 
 ### 내 PC에서 확인
 
@@ -166,8 +184,14 @@ PORT=8080 uv run uvicorn app.main:app --host 0.0.0.0 --port $PORT
 
 서버처럼 환경 변수 `PORT`를 읽어 포트를 정하는 방식으로 실행한다. `http://localhost:8080/docs`(FastAPI 기본 문서 화면)가 열리면 앱이 `PORT`를 읽어 켜진다는 것이 확인된 것이고, 서버에서도 같은 방식으로 실행된다.
 
+화면과 백엔드를 나눈 앱의 백엔드는 `backend/`에서 `PORT=8081`로 켜고 `http://localhost:8081/healthz`가 200을 주는지 본다. 문서 화면 대신 `/healthz`로 확인하는 이유는 개발환경도 이 주소로 준비 상태를 보고, 문서 화면은 운영에서 꺼 두기 때문이다(PY-5).
+
 ### AI 코딩 도구에 알려 줄 문장
 
 사용자가 AI 코딩 도구에 FastAPI 앱의 실행·배포 설정을 요청하면 아래 문장을 쓰도록 안내한다.
 
 > 이 FastAPI 앱은 Google Buildpacks로 빌드돼. 프로젝트 맨 위에 `Procfile`을 만들고 `web: uvicorn <모듈>:app --host 0.0.0.0 --port ${PORT:-8080}` 한 줄을 적어 줘(모듈 경로는 실제 main.py 위치대로). 포트는 숫자로 적지 말고 PORT 환경 변수를 써. Dockerfile은 쓰이지 않으니 실행 명령은 Procfile에만 둬. uvicorn은 `uv add uvicorn`으로 의존성에 넣고, 내 PC에서는 `uv run uvicorn …`으로 실행해 줘. 진입 파일을 옮기면 Procfile도 같이 고쳐.
+
+화면과 백엔드를 나눈 앱이면 아래 문장을 쓰도록 안내한다.
+
+> 이 FastAPI 백엔드는 `backend/` 폴더에 있고 Google Buildpacks로 빌드돼. `backend/Procfile`에 `web: uvicorn <모듈>:app --host 0.0.0.0 --port ${PORT:-8081}` 한 줄을 적어 줘(DB 구조 적용이 있으면 `alembic upgrade head && ` 뒤에 이어서). 맨 위 폴더에는 `Procfile`·`pyproject.toml` 같은 앱 파일을 두지 마. API 주소는 모두 `/api/…`로 시작하게 하고, `/healthz`는 로그인 없이 200을 돌려줘. 그 밖의 요청은 `x-goog-iap-jwt-assertion` 토큰의 서명·발급자·대상·만료를 검증하고 실패하면 401로 거절해 줘. DB 코드는 백엔드에만 둬.

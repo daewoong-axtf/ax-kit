@@ -11,9 +11,9 @@
 | 작업 방식 | 적용 대상과 기술 스택, AX 검사와 핸드오프, 개발 순서, 규격화 원칙 | 항상 |
 | 공통 규칙 | 모든 웹앱의 보안·운영 규칙(1~17번) | 항상 |
 | 커밋 규칙 | 커밋 메시지, 커밋 단위, 커밋하지 않는 것 | 항상 |
-| TypeScript + React(Next.js) 규칙 | 프론트엔드의 도구·구조·아키텍처·코드 스타일(TS-1~TS-9) | 프론트엔드 코드(FastAPI + HTML, Spring Boot + Thymeleaf 구조 제외) |
+| TypeScript + React(Next.js) 규칙 | 프론트엔드의 도구·구조·아키텍처·코드 스타일(TS-1~TS-10) | 프론트엔드 코드(FastAPI + HTML, Spring Boot + Thymeleaf 구조 제외) |
 | Python + FastAPI 규칙 | 백엔드의 도구·구조·아키텍처·코드 스타일(PY-1~PY-10) | Python 백엔드 코드, FastAPI가 제공하는 HTML 화면 |
-| Java·Kotlin + Spring Boot 규칙 | 백엔드의 도구·구조·아키텍처·코드 스타일(JV-1~JV-9) | Java·Kotlin 백엔드 코드, Spring Boot가 제공하는 Thymeleaf 화면 |
+| Java·Kotlin + Spring Boot 규칙 | 백엔드의 도구·구조·아키텍처·코드 스타일(JV-1~JV-10) | Java·Kotlin 백엔드 코드, Spring Boot가 제공하는 Thymeleaf 화면 |
 
 ## 작업 방식
 
@@ -53,7 +53,7 @@
 | 백엔드(기본)               | Python 3.15 + FastAPI                                                                 | PY 규칙      |
 | 백엔드(Java 계열)          | Java 25 LTS 또는 Kotlin 2.4 + Spring Boot                                             | JV 규칙      |
 | DB                         | PostgreSQL. SQLite는 쓰지 않는다(로컬 개발도 PostgreSQL)                              | 13번         |
-| 배포 단위                  | 프론트엔드·백엔드 컨테이너 각 1개(FastAPI + HTML, Spring Boot + Thymeleaf 구조는 1개) | 13번         |
+| 배포 단위                  | 화면·백엔드를 나누면 `frontend/`·`backend/` 폴더에 각 1개(FastAPI + HTML, Spring Boot + Thymeleaf 구조는 맨 위 폴더에 1개) | 13번         |
 
 - 런타임은 위 표의 버전을 쓰고, 그 버전 안에서 최신 패치를 설치한다. 최신 패치는 AI가 기억하는 버전이 아니라 공식 사이트(nodejs.org, python.org, kotlinlang.org, Java는 사용하는 JDK 배포처)나 설치 도구로 확인한다. 표의 버전을 지원하지 않는 라이브러리가 있으면 임의로 버전을 낮추지 말고 사용자에게 알린다. 확인할 수 없으면 사용자에게 알리고 묻는다.
 - 설치한 버전은 패치까지 정확한 값으로 고정한다(고정 위치는 TS-1, PY-1, JV-1). 보안 패치는 설치한 버전에 저절로 적용되지 않는다. 새 대화에서 작업을 시작할 때 같은 버전 안의 새 패치(예: 26.13.0 → 26.13.1)가 있는지 확인하고, 있으면 올린 뒤 사용자에게 알린다. 다른 메이저·마이너 버전으로 올리는 것은 사용자 확인을 받는다.
@@ -72,8 +72,8 @@
 | `build.gradle.kts`·`build.gradle`·`pom.xml`와 Spring Boot | Java·Kotlin + Spring Boot | JV 규칙             |
 | `react`·`next`가 없고 Spring Boot에 `thymeleaf` 의존성    | Spring Boot + Thymeleaf   | JV 규칙(JV-8 포함)  |
 
-- 프론트엔드와 백엔드가 한 저장소에 있으면 폴더마다 해당 스택 규칙을 적용한다.
-- 새 프로젝트는 화면이 표·입력 폼 위주면 FastAPI + HTML(PY-8)로 만들고, 화면 상호작용이 많으면 프론트엔드를 TS 규칙, 백엔드를 PY 규칙으로 만든다. 사용자에게 고르게 하지 않고 에이전트가 정해 `README.md`의 "앱 개요"에 기록한다. JV 규칙은 사내 표준 템플릿이 Java 계열을 지정했거나, 이미 Java·Kotlin으로 만든 백엔드에 기능을 붙일 때만 쓴다.
+- 프론트엔드와 백엔드가 한 저장소에 있으면 폴더마다 해당 스택 규칙을 적용한다. 두 폴더는 `frontend/`·`backend/`다(13번). 다른 이름이면 옮기기 전에 사용자에게 설명하고 확인을 받는다.
+- 새 프로젝트는 화면이 표·입력 폼 위주면 FastAPI + HTML(PY-8)로 만들고, 화면 상호작용이 많으면 프론트엔드를 TS 규칙(`frontend/`), 백엔드를 PY 규칙(`backend/`)으로 만든다. 사용자에게 고르게 하지 않고 에이전트가 정해 `README.md`의 "앱 개요"에 기록한다. JV 규칙은 사내 표준 템플릿이 Java 계열을 지정했거나, 이미 Java·Kotlin으로 만든 백엔드에 기능을 붙일 때만 쓴다.
 - 표준 밖 스택(Streamlit, Gradio, Flask, Django, Express, 바닐라 JS(PY-8의 FastAPI + HTML 구조 제외), JSP, PHP 등)이면 표준 스택으로 옮기는 대상이다. 화면은 TS 규칙으로, 서버 로직은 PY 규칙으로 옮긴다. 화면이 표·입력 폼 위주면 FastAPI + HTML(PY-8)로 옮겨도 된다. 기존 서버가 Java·Kotlin이면 서버 로직은 JV 규칙으로 옮기고, 화면은 JV-8로 옮겨도 된다. 옮기기 전에 아래 "규격화와 리팩토링" 순서로 계획을 세우고, 무엇이 바뀌는지 쉬운 말로 설명한 뒤 확인을 받는다. 옮기기 전에도 보안 규칙(1~17번)은 그대로 적용한다.
 - 표준 밖 스택으로 새로 만들지 않는다. 사용자가 요청해도 표준 스택으로 만든다.
 - SQLite를 쓰는 앱은 PostgreSQL로 마이그레이션하는 대상이다. 아래 "SQLite를 PostgreSQL로 옮기기" 순서를 따른다(13번).
@@ -478,7 +478,12 @@
 - 재시작 뒤에도 남아야 하거나 여러 서버가 함께 써야 하는 상태는 메모리나 로컬 파일이 아니라 PostgreSQL에 저장한다.
 - DB 테이블 구조는 마이그레이션 파일로만 바꾼다(PY-3, JV-3). 운영 DB를 손으로 고치거나 앱 시작 시 자동 생성하지 않는다.
 - 실행 환경에 따라 달라지는 설정은 코드에 넣지 않고 환경 변수로 관리한다.
-- 사내 표준 템플릿의 폴더 구조를 따르고, 프론트엔드·백엔드를 각각 컨테이너로 실행할 수 있게 만든다(`Dockerfile`은 각 폴더에 하나). FastAPI + HTML, Spring Boot + Thymeleaf 구조는 컨테이너 1개로 실행한다. 템플릿이 정해져 있지 않거나 찾을 수 없으면 스택 규칙의 구조를 쓰고, 임의로 바꾸지 않는다.
+- 화면과 백엔드를 나누는 앱은 저장소 맨 위에 `frontend/`(Next.js)와 `backend/`(FastAPI 또는 Spring Boot) 두 폴더를 두고, 각 폴더를 따로 실행할 수 있게 만든다. 맨 위 폴더에는 앱 파일(`package.json`·`pyproject.toml`·`requirements.txt`·`pom.xml`·`build.gradle`·`build.gradle.kts`·`Procfile`)을 두지 않는다. 규칙 파일과 `README.md`는 맨 위 폴더에 둔다.
+  - 이유: 앱허브 개발환경은 맨 위 폴더에 앱 파일이 없고 `frontend/`·`backend/`가 둘 다 있을 때만 화면과 백엔드를 따로 만들어 함께 켠다. 다른 이름(`web/`·`api/`, `apps/web`·`apps/api` 등)을 쓰면 빌드가 실패하고, 맨 위에 앱 파일이 있으면 맨 위 폴더만 앱으로 만들어 백엔드가 켜지지 않는다.
+  - 사내 표준 템플릿이 다른 폴더 이름을 쓰더라도 이 두 이름을 쓴다.
+- FastAPI + HTML, Spring Boot + Thymeleaf처럼 화면과 백엔드를 나누지 않는 앱은 맨 위 폴더에 두고 하나로 실행한다(단일 앱).
+- 앱허브 개발환경 빌드는 `Dockerfile`을 쓰지 않는다. 실행 명령은 `Procfile`(PY-10)이나 `package.json`의 `start`(TS-1)에 두고, 포트는 숫자로 고정하지 않고 환경 변수 `PORT`로 받는다(TS-1, PY-10, JV-10).
+- 그 밖의 폴더 구조는 사내 표준 템플릿을 따른다. 템플릿이 정해져 있지 않거나 찾을 수 없으면 스택 규칙의 구조를 쓰고, 임의로 바꾸지 않는다.
 - SQLite는 쓰지 않는다. 로컬 개발도 PostgreSQL로 한다. SQLite를 발견하면 "SQLite를 PostgreSQL로 옮기기" 순서로 마이그레이션한다.
 
 ### 14. 입력과 사용량에 기본 한도를 둔다
@@ -570,6 +575,7 @@
 - lint·포맷은 Biome 하나로 한다. 설정은 `biome.json`. ESLint·Prettier 설정이 있으면 Biome으로 옮기고 지운다.
 - `package.json`의 scripts 이름을 맞춘다. 에이전트는 `pnpm <이름>`으로 실행한다.
   - `dev`, `build`, `start`
+  - `start`: `next start`. 포트를 붙이지 않는다(`-p 3000` 등). `next start`가 환경 변수 `PORT`(앱허브 개발환경은 8080)를 읽는다.
   - `lint`: `biome check .`
   - `format`: `biome check --write .`
   - `typecheck`: `tsc --noEmit`
@@ -585,7 +591,7 @@
 
 ### TS-3. 프로젝트 구조
 
-템플릿이 없으면 아래 구조를 쓴다.
+템플릿이 없으면 아래 구조를 쓴다. 화면과 백엔드를 나눈 앱은 `frontend/` 폴더 안에 둔다(13번).
 
 ```txt
 src/
@@ -605,7 +611,7 @@ public/                # 정적 파일(실제 업무 데이터는 두지 않는�
 ### TS-4. 아키텍처
 
 - 프론트엔드는 화면과 백엔드 API 호출만 맡는다. DB 접근, 업무 로직, 비밀키가 필요한 외부 호출은 백엔드(PY·JV 규칙)에 둔다. 기존 코드가 Next.js 안에서 DB에 접근하거나 업무 로직을 처리하면 백엔드로 옮긴다(규격화 4단계).
-- Route Handler(`app/api/`)와 Server Action은 백엔드 호출을 중계하거나 로그인 쿠키를 넘길 때만 쓴다.
+- Route Handler와 Server Action은 백엔드 호출을 중계하거나 로그인 쿠키를 넘길 때만 쓴다. 화면과 백엔드를 나눈 앱은 `/api/…` 주소(`app/api/`)에 Route Handler를 두지 않는다(TS-10).
 - 백엔드 호출은 `src/lib/api/`에서만 한다. 컴포넌트에서 `fetch`를 직접 부르지 않는다. 응답은 TS-2의 스키마로 검증한다.
 - 권한 판단을 프론트엔드에서 하지 않는다(10번). 메뉴·버튼을 숨기는 것은 편의일 뿐이다.
 - 브라우저에 노출되는 환경 변수(`NEXT_PUBLIC_`로 시작)에는 비밀값을 넣지 않는다.
@@ -664,6 +670,62 @@ const UPLOAD_DIR = process.env.UPLOAD_DIR ?? "./uploads";
 
 const filePath = path.join(UPLOAD_DIR, fileName);
 ```
+
+### TS-10. 백엔드 연결 (화면과 백엔드를 나눈 앱)
+
+화면(`frontend/`)과 백엔드(`backend/`)를 나눈 앱(13번)에 적용한다. 앱허브 개발환경은 두 쪽을 같은 주소에서 함께 켜고(화면 8080, 백엔드 8081), 화면이 `/api/…` 요청을 같은 앱의 백엔드로 넘긴다. 로그인(IAP)과 권한은 화면·백엔드를 나누지 않은 앱과 같다.
+
+- `next.config.ts`(TS-6)의 `rewrites()`로 `/api/:path*`를 `${process.env.API_URL || "http://127.0.0.1:8081"}/api/:path*`로 넘긴다. Next.js 설정 파일은 하나만 둔다.
+- 브라우저에서 도는 코드는 백엔드를 상대 주소 `/api/…`로만 부른다. 이 요청은 rewrites가 로그인 헤더째 백엔드로 넘긴다. `127.0.0.1:8081`이나 `API_URL`을 브라우저 코드와 `NEXT_PUBLIC_` 환경 변수에 쓰지 않는다.
+- `/api/…` 주소에 Route Handler(`app/api/`)를 두지 않는다. Route Handler가 rewrites보다 먼저 요청을 받아 백엔드로 가지 않는다.
+- 서버 컴포넌트·Route Handler·Server Action이 백엔드를 직접 부를 때는 `src/lib/api/`(TS-4)의 함수로 `API_URL` 주소를 부르고, 들어온 요청의 `x-goog-iap-jwt-assertion` 헤더를 같은 이름으로 함께 넘긴다. 넘기지 않으면 백엔드가 누가 요청했는지 알 수 없다.
+- `API_URL`은 같은 앱의 백엔드(`http://127.0.0.1:8081`)를 가리키는 이름으로만 쓰고, `x-goog-iap-jwt-assertion` 헤더는 이 주소로만 보낸다. 이 헤더는 사용자의 로그인 토큰이라 바깥 주소로 보내면 토큰이 새어 나간다(1번).
+  - 바깥 서비스 주소는 다른 이름의 환경 변수로 읽고, 그 호출에는 이 헤더를 넣지 않는다. 코드가 이미 `API_URL`을 바깥 주소로 쓰고 있으면 그쪽 이름을 바꾼다.
+  - 앱허브 '환경변수'에 `API_URL`을 넣지 않는다. 값이 없으면 기본값으로 같은 앱의 백엔드를 부른다.
+  - 헤더 값을 로그·화면·오류 메시지에 남기거나 저장하지 않는다(12번).
+- 포트는 TS-1의 `start`를 따른다.
+
+```ts
+// frontend/next.config.ts
+import type { NextConfig } from "next";
+
+const API_URL = process.env.API_URL || "http://127.0.0.1:8081"; // 같은 앱의 백엔드만
+
+const nextConfig: NextConfig = {
+  poweredByHeader: false,
+  async rewrites() {
+    return [{ source: "/api/:path*", destination: `${API_URL}/api/:path*` }];
+  },
+};
+
+export default nextConfig;
+```
+
+```ts
+// frontend/src/lib/api/server-fetch.ts — 서버 컴포넌트·Route Handler·Server Action에서만 쓴다
+import { headers } from "next/headers";
+
+const API_URL = process.env.API_URL || "http://127.0.0.1:8081"; // 같은 앱의 백엔드만
+const IAP_HEADER = "x-goog-iap-jwt-assertion";
+
+export async function serverFetch(path: `/api/${string}`, init: RequestInit = {}) {
+  const requestHeaders = new Headers(init.headers);
+  const token = (await headers()).get(IAP_HEADER);
+  if (token) requestHeaders.set(IAP_HEADER, token);
+  return fetch(`${API_URL}${path}`, {
+    ...init,
+    headers: requestHeaders,
+    cache: "no-store", // 사용자마다 응답이 다르다
+    signal: AbortSignal.timeout(10_000), // 14번
+  });
+}
+```
+
+#### AI 코딩 도구에 알려 줄 문장
+
+사용자가 AI 코딩 도구에 화면과 백엔드를 나눈 앱의 연결 설정을 요청하면 아래 문장을 쓰도록 안내한다.
+
+> 화면은 `frontend/`, 백엔드는 `backend/`에 둬. `frontend/next.config.ts`의 rewrites로 `/api/:path*`를 `${process.env.API_URL || "http://127.0.0.1:8081"}/api/:path*`로 넘기고, 브라우저 코드는 `/api/…` 상대 주소로만 불러 줘. 서버 컴포넌트·Route Handler·Server Action에서 백엔드를 부를 때는 `src/lib/api/`의 함수로 `API_URL`을 부르고, 들어온 요청의 `x-goog-iap-jwt-assertion` 헤더를 그대로 넘겨 줘. `API_URL`은 같은 앱 백엔드만 가리키게 하고, 이 헤더는 다른 주소로 보내거나 로그에 남기지 마. `package.json`의 `start`는 포트 없이 `next start`로 둬.
 
 ## Python + FastAPI 규칙
 
@@ -761,7 +823,7 @@ tests/
 
 ### PY-8. FastAPI + HTML 화면
 
-FastAPI가 HTML 화면을 직접 제공하는 구조는 새 앱과 기존 앱 모두 쓸 수 있다. 기존 앱은 Next.js로 옮기지 않아도 되고, 새 앱은 "스택 판별"의 기준으로 정한다. 이 구조에는 TS 규칙(TS-1~TS-9)을 적용하지 않고 아래를 따른다.
+FastAPI가 HTML 화면을 직접 제공하는 구조는 새 앱과 기존 앱 모두 쓸 수 있다. 기존 앱은 Next.js로 옮기지 않아도 되고, 새 앱은 "스택 판별"의 기준으로 정한다. 이 구조에는 TS 규칙(TS-1~TS-10)을 적용하지 않고 아래를 따른다.
 
 - HTML은 `app/templates/`, JavaScript·CSS는 `app/static/`에 둔다. 실제 업무 데이터는 두지 않는다(3번). 한 파일이 300줄을 넘으면 기능별로 나눈다.
 - 화면은 그리기와 API 호출만 맡는다. 업무 로직, DB 접근, 권한 판단은 백엔드에 둔다(10번).
@@ -788,13 +850,13 @@ path = os.path.join(UPLOAD_DIR, file.filename)
 
 ### PY-10. 앱 시작 명령 (Procfile)
 
-FastAPI(Python) 앱은 프로젝트 맨 위 폴더에 **`Procfile`** 파일이 꼭 있어야 한다. 서버가 앱을 어떻게 실행할지 이 파일을 보고 정한다. 없으면 빌드가 실패한다.
+FastAPI(Python) 앱은 `pyproject.toml`이 있는 폴더에 **`Procfile`** 파일이 꼭 있어야 한다. 화면과 백엔드를 나누지 않은 앱은 프로젝트 맨 위 폴더, 화면과 백엔드를 나눈 앱은 `backend/` 폴더다(13번). 서버가 앱을 어떻게 실행할지 이 파일을 보고 정한다. 없으면 빌드가 실패한다.
 
 FastAPI 프로젝트를 만들어도 이 파일은 자동으로 생기지 않으니 직접 만든다. (Next.js·Spring Boot는 필요 없다.)
 
 #### 만드는 법
 
-프로젝트 맨 위 폴더(`pyproject.toml`이 있는 곳)에 확장자 없이 `Procfile`이라는 파일을 만들고 한 줄을 적는다.
+`pyproject.toml`이 있는 폴더(맨 위 폴더 또는 `backend/`)에 확장자 없이 `Procfile`이라는 파일을 만들고 한 줄을 적는다.
 
 ```txt
 web: uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8080}
@@ -804,7 +866,7 @@ web: uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8080}
 
 | 내 코드 위치 | Procfile |
 | --- | --- |
-| `main.py` (맨 위 폴더) | `web: uvicorn main:app --host 0.0.0.0 --port ${PORT:-8080}` |
+| `main.py` (`pyproject.toml`과 같은 폴더) | `web: uvicorn main:app --host 0.0.0.0 --port ${PORT:-8080}` |
 | `app/main.py` | `web: uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8080}` |
 | `src/myapp/main.py` | `web: uvicorn myapp.main:app --app-dir src --host 0.0.0.0 --port ${PORT:-8080}` |
 
@@ -821,9 +883,27 @@ web: alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-
 
 포트는 서버가 환경 변수 `PORT`로 알려 준다. 위 예시처럼 **`${PORT:-8080}`으로** 적어야 한다. `--port 8000`처럼 숫자를 적으면 빌드는 되지만 앱이 열리지 않는다. `PORT`는 서버가 자동으로 넣어 주므로 앱허브 '환경변수'에 넣지 않아도 된다.
 
+화면과 백엔드를 나눈 앱의 `backend/Procfile`은 기본값을 8081로 적는다(`--port ${PORT:-8081}`). 개발환경은 백엔드에 `PORT`로 8081을 넣고, 내 PC에서 `PORT` 없이 켜도 화면의 기본 연결 주소(`http://127.0.0.1:8081`, TS-10)와 맞는다.
+
 #### Dockerfile은 쓰이지 않는다
 
 서버는 Dockerfile을 읽지 않는다. Dockerfile에 실행 명령을 적어도 반영되지 않으니 실행 명령은 꼭 `Procfile`에 적는다.
+
+#### 화면과 백엔드를 나눈 앱의 백엔드
+
+화면(`frontend/`)과 백엔드(`backend/`)를 나눈 앱(13번)의 백엔드는 위에 더해 아래를 지킨다.
+
+- API 주소는 모두 `/api/…`로 시작한다(라우터를 `prefix="/api"`로 등록한다). 화면은 `/api/…` 요청만 백엔드로 넘긴다(TS-10).
+- 상태 확인 주소 `/healthz`를 두고 로그인 없이 200을 돌려준다. 본문에는 상태만 싣는다(`{"status": "ok"}`). 개발환경이 이 주소로 앱이 준비됐는지 보고, 없거나 200이 아니면 앱 전체가 켜지지 않은 것으로 본다.
+- 로그인 없이 받는 주소는 `/healthz` 하나뿐이다. 그 밖의 모든 요청은 `x-goog-iap-jwt-assertion` 헤더의 토큰을 검증해 로그인한 사람을 정하고, 토큰이 없거나 틀리면 401로 거절한다(10번).
+  - 검증은 서명·발급자·대상(audience)·만료를 모두 확인한다. 하나도 빼지 않는다.
+  - 요청이 `127.0.0.1`에서 왔다는 것이나 다른 `x-goog-…` 헤더만으로 믿지 않는다.
+  - 검증 함수는 `core/security.py`(PY-3)에 두고 모든 라우터가 `Depends`로 쓴다. `/healthz`와 앞부분이 같은 주소, API 문서 화면(PY-5), 관리용 주소까지 로그인 없이 열지 않는다.
+- DB 접속 정보와 DB 구조 적용(`alembic upgrade head && …`)은 백엔드에만 둔다. 적용 명령은 `backend/Procfile`의 `web:` 줄에 붙인다. 화면은 DB에 접근하지 않고 백엔드의 `/api/…`를 불러 데이터를 받는다(TS-4).
+
+```txt
+web: alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8081}
+```
 
 #### 내 PC에서 확인
 
@@ -833,11 +913,17 @@ PORT=8080 uv run uvicorn app.main:app --host 0.0.0.0 --port $PORT
 
 서버처럼 환경 변수 `PORT`를 읽어 포트를 정하는 방식으로 실행한다. `http://localhost:8080/docs`(FastAPI 기본 문서 화면)가 열리면 앱이 `PORT`를 읽어 켜진다는 것이 확인된 것이고, 서버에서도 같은 방식으로 실행된다.
 
+화면과 백엔드를 나눈 앱의 백엔드는 `backend/`에서 `PORT=8081`로 켜고 `http://localhost:8081/healthz`가 200을 주는지 본다. 문서 화면 대신 `/healthz`로 확인하는 이유는 개발환경도 이 주소로 준비 상태를 보고, 문서 화면은 운영에서 꺼 두기 때문이다(PY-5).
+
 #### AI 코딩 도구에 알려 줄 문장
 
 사용자가 AI 코딩 도구에 FastAPI 앱의 실행·배포 설정을 요청하면 아래 문장을 쓰도록 안내한다.
 
 > 이 FastAPI 앱은 Google Buildpacks로 빌드돼. 프로젝트 맨 위에 `Procfile`을 만들고 `web: uvicorn <모듈>:app --host 0.0.0.0 --port ${PORT:-8080}` 한 줄을 적어 줘(모듈 경로는 실제 main.py 위치대로). 포트는 숫자로 적지 말고 PORT 환경 변수를 써. Dockerfile은 쓰이지 않으니 실행 명령은 Procfile에만 둬. uvicorn은 `uv add uvicorn`으로 의존성에 넣고, 내 PC에서는 `uv run uvicorn …`으로 실행해 줘. 진입 파일을 옮기면 Procfile도 같이 고쳐.
+
+화면과 백엔드를 나눈 앱이면 아래 문장을 쓰도록 안내한다.
+
+> 이 FastAPI 백엔드는 `backend/` 폴더에 있고 Google Buildpacks로 빌드돼. `backend/Procfile`에 `web: uvicorn <모듈>:app --host 0.0.0.0 --port ${PORT:-8081}` 한 줄을 적어 줘(DB 구조 적용이 있으면 `alembic upgrade head && ` 뒤에 이어서). 맨 위 폴더에는 `Procfile`·`pyproject.toml` 같은 앱 파일을 두지 마. API 주소는 모두 `/api/…`로 시작하게 하고, `/healthz`는 로그인 없이 200을 돌려줘. 그 밖의 요청은 `x-goog-iap-jwt-assertion` 토큰의 서명·발급자·대상·만료를 검증하고 실패하면 401로 거절해 줘. DB 코드는 백엔드에만 둬.
 
 ## Java·Kotlin + Spring Boot 규칙
 
@@ -942,7 +1028,7 @@ Spring은 PoEAA 패턴을 거의 그대로 구현한다. 직접 만들지 않고
 
 ### JV-8. Spring Boot + Thymeleaf 화면
 
-JV 규칙을 쓰는 앱이 화면을 Spring Boot에서 함께 제공하면 Thymeleaf를 쓴다(`spring-boot-starter-thymeleaf`). 프론트엔드와 백엔드를 나눈 앱은 화면에 TS 규칙을 적용한다. 이 구조에는 TS 규칙(TS-1~TS-9)을 적용하지 않고 아래를 따른다. 새로 JSP로 만들지 않는다.
+JV 규칙을 쓰는 앱이 화면을 Spring Boot에서 함께 제공하면 Thymeleaf를 쓴다(`spring-boot-starter-thymeleaf`). 프론트엔드와 백엔드를 나눈 앱은 화면에 TS 규칙을 적용한다. 이 구조에는 TS 규칙(TS-1~TS-10)을 적용하지 않고 아래를 따른다. 새로 JSP로 만들지 않는다.
 
 - HTML은 `src/main/resources/templates/`, JavaScript·CSS는 `src/main/resources/static/`에 둔다. 실제 업무 데이터는 두지 않는다(3번). 한 파일이 300줄을 넘으면 기능별로 나눈다.
 - 화면을 돌려주는 Controller는 `@Controller`로 쓰고, 입력 검증과 응답 변환만 한다. 업무 로직, DB 접근, 권한 판단은 Service 이하에 둔다(JV-3).
@@ -966,3 +1052,39 @@ val uploadDir = System.getenv("UPLOAD_DIR") ?: "./uploads"
 
 val target = java.nio.file.Path.of(uploadDir, fileName)
 ```
+
+### JV-10. 포트와 상태 확인 (앱허브 개발환경)
+
+- 포트는 숫자로 고정하지 않고 환경 변수 `PORT`로 받는다. `application.yml`에 `server.port: ${PORT:8080}`을 둔다. 화면과 백엔드를 나누지 않은 앱(JV-8 포함)도 같다. 앱허브 개발환경은 `PORT`로 알려 준 포트에서 앱이 기다리지 않으면 앱이 켜지지 않은 것으로 본다.
+- 화면과 백엔드를 나눈 앱(13번)의 백엔드는 `backend/` 폴더에 두고 아래를 지킨다.
+  - 포트 기본값은 8081로 적는다(`server.port: ${PORT:8081}`). 개발환경은 백엔드에 `PORT`로 8081을 넣고, 내 PC에서 `PORT` 없이 켜도 화면의 기본 연결 주소(`http://127.0.0.1:8081`, TS-10)와 맞는다.
+  - API 주소는 모두 `/api/…`로 시작한다(`@RequestMapping("/api/...")`). 화면은 `/api/…` 요청만 백엔드로 넘긴다(TS-10).
+  - 상태 확인 주소 `/healthz`를 두고 로그인 없이 200을 돌려준다. 본문에는 상태만 싣는다. 개발환경이 이 주소로 앱이 준비됐는지 보고, 없거나 200이 아니면 앱 전체가 켜지지 않은 것으로 본다. Actuator를 쓰면 `health`를 `/healthz`로 매핑하고(`management.endpoints.web.base-path: /`, `management.endpoints.web.path-mapping.health: healthz`) 상세 정보를 끈다(`management.endpoint.health.show-details: never`). Actuator를 쓰지 않으면 `/healthz` Controller를 따로 둔다.
+  - 로그인 없이 받는 주소는 `/healthz` 하나뿐이다. Spring Security 설정에서 `/healthz`만 `permitAll()`로 열고, 그 밖의 모든 요청은 `x-goog-iap-jwt-assertion` 헤더의 토큰을 검증해 로그인한 사람을 정한다. 토큰이 없거나 틀리면 401로 거절한다(10번, JV-3).
+    - 검증은 서명·발급자·대상(audience)·만료를 모두 확인한다. 하나도 빼지 않는다.
+    - 요청이 `127.0.0.1`에서 왔다는 것이나 다른 `x-goog-…` 헤더만으로 믿지 않는다.
+    - 검증과 권한 확인은 `common/security/`(JV-2) 한 곳에 둔다. `/healthz`와 앞부분이 같은 주소, 다른 Actuator 엔드포인트(JV-3), API 문서 화면, 관리용 주소까지 로그인 없이 열지 않는다.
+  - DB 접속 정보와 Flyway 마이그레이션은 백엔드에만 둔다. 화면은 DB에 접근하지 않고 백엔드의 `/api/…`를 불러 데이터를 받는다(TS-4).
+
+```yaml
+# backend/src/main/resources/application.yml (화면과 백엔드를 나눈 앱)
+server:
+  port: ${PORT:8081}
+management:
+  endpoints:
+    web:
+      base-path: /
+      path-mapping:
+        health: healthz
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+```
+
+#### AI 코딩 도구에 알려 줄 문장
+
+사용자가 AI 코딩 도구에 Spring Boot 앱의 실행·배포 설정을 요청하면 아래 문장을 쓰도록 안내한다.
+
+> 이 Spring Boot 앱은 Google Buildpacks로 빌드돼. 포트는 숫자로 고정하지 말고 `application.yml`에 `server.port: ${PORT:8080}`으로 받아 줘. 화면과 백엔드를 나눈 앱이면 백엔드는 `backend/` 폴더에 두고 `server.port: ${PORT:8081}`로 받아. API 주소는 모두 `/api/…`로 시작하게 하고, `/healthz`는 로그인 없이 200을 돌려줘(Actuator면 health를 `/healthz`로 매핑하고 상세 정보는 꺼). Spring Security에서 `/healthz`만 열고, 그 밖의 요청은 `x-goog-iap-jwt-assertion` 토큰의 서명·발급자·대상·만료를 검증하고 실패하면 401로 거절해 줘.

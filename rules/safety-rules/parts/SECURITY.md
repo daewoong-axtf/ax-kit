@@ -132,7 +132,12 @@
 - 재시작 뒤에도 남아야 하거나 여러 서버가 함께 써야 하는 상태는 메모리나 로컬 파일이 아니라 PostgreSQL에 저장한다.
 - DB 테이블 구조는 마이그레이션 파일로만 바꾼다(PY-3, JV-3). 운영 DB를 손으로 고치거나 앱 시작 시 자동 생성하지 않는다.
 - 실행 환경에 따라 달라지는 설정은 코드에 넣지 않고 환경 변수로 관리한다.
-- 사내 표준 템플릿의 폴더 구조를 따르고, 프론트엔드·백엔드를 각각 컨테이너로 실행할 수 있게 만든다(`Dockerfile`은 각 폴더에 하나). FastAPI + HTML, Spring Boot + Thymeleaf 구조는 컨테이너 1개로 실행한다. 템플릿이 정해져 있지 않거나 찾을 수 없으면 스택 규칙의 구조를 쓰고, 임의로 바꾸지 않는다.
+- 화면과 백엔드를 나누는 앱은 저장소 맨 위에 `frontend/`(Next.js)와 `backend/`(FastAPI 또는 Spring Boot) 두 폴더를 두고, 각 폴더를 따로 실행할 수 있게 만든다. 맨 위 폴더에는 앱 파일(`package.json`·`pyproject.toml`·`requirements.txt`·`pom.xml`·`build.gradle`·`build.gradle.kts`·`Procfile`)을 두지 않는다. 규칙 파일과 `README.md`는 맨 위 폴더에 둔다.
+  - 이유: 앱허브 개발환경은 맨 위 폴더에 앱 파일이 없고 `frontend/`·`backend/`가 둘 다 있을 때만 화면과 백엔드를 따로 만들어 함께 켠다. 다른 이름(`web/`·`api/`, `apps/web`·`apps/api` 등)을 쓰면 빌드가 실패하고, 맨 위에 앱 파일이 있으면 맨 위 폴더만 앱으로 만들어 백엔드가 켜지지 않는다.
+  - 사내 표준 템플릿이 다른 폴더 이름을 쓰더라도 이 두 이름을 쓴다.
+- FastAPI + HTML, Spring Boot + Thymeleaf처럼 화면과 백엔드를 나누지 않는 앱은 맨 위 폴더에 두고 하나로 실행한다(단일 앱).
+- 앱허브 개발환경 빌드는 `Dockerfile`을 쓰지 않는다. 실행 명령은 `Procfile`(PY-10)이나 `package.json`의 `start`(TS-1)에 두고, 포트는 숫자로 고정하지 않고 환경 변수 `PORT`로 받는다(TS-1, PY-10, JV-10).
+- 그 밖의 폴더 구조는 사내 표준 템플릿을 따른다. 템플릿이 정해져 있지 않거나 찾을 수 없으면 스택 규칙의 구조를 쓰고, 임의로 바꾸지 않는다.
 - SQLite는 쓰지 않는다. 로컬 개발도 PostgreSQL로 한다. SQLite를 발견하면 "SQLite를 PostgreSQL로 옮기기" 순서로 마이그레이션한다.
 
 ## 14. 입력과 사용량에 기본 한도를 둔다
