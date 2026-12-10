@@ -1,0 +1,32 @@
+name: Test
+
+# PR마다 가드 테스트(pnpm test)를 돌린다. main에 머지하기 전에 실패를 잡는다.
+# 릴리즈 PR은 GITHUB_TOKEN으로 만들어져 이 워크플로가 자동으로 돌지 않는다.
+# 그래서 릴리즈 PR을 머지한 뒤 main에서는 release.yml의 test 잡이 한 번 더 막는다.
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    env:
+      HUSKY: 0
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          fetch-tags: true
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm test
