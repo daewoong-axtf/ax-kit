@@ -1,5 +1,17 @@
 # Changelog
 
+## [3.0.0](https://github.com/daewoong-axtf/ax-kit/compare/safety-rules-v2.2.0...safety-rules-v3.0.0) (2026-12-10)
+
+
+### ⚠ BREAKING CHANGES
+
+* **safety-rules:** WORKFLOW.md의 상황별 절을 AX-CHECK·REFACTOR·MIGRATE-SQLITE 조각으로 나눔 ([#61](https://github.com/daewoong-axtf/ax-kit/issues/61))
+
+### 새로 추가된 기능
+
+* **safety-rules:** WORKFLOW.md의 상황별 절을 AX-CHECK·REFACTOR·MIGRATE-SQLITE 조각으로 나눔 ([#61](https://github.com/daewoong-axtf/ax-kit/issues/61)) ([fab8551](https://github.com/daewoong-axtf/ax-kit/commit/fab8551509d60ac45a0d6a9a08b4e194a5d9fc80))
+* **safety-rules:** 화면·백엔드를 나눈 앱(frontend/·backend/)의 폴더·실행 규칙 추가 ([#60](https://github.com/daewoong-axtf/ax-kit/issues/60)) ([27e23c0](https://github.com/daewoong-axtf/ax-kit/commit/27e23c00ff6dd689f807956bbdacae4010f57605))
+
 ## [2.2.0](https://github.com/daewoong-axtf/ax-kit/compare/safety-rules-v2.1.0...safety-rules-v2.2.0) (2026-12-07)
 
 
