@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.0](https://github.com/daewoong-axtf/ax-kit/compare/rules-v1.2.0...rules-v1.3.0) (2026-12-10)
+
+
+### 새로 추가된 기능
+
+* **rules:** safety-rules 스킬 진입 파일에서 GEMINI.md를 빼고 지원 AI 도구 표기를 Codex · Grok Build · Antigravity로 바꿈 ([#63](https://github.com/daewoong-axtf/ax-kit/issues/63)) ([3c948f0](https://github.com/daewoong-axtf/ax-kit/commit/3c948f0817184e281410dd6b3e5baadb9c3aa3dc))
+
 ## [1.2.0](https://github.com/daewoong-axtf/ax-kit/compare/rules-v1.1.0...rules-v1.2.0) (2026-12-07)
 
 
