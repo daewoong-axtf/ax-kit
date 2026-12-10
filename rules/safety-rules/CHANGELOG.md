@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.0.1](https://github.com/daewoong-axtf/ax-kit/compare/safety-rules-v3.0.0...safety-rules-v3.0.1) (2026-12-10)
+
+
+### 수정된 문제
+
+* **safety-rules:** 규칙 머리말의 진입 파일 안내에서 Cursor · Gemini CLI를 빼고 Grok Build · Antigravity로 바꿈 ([#64](https://github.com/daewoong-axtf/ax-kit/issues/64)) ([c312371](https://github.com/daewoong-axtf/ax-kit/commit/c312371757ac9cb3aede37c212f6ed969df19ff5))
+
 ## [3.0.0](https://github.com/daewoong-axtf/ax-kit/compare/safety-rules-v2.2.0...safety-rules-v3.0.0) (2026-12-10)
 
 
