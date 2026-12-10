@@ -109,12 +109,15 @@ Host: daewoong-axtf.github.io
 
 | 조각 | 내용 | 적용 |
 | --- | --- | --- |
-| `WORKFLOW.md` | 작업 방식 — 적용 대상과 기술 스택, 스택 판별, AX 검사와 핸드오프, 개발 순서 | 항상 |
+| `WORKFLOW.md` | 작업 방식 — 상황별 규칙 파일 표, 적용 대상과 기술 스택, 스택 판별, AX 검사 시점, 개발 순서, 규격화 원칙 | 항상 |
 | `SECURITY.md` | 공통 규칙 1~17번 | 항상 |
 | `COMMIT.md` | 커밋 규칙 | 항상 |
 | `STACK-TS.md` | TypeScript + React(Next.js) 규칙 (TS-1~TS-10) | 프론트엔드 코드 |
 | `STACK-PY.md` | Python + FastAPI 규칙 (PY-1~PY-10) | Python 백엔드 코드 |
 | `STACK-JV.md` | Java·Kotlin + Spring Boot 규칙 (JV-1~JV-10) | Java·Kotlin 백엔드 코드 |
+| `AX-CHECK.md` | AX 검사 절차 — 채점 방법, 리포트 양식, 검사 후 안내, 마이그레이션 대화, 리팩토링, 핸드오프 | 검사·점검·규칙 마이그레이션 요청, 새 앱 첫 기능 완성·공유 전, 리포트가 없는 기존 앱 (3.0.0부터) |
+| `REFACTOR.md` | 리팩토링 절차 — 규격화와 리팩토링, 테스트가 없는 프로젝트, 코드 악취와 대응 기법 | 리팩토링·구조 변경, 표준 밖 스택 옮기기, 테스트가 없는 앱 (3.0.0부터) |
+| `MIGRATE-SQLITE.md` | SQLite를 PostgreSQL로 옮기기 | SQLite를 발견했을 때 (3.0.0부터) |
 
 ### Response `200 OK`
 
@@ -128,7 +131,8 @@ Host: daewoong-axtf.github.io
 ```
 
 - 조각에는 버전과 기준일이 적혀 있지 않다. 1번의 값을 쓴다.
-- 조각은 서로를 파일 이름이 아니라 규칙 번호(`10번`, `TS-1`)와 절 이름(`"스택 판별"`)으로 가리킨다. 번호만 쓴 참조는 `SECURITY.md`, 스택 판별과 AX 검사는 `WORKFLOW.md`에 있다. 일부만 넣으면 가리키는 곳이 없는 참조가 생기므로 **조각은 모두 함께 넣는 것을 권한다.**
+- 조각은 서로를 규칙 번호(`10번`, `TS-1`)와 절 이름(`"스택 판별"`)으로 가리킨다. 번호만 쓴 참조는 `SECURITY.md`, 스택 판별은 `WORKFLOW.md`에 있다. 일부만 넣으면 가리키는 곳이 없는 참조가 생기므로 **조각은 모두 함께 넣는 것을 권한다.**
+- 3.0.0부터 `WORKFLOW.md`의 상황별 절을 `AX-CHECK.md`·`REFACTOR.md`·`MIGRATE-SQLITE.md`로 나눴다. 대화마다 늘 읽게 할 것은 `WORKFLOW.md`·`SECURITY.md`·`COMMIT.md`이고, 상황별 조각과 `STACK-*.md`는 같은 폴더에 두기만 하면 된다. 에이전트는 `WORKFLOW.md`의 "상황별 규칙 파일" 표와 각 규칙 자리의 "`○○.md`를 연다" 줄을 보고 파일 이름으로 열어 읽는다. 그래서 조각 파일 이름을 바꾸지 말고 받은 이름 그대로 둔다.
 - 에이전트가 조각을 읽게 하는 지시("작업 전에 이 파일들을 읽는다", `@SECURITY.md` 등)는 받는 쪽이 자기 진입 파일에 적는다. 조각 안에는 그런 지시가 없다.
 - AI 도구마다 진입 파일과 가져오기 방식이 다르다. Claude Code `CLAUDE.md`·Gemini CLI `GEMINI.md`는 `@파일` 가져오기로 내용을 펼치지만, Codex `AGENTS.md`에는 가져오기가 없고 기본 32KiB에서 잘라 읽는다. 조각이나 통합본을 `AGENTS.md`에 그대로 붙이지 말고, 에이전트가 파일을 열어 읽도록 지시한다.
 

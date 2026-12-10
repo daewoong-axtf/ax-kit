@@ -35,12 +35,15 @@ curl https://daewoong-axtf.github.io/ax-kit/guides/safety-rules/latest.md
 ```
 rules/safety-rules/
   parts/                      정본. 규칙은 여기서만 고친다
-    WORKFLOW.md               작업 방식 — 적용 대상과 기술 스택, 스택 판별, AX 검사와 핸드오프, 개발 순서
-    SECURITY.md               공통 규칙 1~17번
-    COMMIT.md                 커밋 규칙
-    STACK-TS.md               TypeScript + React(Next.js) 규칙 (TS-1~TS-10)
-    STACK-PY.md               Python + FastAPI 규칙 (PY-1~PY-10)
-    STACK-JV.md               Java·Kotlin + Spring Boot 규칙 (JV-1~JV-10)
+    WORKFLOW.md               늘 읽음. 작업 방식 — 상황별 규칙 파일 표, 적용 대상과 기술 스택, 스택 판별, AX 검사 시점, 개발 순서, 규격화 원칙
+    SECURITY.md               늘 읽음. 공통 규칙 1~17번
+    COMMIT.md                 늘 읽음. 커밋 규칙
+    STACK-TS.md               코드를 다룰 때 그 스택 하나. TypeScript + React(Next.js) 규칙 (TS-1~TS-10)
+    STACK-PY.md               코드를 다룰 때 그 스택 하나. Python + FastAPI 규칙 (PY-1~PY-10)
+    STACK-JV.md               코드를 다룰 때 그 스택 하나. Java·Kotlin + Spring Boot 규칙 (JV-1~JV-10)
+    AX-CHECK.md               상황별. 검사·점검 요청 등 — 채점 방법, 리포트 양식, 마이그레이션 대화, 리팩토링, 핸드오프
+    REFACTOR.md               상황별. 리팩토링할 때 — 규격화와 리팩토링, 테스트가 없는 프로젝트, 코드 악취와 대응 기법
+    MIGRATE-SQLITE.md         상황별. SQLite를 발견했을 때 — SQLite를 PostgreSQL로 옮기기
   daewoong-coding-guide.md    통합본. 조각을 위 순서로 합친 생성 파일 — 직접 고치지 않는다
   version.txt                 지금 버전. release-please가 올린다 — 직접 고치지 않는다
   CHANGELOG.md                변경 기록. release-please가 쓴다 — 직접 고치지 않는다
@@ -48,7 +51,7 @@ rules/safety-rules/
 ```
 
 - **통합본**은 현업이 AX Desk에서 한 번에 복사하거나 파일로 받는 원페이지다.
-- **조각**은 앱 저장소에 파일을 나눠 넣는 서비스(AppHub)가 받아 쓴다.
+- **조각**은 앱 저장소에 파일을 나눠 넣는 서비스(AppHub)가 받아 쓴다. `WORKFLOW.md`·`SECURITY.md`·`COMMIT.md`는 대화마다 늘 읽고, 나머지는 `WORKFLOW.md`의 "상황별 규칙 파일" 표에 적힌 상황이 되면 에이전트가 파일을 열어 읽는다.
 - 둘은 같은 내용이고 버전도 하나다(`safety-rules-vX.Y.Z`). 조각마다 따로 버전을 매기지 않는다.
 
 ## 고치고 배포하기
@@ -67,10 +70,16 @@ rules/safety-rules/
 
 `parts/` 안의 파일만 고친다. `daewoong-coding-guide.md`를 직접 고치면 다음 빌드에서 지워진다.
 
-- 다른 조각의 내용을 가리킬 때는 파일 이름을 쓰지 않는다. 규칙 번호(`10번`, `TS-1`)나 절 이름(`"스택 판별"`)으로 쓴다. 통합본에서도 조각에서도 통하는 말이어야 한다.
-- 규칙 전체를 가리킬 때 "이 파일"이라고 쓰지 않는다. 조각으로 나눠 넣으면 그 조각 하나만 뜻하게 된다. "이 규칙"으로 쓴다.
+- 다른 조각의 내용은 규칙 번호(`10번`, `TS-1`)나 절 이름(`"스택 판별"`)으로 가리킨다. 통합본에서도 조각에서도 통하는 말이어야 한다.
+- **상황별 조각은 파일 이름으로 연결한다.** Codex·Cursor는 `@파일` 가져오기가 없어 에이전트가 파일을 직접 열어야 하므로, 어떤 상황에서 어느 파일을 여는지가 파일 이름으로 이어져야 한다.
+  - `WORKFLOW.md`의 "상황별 규칙 파일" 표에 상황(요청 문구 · 발견 조건) → 열 파일 이름 → 그 파일의 내용을 적는다. 상황별 조각을 더하면 이 표에 행을 더한다.
+  - 그 규칙이 원래 있던 자리(예: "작업을 마칠 때", 13번의 SQLite 금지)에도 "`○○.md`를 연다"를 한 줄 남긴다. 어느 경로로 읽어도 파일로 이어지게 한다.
+  - 다른 조각의 내용을 열어 봐야 하는 곳은 절 이름과 함께 파일 이름을 쓴다(예: `` `REFACTOR.md`의 "테스트가 없는 프로젝트" ``).
+  - 상황별 조각 맨 위에는 언제 읽는 부분인지와, 늘 읽는 조각(`WORKFLOW.md`·`SECURITY.md`·`COMMIT.md`)과 함께 적용된다는 것을 적는다.
+  - 통합본 첫머리 표에 부분마다 조각 파일 이름이 찍히므로 통합본에서도 파일 이름으로 그 부분을 찾을 수 있다. 조각에 적은 파일 이름이 실제 조각인지는 `pnpm test`가 확인한다.
+- 규칙 전체를 가리킬 때 "이 파일"이라고 쓰지 않는다. 조각으로 나눠 넣으면 그 조각 하나만 뜻하게 된다. "이 규칙"으로 쓴다. 조각 자신을 가리킬 때는 "이 부분"으로 쓴다.
 - 버전과 기준일은 조각에 적지 않는다. 빌드가 통합본 첫머리에 찍는다.
-- 조각을 더하거나 이름을 바꾸면 `scripts/build-rules.ts`의 `PARTS`(합치는 순서, 통합본 첫머리 표)도 고친다.
+- 조각을 더하거나 이름을 바꾸면 `scripts/build-rules.ts`의 `PARTS`(합치는 순서, 통합본 첫머리 표), 이 README의 폴더 구성, `safety-rules/API.md`의 조각 표도 고친다. 받는 쪽(AppHub)이 조각을 이름으로 받아 넣으므로 계약 변경이다. `feat!:`로 커밋하고 `BREAKING CHANGE:` 꼬리말에 바뀐 조각 이름·개수와 받는 쪽이 할 일을 적는다.
 
 ### 2. 커밋하고 main에 머지한다
 
