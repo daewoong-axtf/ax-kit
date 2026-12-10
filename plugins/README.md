@@ -6,7 +6,7 @@ AX팀이 함께 쓰는 Claude 스킬이다. 이 저장소가 Claude 플러그인
 | --- | --- | --- | --- |
 | `ax` | AX팀 업무 스킬 두 개. [`write-prd`](ax/skills/write-prd/SKILL.md) — 노션 'PRD 작성 기준'을 매번 읽어 그대로 PRD를 쓰고 'AX PRD 문서' DB에 저장한다. 기존 PRD 점검도 한다. [`mail-inquiry-log`](ax/skills/mail-inquiry-log/SKILL.md) — 메일·웍스 문의와 AX팀 대응을 노션 'AX 라운지 메일·메신저 문의' DB에 정해진 형식으로 기록한다 | Notion — 'PRD 작성 기준' · 'AX PM 문서' 페이지, 'AX PRD 문서' DB, 'AX 라운지 메일·메신저 문의' DB | [![ax](https://img.shields.io/github/v/tag/daewoong-axtf/ax-kit?filter=ax-v*&sort=semver&label=%EC%B5%9C%EC%8B%A0)](https://github.com/daewoong-axtf/ax-kit/tags) |
 | [`dds`](dds/skills/dds/SKILL.md) | Daewoong Design System을 프로젝트에 설정하고, 화면을 만들거나 고칠 때 토큰·컴포넌트를 적용한 뒤 `web-design-guidelines` · `ux-heuristics` 스킬로 점검한다 | GitHub 접속 — 설정 프롬프트와 점검 스킬 두 개를 처음 한 번, 새 버전으로 올릴 때 그 버전의 저장소를 받아 온다 | [![dds](https://img.shields.io/github/v/tag/daewoong-axtf/ax-kit?filter=dds-v*&sort=semver&label=%EC%B5%9C%EC%8B%A0)](https://github.com/daewoong-axtf/ax-kit/tags) |
-| [`rules`](rules/skills/safety-rules/SKILL.md) | 「AI로 만든 웹앱 최소 안전 규칙」을 프로젝트에 넣고, 새 버전이 나오면 올린다. 규칙 원문은 `daewoong-coding-guide.md`로 두고 `CLAUDE.md` · `AGENTS.md` · `GEMINI.md`가 그 파일을 가리키게 한다 | 인터넷 접속 — 릴리즈된 규칙 원문을 받아 온다 | [![rules](https://img.shields.io/github/v/tag/daewoong-axtf/ax-kit?filter=rules-v*&sort=semver&label=%EC%B5%9C%EC%8B%A0)](https://github.com/daewoong-axtf/ax-kit/tags) |
+| [`rules`](rules/skills/safety-rules/SKILL.md) | 「AI로 만든 웹앱 최소 안전 규칙」을 프로젝트에 넣고, 새 버전이 나오면 올린다. 규칙 원문은 `daewoong-coding-guide.md`로 두고 `CLAUDE.md` · `AGENTS.md`가 그 파일을 가리키게 한다 | 인터넷 접속 — 릴리즈된 규칙 원문을 받아 온다 | [![rules](https://img.shields.io/github/v/tag/daewoong-axtf/ax-kit?filter=rules-v*&sort=semver&label=%EC%B5%9C%EC%8B%A0)](https://github.com/daewoong-axtf/ax-kit/tags) |
 
 ## 설치
 
@@ -40,15 +40,15 @@ Customize → Plugins → Add → Add marketplace에 `daewoong-axtf/ax-kit`을 �
 
 \+ → Add plugins에서 `ax-kit` 플러그인을 고른다. 마켓플레이스가 목록에 없으면 위 Claude Code 명령으로 먼저 등록한다.
 
-**Codex · Cursor 등 다른 AI 도구**
+**Codex · Grok Build · Antigravity 등 다른 AI 도구**
 
-`dds`은 프로젝트 맨 위 폴더에서 아래 명령으로도 설치한다. 스킬이 프로젝트의 `.agents/skills/`에 들어가 그 프로젝트를 여는 AI 도구가 함께 쓴다.
+`dds`은 프로젝트 맨 위 폴더에서 아래 명령으로도 설치한다. 스킬이 프로젝트의 `.agents/skills/`(Codex · Antigravity)나 `.grok/skills/`(Grok Build)에 들어가 그 프로젝트를 여는 AI 도구가 쓴다.
 
 ```
 npx skills add daewoong-axtf/ax-kit --skill dds
 ```
 
-`rules`도 같은 방법으로 `safety-rules` 스킬만 설치한다. ChatGPT의 Codex처럼 Claude 플러그인을 쓰지 못하는 도구는 이쪽을 쓴다.
+`rules`도 같은 방법으로 `safety-rules` 스킬만 설치한다. Codex · Grok Build · Antigravity처럼 Claude 플러그인을 쓰지 못하는 도구는 이쪽을 쓴다.
 
 ```
 npx skills add daewoong-axtf/ax-kit --skill safety-rules
@@ -136,7 +136,7 @@ PRD 써줘 — https://www.notion.so/<티켓 또는 회의록>
 | `/dds:update` | 프로젝트의 디자인 시스템을 최신 버전으로 올린다 |
 | `/dds:check` | 화면을 디자인 시스템과 점검 스킬 두 개로 점검한다 |
 
-커맨드는 `플러그인:스킬` 모양이다. 세 커맨드는 `dds` 스킬 원문의 해당 절을 읽고 따르는 짧은 스킬이라, 절차는 [`dds` 스킬](dds/skills/dds/SKILL.md) 한 곳에만 있다. Codex · Cursor처럼 `npx skills add … --skill dds`로 `dds` 스킬만 설치한 곳에서는 `/dds setup`, `/dds update`, `/dds check`로 쓴다.
+커맨드는 `플러그인:스킬` 모양이다. 세 커맨드는 `dds` 스킬 원문의 해당 절을 읽고 따르는 짧은 스킬이라, 절차는 [`dds` 스킬](dds/skills/dds/SKILL.md) 한 곳에만 있다. Codex · Grok Build · Antigravity처럼 `npx skills add … --skill dds`로 `dds` 스킬만 설치한 곳에서는 `/dds setup`, `/dds update`, `/dds check`로 쓴다.
 
 디자인 시스템 버전(`design-system-vX.Y.Z`)과 `dds` 플러그인 버전(`dds-vX.Y.Z`)은 따로 오른다. 4번은 디자인 시스템을 올리는 것이고, 플러그인 자체를 올리는 법은 아래 [업데이트](#업데이트)에 있다. 최신 디자인 시스템 버전은 [릴리즈](https://github.com/daewoong-axtf/ax-kit/releases)에서 본다.
 
@@ -152,12 +152,12 @@ PRD 써줘 — https://www.notion.so/<티켓 또는 회의록>
 "최소 안전 규칙 넣어줘", "안전 규칙 최신 버전으로 올려줘"라고 말해도 된다. 버전을 말하면("안전 규칙 1.2.0으로") 그 버전을 넣는다.
 
 - [릴리즈된 규칙 원문](../rules/README.md#다른-서비스에서-받아-쓰기)을 받아 프로젝트 맨 위 폴더에 `daewoong-coding-guide.md`로 그대로 둔다. 내용은 고치지 않는다.
-- `CLAUDE.md` · `AGENTS.md` · `GEMINI.md`에는 그 파일을 읽으라는 짧은 블록만 넣는다. 이미 있던 프로젝트 고유 내용은 그대로 남는다. 그래서 다음에 올릴 때는 규칙 파일 하나만 바뀐다.
+- `CLAUDE.md` · `AGENTS.md`에는 그 파일을 읽으라는 짧은 블록만 넣는다. 이미 있던 프로젝트 고유 내용은 그대로 남는다. 그래서 다음에 올릴 때는 규칙 파일 하나만 바뀐다.
 - 프로젝트의 버전이 넣을 버전과 같으면 "이미 그 버전이다"라고 알리고 멈춘다.
-- 규칙 원문의 이름을 바꿔 `CLAUDE.md` · `AGENTS.md` · `GEMINI.md`로 쓰던 프로젝트는 규칙을 `daewoong-coding-guide.md`로 옮긴다. 그 파일에 덧붙여 쓴 내용이 있으면 남길지 한 번 묻는다.
+- 규칙 원문의 이름을 바꿔 `CLAUDE.md` · `AGENTS.md`로 쓰던 프로젝트는 규칙을 `daewoong-coding-guide.md`로 옮긴다. 그 파일에 덧붙여 쓴 내용이 있으면 남길지 한 번 묻는다.
 - 올렸으면 그사이 바뀐 규칙을 요약해 준다. 새 규칙은 새 대화부터 읽힌다. 커밋은 하지 않는다.
 
-Codex 등 `safety-rules` 스킬만 설치한 곳에서는 `/safety-rules`라고 하거나 같은 말로 시킨다. 이때 진입 파일은 `AGENTS.md`이고, Gemini CLI는 `GEMINI.md`다. 진입 파일이 하나도 없을 때 만드는 파일이 이것이고, 이미 있는 진입 파일에는 모두 넣는다. Claude Code의 `/rules:safety-rules`와 Codex의 `/safety-rules`는 같은 스킬이라, 예전 안내의 `/rules:apply`(`safety-rules` 스킬 원문을 읽고 따르는 짧은 스킬)도 같은 일을 한다. 절차는 [`safety-rules` 스킬](rules/skills/safety-rules/SKILL.md) 한 곳에만 있다.
+Codex · Grok Build · Antigravity 등 `safety-rules` 스킬만 설치한 곳에서는 `/safety-rules`라고 하거나 같은 말로 시킨다. 이때 진입 파일은 `AGENTS.md`다. 진입 파일이 하나도 없을 때 만드는 파일이 이것이고, 이미 있는 진입 파일(`CLAUDE.md` · `AGENTS.md`)에는 모두 넣는다. 네 도구 모두 `AGENTS.md`를 읽는다. `GEMINI.md`는 새로 만들지 않고 블록도 넣지 않으며, 예전 버전이 넣어 둔 블록은 그대로 둔다. `CLAUDE.md` · `AGENTS.md`가 심볼릭 링크나 `@GEMINI.md` 줄로 `GEMINI.md`를 불러오면 그 진입 파일의 일부로 보고 링크를 끊지 않는다. 이렇게 보는 것은 진입 파일끼리의 링크 · 가져오기뿐이고, `@README.md`처럼 다른 문서를 불러오는 줄은 블록을 넣을 곳을 정할 때 따라가지 않는다. Claude Code의 `/rules:safety-rules`와 Codex의 `/safety-rules`는 같은 스킬이라, 예전 안내의 `/rules:apply`(`safety-rules` 스킬 원문을 읽고 따르는 짧은 스킬)도 같은 일을 한다. 절차는 [`safety-rules` 스킬](rules/skills/safety-rules/SKILL.md) 한 곳에만 있다.
 
 AX Desk에서 규칙을 복사하거나 파일로 받아 쓰는 방법은 그대로 쓸 수 있다. 이 커맨드는 같은 원문을 받아 넣는 일을 대신한다.
 
