@@ -27,12 +27,36 @@ test('조각은 "# 제목"으로 시작하고 제목이 겹치지 않는다', ()
   assert.equal(new Set(titles).size, titles.length)
 })
 
-test('조각은 다른 조각을 파일 이름이나 순서 번호로 가리키지 않는다 — 규칙 번호(10번, TS-1)와 절 이름으로 가리킨다', () => {
-  const names = new RegExp(PARTS.map((p) => p.file.replace('.', '\\.')).join('|'))
+test('조각은 통합본에서만 통하는 순서 번호나 버전 · 기준일을 적지 않는다', () => {
   for (const { file, text } of parts) {
-    assert.doesNotMatch(text, names, `${file}: 조각 파일 이름을 적었다`)
     assert.doesNotMatch(text, /\d번 부분/, `${file}: "N번 부분"은 통합본에서만 통한다`)
     assert.doesNotMatch(text, /\(v\d+\.\d+\.\d+\)|기준일: \d{4}/, `${file}: 버전 · 기준일은 빌드가 찍는다`)
+  }
+})
+
+test('조각에 적은 조각 파일 이름은 모두 실제 조각이다', () => {
+  const known = new Set<string>(PARTS.map((p) => p.file))
+  const outside = new Set(['README.md', 'CLAUDE.md', 'AGENTS.md', 'GEMINI.md'])
+  for (const { file, text } of parts) {
+    for (const [, name] of text.matchAll(/`([A-Z][A-Z0-9-]*\.md)`/g)) {
+      if (!outside.has(name)) assert.ok(known.has(name), `${file}: 없는 조각 \`${name}\`을 가리킨다`)
+    }
+  }
+})
+
+test('상황별 조각은 작업 방식의 "상황별 규칙 파일" 표에 파일 이름으로 있고, 첫머리에 언제 읽는지와 함께 적용할 규칙을 적는다', () => {
+  const workflow = parts.find((p) => p.file === 'WORKFLOW.md')!.text
+  const table = workflow.slice(workflow.indexOf('## 상황별 규칙 파일'), workflow.indexOf('\n## ', workflow.indexOf('## 상황별 규칙 파일') + 1))
+  assert.match(table, /처음부터 끝까지 읽고 그대로 따른다/)
+  for (const { file, scope } of PARTS) {
+    if (scope === '항상') continue
+    assert.ok(table.includes(`\`${file}\``), `${file}: "상황별 규칙 파일" 표에 없다`)
+  }
+  for (const file of ['AX-CHECK.md', 'REFACTOR.md', 'MIGRATE-SQLITE.md']) {
+    const text = parts.find((p) => p.file === file)!.text
+    const head = text.slice(0, text.indexOf('\n## '))
+    assert.match(head, /처음부터 끝까지 읽고 그대로 따른다/, `${file}: 첫머리에 언제 읽는지가 없다`)
+    assert.match(head, /`WORKFLOW\.md`[\s\S]*`SECURITY\.md`[\s\S]*함께 적용한다/, `${file}: 첫머리에 함께 적용할 규칙이 없다`)
   }
 })
 
@@ -43,7 +67,8 @@ test('제목을 한 단계 내리되 코드 블록 안의 #은 그대로 둔다'
 test('통합본 첫머리에 버전 · 기준일과 조각 표가 들어간다', () => {
   const out = buildGuide(parts, '9.8.7', '2026-12-31')
   assert.deepEqual(readStamp(out), { version: '9.8.7', date: '2026-12-31' })
-  assert.match(out, /이 파일은 여섯 부분으로 되어 있다\./)
+  assert.match(out, /이 파일은 아홉 부분으로 되어 있다\./)
+  assert.match(out, /\| 리팩토링 절차 \| `REFACTOR\.md` \|/)
   for (const { file, text } of parts) assert.ok(out.includes(`| ${partTitle(text, file)} |`), file)
 })
 

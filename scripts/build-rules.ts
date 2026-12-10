@@ -13,7 +13,7 @@ export const GUIDE_PATH = `${RULES_DIR}/daewoong-coding-guide.md`
 
 /** 합치는 순서. 통합본 첫머리의 표도 여기서 만든다 */
 export const PARTS = [
-  { file: 'WORKFLOW.md', summary: '적용 대상과 기술 스택, AX 검사와 핸드오프, 개발 순서, 규격화 원칙', scope: '항상' },
+  { file: 'WORKFLOW.md', summary: '상황별 규칙 파일, 적용 대상과 기술 스택, 스택 판별, AX 검사 시점, 개발 순서, 규격화 원칙', scope: '항상' },
   { file: 'SECURITY.md', summary: '모든 웹앱의 보안·운영 규칙(1~17번)', scope: '항상' },
   { file: 'COMMIT.md', summary: '커밋 메시지, 커밋 단위, 커밋하지 않는 것', scope: '항상' },
   {
@@ -30,6 +30,21 @@ export const PARTS = [
     file: 'STACK-JV.md',
     summary: '백엔드의 도구·구조·아키텍처·코드 스타일(JV-1~JV-10)',
     scope: 'Java·Kotlin 백엔드 코드, Spring Boot가 제공하는 Thymeleaf 화면',
+  },
+  {
+    file: 'AX-CHECK.md',
+    summary: '채점 방법, 리포트 양식, 검사 후 안내, 마이그레이션 대화, 리팩토링, 핸드오프',
+    scope: '검사·점검·규칙 마이그레이션 요청, 새 앱 첫 기능 완성·공유 전, 리포트가 없는 기존 앱',
+  },
+  {
+    file: 'REFACTOR.md',
+    summary: '규격화와 리팩토링, 테스트가 없는 프로젝트, 코드 악취와 대응 기법',
+    scope: '리팩토링·구조 변경, 표준 밖 스택 옮기기, 테스트가 없는 앱',
+  },
+  {
+    file: 'MIGRATE-SQLITE.md',
+    summary: 'SQLite를 PostgreSQL로 옮기는 순서',
+    scope: 'SQLite를 발견했을 때',
   },
 ] as const
 
@@ -58,7 +73,7 @@ export function buildGuide(parts: { file: string; text: string }[], version: str
   const rows = parts.map(({ file, text }) => {
     const meta = PARTS.find((p) => p.file === file)
     if (!meta) throw new Error(`${file}: PARTS에 없는 조각이다`)
-    return `| ${partTitle(text, file)} | ${meta.summary} | ${meta.scope} |`
+    return `| ${partTitle(text, file)} | \`${file}\` | ${meta.summary} | ${meta.scope} |`
   })
   const head = [
     `# AI로 만든 웹앱 최소 안전 규칙 (v${version})`,
@@ -67,10 +82,10 @@ export function buildGuide(parts: { file: string; text: string }[], version: str
     `- 기준일: ${date}`,
     '- 용도: 코딩 에이전트로 업무용 웹앱을 새로 만들거나 이미 만든 앱에 적용할 때 넣는 규칙 파일 원문. 앱 폴더 맨 위에 `daewoong-coding-guide.md` 이름 그대로 두고, 쓰는 AI 도구의 진입 파일(Claude Code `CLAUDE.md`, Codex·Cursor `AGENTS.md`, Gemini CLI `GEMINI.md`)에 "작업 전에 `daewoong-coding-guide.md`를 처음부터 끝까지 읽고 따른다"는 줄을 넣어 가리키게 한다. 이름을 바꿔 진입 파일로 쓰지 않는다. 도구가 진입 파일을 일정 크기에서 잘라 읽으면 뒤쪽 규칙이 빠진다.',
     '',
-    `이 파일은 ${COUNT[parts.length] ?? parts.length} 부분으로 되어 있다.`,
+    `이 파일은 ${COUNT[parts.length] ?? parts.length} 부분으로 되어 있다. 규칙 문장에 조각 파일 이름(\`AX-CHECK.md\` 등)이 나오면 이 파일에서는 아래 표에서 그 이름의 부분을 읽는다.`,
     '',
-    '| 부분 | 내용 | 적용 |',
-    '| --- | --- | --- |',
+    '| 부분 | 조각 파일 | 내용 | 적용 |',
+    '| --- | --- | --- | --- |',
     ...rows,
   ].join('\n')
   return `${[head, ...parts.map(({ text }) => demote(text).trim())].join('\n\n')}\n`
