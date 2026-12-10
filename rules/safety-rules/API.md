@@ -134,7 +134,7 @@ Host: daewoong-axtf.github.io
 - 조각은 서로를 규칙 번호(`10번`, `TS-1`)와 절 이름(`"스택 판별"`)으로 가리킨다. 번호만 쓴 참조는 `SECURITY.md`, 스택 판별은 `WORKFLOW.md`에 있다. 일부만 넣으면 가리키는 곳이 없는 참조가 생기므로 **조각은 모두 함께 넣는 것을 권한다.**
 - 3.0.0부터 `WORKFLOW.md`의 상황별 절을 `AX-CHECK.md`·`REFACTOR.md`·`MIGRATE-SQLITE.md`로 나눴다. 대화마다 늘 읽게 할 것은 `WORKFLOW.md`·`SECURITY.md`·`COMMIT.md`이고, 상황별 조각과 `STACK-*.md`는 같은 폴더에 두기만 하면 된다. 에이전트는 `WORKFLOW.md`의 "상황별 규칙 파일" 표와 각 규칙 자리의 "`○○.md`를 연다" 줄을 보고 파일 이름으로 열어 읽는다. 그래서 조각 파일 이름을 바꾸지 말고 받은 이름 그대로 둔다.
 - 에이전트가 조각을 읽게 하는 지시("작업 전에 이 파일들을 읽는다", `@SECURITY.md` 등)는 받는 쪽이 자기 진입 파일에 적는다. 조각 안에는 그런 지시가 없다.
-- AI 도구마다 진입 파일과 가져오기 방식이 다르다. Claude Code `CLAUDE.md`·Gemini CLI `GEMINI.md`는 `@파일` 가져오기로 내용을 펼치지만, Codex `AGENTS.md`에는 가져오기가 없고 기본 32KiB에서 잘라 읽는다. 조각이나 통합본을 `AGENTS.md`에 그대로 붙이지 말고, 에이전트가 파일을 열어 읽도록 지시한다.
+- AI 도구마다 진입 파일과 가져오기 방식이 다르다. Claude Code `CLAUDE.md`는 `@파일` 가져오기로 내용을 펼치지만, Codex `AGENTS.md`에는 가져오기가 없고 기본 32KiB에서 잘라 읽는다. 조각이나 통합본을 `AGENTS.md`에 그대로 붙이지 말고, 에이전트가 파일을 열어 읽도록 지시한다.
 
 ## 오류
 

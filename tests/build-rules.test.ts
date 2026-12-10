@@ -36,7 +36,7 @@ test('조각은 통합본에서만 통하는 순서 번호나 버전 · 기준�
 
 test('조각에 적은 조각 파일 이름은 모두 실제 조각이다', () => {
   const known = new Set<string>(PARTS.map((p) => p.file))
-  const outside = new Set(['README.md', 'CLAUDE.md', 'AGENTS.md', 'GEMINI.md'])
+  const outside = new Set(['README.md', 'CLAUDE.md', 'AGENTS.md'])
   for (const { file, text } of parts) {
     for (const [, name] of text.matchAll(/`([A-Z][A-Z0-9-]*\.md)`/g)) {
       if (!outside.has(name)) assert.ok(known.has(name), `${file}: 없는 조각 \`${name}\`을 가리킨다`)
