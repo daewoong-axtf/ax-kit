@@ -44,7 +44,7 @@ rules/safety-rules/
     AX-CHECK.md               상황별. 검사·점검 요청 등 — 채점 방법, 리포트 양식, 마이그레이션 대화, 리팩토링, 핸드오프
     REFACTOR.md               상황별. 리팩토링할 때 — 규격화와 리팩토링, 테스트가 없는 프로젝트, 코드 악취와 대응 기법
     MIGRATE-SQLITE.md         상황별. SQLite를 발견했을 때 — SQLite를 PostgreSQL로 옮기기
-  daewoong-coding-guide.md    통합본. 조각을 위 순서로 합친 생성 파일 — 직접 고치지 않는다
+  daewoong-coding-guide.md    통합본. 조각을 위 순서로 합친 생성 파일 — 직접 고치지 않는다. 첫머리 버전 · 기준일은 release-please가 올린다
   version.txt                 지금 버전. release-please가 올린다 — 직접 고치지 않는다
   CHANGELOG.md                변경 기록. release-please가 쓴다 — 직접 고치지 않는다
   API.md                      다른 서비스에서 받아 쓰는 방법
@@ -103,7 +103,11 @@ pnpm test          # 통합본이 조각과 어긋나면 여기서 실패한다
 
 ### 3. 릴리즈 PR이 생긴다 (자동)
 
-`main`에 머지하면 release-please가 `chore: safety-rules X.Y.Z 릴리즈` PR을 만든다. 이미 열려 있으면 갱신한다. 이어서 워크플로(`prepare-rules-pr`)가 통합본 첫머리의 `(vX.Y.Z)`와 `기준일`을 새 값으로 바꿔 같은 PR에 커밋한다. 손으로 고칠 것은 없다.
+`main`에 머지하면 release-please가 `chore: safety-rules X.Y.Z 릴리즈` PR을 만든다. 이미 열려 있으면 갱신한다. 이 PR 커밋 하나에 `version.txt` · `CHANGELOG.md`와 함께 통합본 첫머리의 `(vX.Y.Z)`와 `기준일`이 새 값으로 들어간다. 손으로 고칠 것은 없다.
+
+- 통합본 첫 줄과 기준일 줄 끝의 `<!-- x-release-please-version -->` · `<!-- x-release-please-date -->`가 release-please에게 바꿀 줄을 알려 주는 표지다(`release-please-config.json`의 `extra-files`). `pnpm build:rules`가 늘 붙여 만든다.
+- 표지는 저장소 사본에만 있다. Pages에 올릴 때 떼므로 받는 쪽(AX Desk · AppHub · `/rules:safety-rules`)이 보는 첫 줄은 `# AI로 만든 웹앱 최소 안전 규칙 (vX.Y.Z)` 그대로다.
+- 기준일은 release-please가 릴리즈 PR을 만들거나 갱신한 날(UTC)이다.
 
 ### 4. 릴리즈 PR을 머지한다
 
@@ -111,7 +115,7 @@ PR에서 아래를 확인하고 머지한다. 여러 변경을 모아 한 번에
 
 - 버전이 뜻한 대로 올랐는가 (`version.txt`)
 - `CHANGELOG.md`에 이번 변경이 적혔는가
-- `daewoong-coding-guide.md` 첫머리가 새 버전인가 — 워크플로의 "릴리즈 준비" 커밋이 붙은 뒤에 머지한다
+- `daewoong-coding-guide.md` 첫머리가 새 버전인가
 
 ### 5. 게시된다 (자동)
 
@@ -126,6 +130,6 @@ curl https://daewoong-axtf.github.io/ax-kit/guides/index.json   # latest가 새 
 | 증상 | 원인 | 해결 |
 | --- | --- | --- |
 | `pnpm test`가 "통합본은 조각을 합친 결과와 같다"에서 실패 | 조각만 고치고 통합본을 다시 만들지 않았다 | `pnpm build:rules` 뒤 통합본을 함께 커밋 |
-| `main`에서 "통합본의 버전은 version.txt와 같다"가 실패하고 태그가 생기지 않음 | "릴리즈 준비" 커밋이 붙기 전에 릴리즈 PR을 머지했다 | `main`에서 `pnpm build:rules` 뒤 `chore:`로 커밋해 올리면 릴리즈가 이어진다 |
+| `main`에서 "통합본의 버전은 version.txt와 같다"가 실패하고 태그가 생기지 않음 | 통합본 첫머리의 release-please 표지가 지워졌거나 `version.txt`를 손으로 고쳤다 | `main`에서 `pnpm build:rules` 뒤 `chore:`로 커밋해 올리면 릴리즈가 이어진다 |
 | 머지했는데 릴리즈 PR이 생기지 않음 | 커밋 타입이 `docs:` · `chore:`이거나 `rules/safety-rules/` 밖만 고쳤다 | `feat:` · `fix:` 커밋으로 조각을 고친다 |
 | 릴리즈했는데 AX Desk에 옛 버전이 보임 | 캐시(최대 15분) | 기다린다. 그래도 그대로면 Actions의 Pages 워크플로가 성공했는지 본다 |

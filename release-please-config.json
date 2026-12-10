@@ -18,7 +18,8 @@
     },
     "rules/safety-rules": {
       "release-type": "simple",
-      "component": "safety-rules"
+      "component": "safety-rules",
+      "extra-files": [{ "type": "generic", "path": "daewoong-coding-guide.md" }]
     },
     "plugins/ax": {
       "release-type": "simple",

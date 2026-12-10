@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
+import { stripReleaseMarkers } from '../scripts/build-rules.ts'
 
 // 플러그인 하나를 넣을 때 고치는 곳: plugins/<이름>/ · marketplace.json · release-please-config · manifest · version.txt
 const read = (p: string): string => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8')
@@ -117,9 +118,10 @@ test('rules 플러그인의 safety-rules 스킬은 규칙을 복사해 두지 �
   const skill = read('plugins/rules/skills/safety-rules/SKILL.md')
   assert.ok(skill.includes('https://daewoong-axtf.github.io/ax-kit/guides/index.json'))
   assert.ok(skill.includes('guides["safety-rules"]'))
-  // 프로젝트에 두는 파일 이름과 버전을 읽는 첫 줄은 통합본과 같아야 한다
+  // 프로젝트에 두는 파일 이름과 버전을 읽는 첫 줄은 게시본(release-please 표지를 뗀 통합본)과 같아야 한다
   assert.ok(skill.includes('daewoong-coding-guide.md'))
-  const title = read('rules/safety-rules/daewoong-coding-guide.md').split('\n')[0].replace(/\(v[\d.]+\)$/, '(vX.Y.Z)')
+  const published = stripReleaseMarkers(read('rules/safety-rules/daewoong-coding-guide.md'))
+  const title = published.split('\n')[0].replace(/\(v[\d.]+\)$/, '(vX.Y.Z)')
   assert.ok(skill.includes(title), `통합본 첫 줄 모양이 다르다: ${title}`)
   assert.ok(skill.includes('mktemp'))
   assert.ok(read('plugins/README.md').includes('/rules:safety-rules'))
