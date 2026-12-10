@@ -157,7 +157,7 @@ PRD 써줘 — https://www.notion.so/<티켓 또는 회의록>
 - 규칙 원문의 이름을 바꿔 `CLAUDE.md` · `AGENTS.md`로 쓰던 프로젝트는 규칙을 `daewoong-coding-guide.md`로 옮긴다. 그 파일에 덧붙여 쓴 내용이 있으면 남길지 한 번 묻는다.
 - 올렸으면 그사이 바뀐 규칙을 요약해 준다. 새 규칙은 새 대화부터 읽힌다. 커밋은 하지 않는다.
 
-Codex · Grok Build · Antigravity 등 `safety-rules` 스킬만 설치한 곳에서는 `/safety-rules`라고 하거나 같은 말로 시킨다. 이때 진입 파일은 `AGENTS.md`다. 진입 파일이 하나도 없을 때 만드는 파일이 이것이고, 이미 있는 진입 파일(`CLAUDE.md` · `AGENTS.md`)에는 모두 넣는다. 네 도구 모두 `AGENTS.md`를 읽는다. `GEMINI.md`에는 넣지 않고, 예전 버전이 넣어 둔 블록은 그대로 둔다. Claude Code의 `/rules:safety-rules`와 Codex의 `/safety-rules`는 같은 스킬이라, 예전 안내의 `/rules:apply`(`safety-rules` 스킬 원문을 읽고 따르는 짧은 스킬)도 같은 일을 한다. 절차는 [`safety-rules` 스킬](rules/skills/safety-rules/SKILL.md) 한 곳에만 있다.
+Codex · Grok Build · Antigravity 등 `safety-rules` 스킬만 설치한 곳에서는 `/safety-rules`라고 하거나 같은 말로 시킨다. 이때 진입 파일은 `AGENTS.md`다. 진입 파일이 하나도 없을 때 만드는 파일이 이것이고, 이미 있는 진입 파일(`CLAUDE.md` · `AGENTS.md`)에는 모두 넣는다. 네 도구 모두 `AGENTS.md`를 읽는다. `GEMINI.md`는 새로 만들지 않고 블록도 넣지 않으며, 예전 버전이 넣어 둔 블록은 그대로 둔다. `CLAUDE.md` · `AGENTS.md`가 심볼릭 링크나 `@GEMINI.md` 줄로 `GEMINI.md`를 불러오면 그 진입 파일의 일부로 보고 링크를 끊지 않는다. Claude Code의 `/rules:safety-rules`와 Codex의 `/safety-rules`는 같은 스킬이라, 예전 안내의 `/rules:apply`(`safety-rules` 스킬 원문을 읽고 따르는 짧은 스킬)도 같은 일을 한다. 절차는 [`safety-rules` 스킬](rules/skills/safety-rules/SKILL.md) 한 곳에만 있다.
 
 AX Desk에서 규칙을 복사하거나 파일로 받아 쓰는 방법은 그대로 쓸 수 있다. 이 커맨드는 같은 원문을 받아 넣는 일을 대신한다.
 
