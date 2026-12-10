@@ -31,7 +31,35 @@ test('릴리즈 PR이 폴더마다 따로여도 디자인 시스템 PR 브랜치
   const yml = read('.github/workflows/release.yml')
   assert.doesNotMatch(yml, /fromJSON\(steps\.rp\.outputs\.pr\)/)
   assert.match(yml, /ds_pr_branch:.*release-please--branches--main--components--design-system/)
-  const job = yml.slice(yml.indexOf('\n  prepare-pr:'), yml.indexOf('\n  after-release:'))
+  const job = yml.slice(yml.indexOf('\n  prepare-pr:'), yml.indexOf('\n  check-release-prs:'))
   assert.match(job, /if: needs\.release-please\.outputs\.ds_pr_branch != ''/)
   assert.match(job, /ref: \$\{\{ needs\.release-please\.outputs\.ds_pr_branch \}\}/)
+})
+
+test('main 대상 PR마다 가드 테스트와 생성 파일 차이를 확인한다', () => {
+  const yml = read('.github/workflows/check.yml')
+  assert.match(yml, /\non:\n {2}pull_request:\n {4}branches: \[main\]\n {2}workflow_dispatch:/)
+  assert.match(yml, /pnpm install --frozen-lockfile/)
+  assert.match(yml, /- run: pnpm test/)
+  assert.match(yml, /pnpm build:rules\n\s+pnpm -C design-system build\n\s+if ! git diff --exit-code/)
+})
+
+test('GITHUB_TOKEN이 만든 릴리즈 PR에도 준비 커밋 뒤 check.yml을 돌린다', () => {
+  const yml = read('.github/workflows/release.yml')
+  const job = yml.slice(yml.indexOf('\n  check-release-prs:'), yml.indexOf('\n  after-release:'))
+  assert.match(job, /needs: \[release-please, prepare-pr\]/, '디자인 시스템 준비 커밋이 붙은 뒤에 돌아야 그 커밋에 체크가 붙는다')
+  assert.match(job, /if: always\(\) && needs\.release-please\.result == 'success'/)
+  assert.match(job, /startswith\("release-please--branches--main--"\)/)
+  assert.match(job, /gh workflow run check\.yml --repo "\$GITHUB_REPOSITORY" --ref "\$branch"/)
+})
+
+test('Release 워크플로는 한 번에 하나씩 돈다 — 두 실행이 같은 릴리즈 PR 브랜치를 함께 고치지 않는다', () => {
+  const yml = read('.github/workflows/release.yml')
+  assert.match(yml, /\nconcurrency:\n {2}group: release\n {2}cancel-in-progress: false\n/)
+})
+
+test('디자인 시스템 설치 ref와 업데이트 기록은 지금 버전을 가리킨다 — 다르면 릴리즈 PR에 준비 커밋(prepare-pr)이 아직 없다', () => {
+  const pkg = JSON.parse(read('design-system/package.json'))
+  assert.equal(pkg.designSystem.ref, `design-system-v${pkg.version}`)
+  assert.ok(read('design-system/design/catalog.html').includes(`<strong>v${pkg.version}</strong>`), `업데이트 기록에 v${pkg.version}이 없다`)
 })
