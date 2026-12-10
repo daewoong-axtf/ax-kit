@@ -25,7 +25,7 @@
 ### 설치
 
 1. 아래 **설정 프롬프트 펼치기**를 눌러 프롬프트를 복사한다.
-2. 적용할 프로젝트를 Claude Code, Codex, Cursor 같은 AI 도구로 연다.
+2. 적용할 프로젝트를 Claude Code, Codex, Grok Build, Antigravity 같은 AI 도구로 연다.
 3. 프롬프트를 붙여 넣는다. AI가 프로젝트 환경을 확인해 맞는 방법으로 연결한다.
 
 프롬프트 하나로 디자인 시스템 연결, 화면 점검 스킬 두 개(`web-design-guidelines`, `ux-heuristics`) 설치, AI 규칙 등록까지 한다. 이후 화면을 만들거나 고치면 AI가 두 스킬로 점검한다([점검 스킬](design/README.md#점검-스킬)). 스킬 설치에는 Node.js(`npx`)가 필요하다.
@@ -121,7 +121,7 @@ AI 도구에는 프로젝트 파일을 고칠 권한과 저장소를 받을 수 
 디자인 시스템 새 버전으로 올려줘
 ```
 
-`/dds:update`는 Claude Code의 이름이다. Codex · Cursor 등은 프로젝트 맨 위 폴더에서 `npx skills add daewoong-axtf/ax-kit --skill dds`로 스킬을 넣고 `/dds update` 또는 같은 문장을 입력한다. 스킬은 올릴 버전을 받아 그 버전의 [업데이트 절차](design/ai/update-prompt.md)를 그대로 따른다. 지금 버전 · 프로젝트 · 새 버전 세 쪽을 비교해 프로젝트에서 고치지 않은 파일은 묻지 않고 바꾸고, 프로젝트에서 고친 파일을 새 버전도 바꿨을 때만 한 번에 묻는다. [업데이트 기록](https://daewoong-axtf.github.io/ax-kit/design/catalog.html#page-history-title)에서 주의할 변경을 골라 알리고 `docs/design-system.md`를 새 버전으로 고친다. 이 명령은 1.5.0 다음 design-system 릴리즈부터 동작한다. 업데이트 절차가 그 릴리즈에 처음 들어가기 때문이다. 그 전에는 스킬이 절차를 지어내지 않고, 최신 릴리즈에 절차가 없다고 알린 뒤 멈춘다.
+`/dds:update`는 Claude Code의 이름이다. Codex · Grok Build · Antigravity 등은 프로젝트 맨 위 폴더에서 `npx skills add daewoong-axtf/ax-kit --skill dds`로 스킬을 넣고 `/dds update` 또는 같은 문장을 입력한다. 스킬은 올릴 버전을 받아 그 버전의 [업데이트 절차](design/ai/update-prompt.md)를 그대로 따른다. 지금 버전 · 프로젝트 · 새 버전 세 쪽을 비교해 프로젝트에서 고치지 않은 파일은 묻지 않고 바꾸고, 프로젝트에서 고친 파일을 새 버전도 바꿨을 때만 한 번에 묻는다. [업데이트 기록](https://daewoong-axtf.github.io/ax-kit/design/catalog.html#page-history-title)에서 주의할 변경을 골라 알리고 `docs/design-system.md`를 새 버전으로 고친다. 이 명령은 1.5.0 다음 design-system 릴리즈부터 동작한다. 업데이트 절차가 그 릴리즈에 처음 들어가기 때문이다. 그 전에는 스킬이 절차를 지어내지 않고, 최신 릴리즈에 절차가 없다고 알린 뒤 멈춘다.
 
 ## 직접 설치하기
 
