@@ -62,7 +62,7 @@ rules/safety-rules/
 1. parts/ 의 조각을 고친다
 2. 커밋 → PR → main에 머지        커밋할 때 통합본이 자동으로 다시 만들어진다
 3. (자동) 릴리즈 PR이 생긴다       새 버전 · 변경 기록 · 통합본의 버전과 기준일이 들어 있다
-4. 릴리즈 PR을 확인하고 머지
+4. 릴리즈 PR의 Check가 통과했는지 확인하고 머지
 5. (자동) 태그 safety-rules-vX.Y.Z → Pages 게시 → 15분 안에 AX Desk에 새 버전이 보인다
 ```
 
@@ -108,6 +108,7 @@ pnpm test          # 통합본이 조각과 어긋나면 여기서 실패한다
 - 통합본 첫 줄과 기준일 줄 끝의 `<!-- x-release-please-version -->` · `<!-- x-release-please-date -->`가 release-please에게 바꿀 줄을 알려 주는 표지다(`release-please-config.json`의 `extra-files`). `pnpm build:rules`가 늘 붙여 만든다.
 - 표지는 저장소 사본에만 있다. Pages에 올릴 때 떼므로 받는 쪽(AX Desk · AppHub · `/rules:safety-rules`)이 보는 첫 줄은 `# AI로 만든 웹앱 최소 안전 규칙 (vX.Y.Z)` 그대로다.
 - 기준일은 release-please가 릴리즈 PR을 만들거나 갱신한 날(UTC)이다.
+- 이어서 Release 워크플로가 이 PR 브랜치에서 `Check`(가드 테스트 · 생성 파일 차이)를 돌린다.
 
 ### 4. 릴리즈 PR을 머지한다
 
@@ -116,6 +117,7 @@ PR에서 아래를 확인하고 머지한다. 여러 변경을 모아 한 번에
 - 버전이 뜻한 대로 올랐는가 (`version.txt`)
 - `CHANGELOG.md`에 이번 변경이 적혔는가
 - `daewoong-coding-guide.md` 첫머리가 새 버전인가
+- PR의 `Check` 체크가 통과했는가 — 실패했거나 아직 없으면 머지하지 않는다
 
 ### 5. 게시된다 (자동)
 
@@ -131,5 +133,6 @@ curl https://daewoong-axtf.github.io/ax-kit/guides/index.json   # latest가 새 
 | --- | --- | --- |
 | `pnpm test`가 "통합본은 조각을 합친 결과와 같다"에서 실패 | 조각만 고치고 통합본을 다시 만들지 않았다 | `pnpm build:rules` 뒤 통합본을 함께 커밋 |
 | `main`에서 "통합본의 버전은 version.txt와 같다"가 실패하고 태그가 생기지 않음 | 통합본 첫머리의 release-please 표지가 지워졌거나 `version.txt`를 손으로 고쳤다 | `main`에서 `pnpm build:rules` 뒤 `chore:`로 커밋해 올리면 릴리즈가 이어진다 |
+| 릴리즈 PR에 `Check` 체크가 없음 | Release 워크플로의 `check-release-prs` 단계가 돌지 않았다 | Actions에서 Check 워크플로를 그 PR 브랜치로 직접 실행한다(Run workflow → 브랜치 선택) |
 | 머지했는데 릴리즈 PR이 생기지 않음 | 커밋 타입이 `docs:` · `chore:`이거나 `rules/safety-rules/` 밖만 고쳤다 | `feat:` · `fix:` 커밋으로 조각을 고친다 |
 | 릴리즈했는데 AX Desk에 옛 버전이 보임 | 캐시(최대 15분) | 기다린다. 그래도 그대로면 Actions의 Pages 워크플로가 성공했는지 본다 |

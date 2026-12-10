@@ -139,14 +139,6 @@ test('게시본에서는 release-please 표지를 떼고, 첫 줄은 "# 제목 (
   assert.ok(buildGuide(parts, '9.8.7', '2026-12-31').includes(RELEASE_MARKERS.version))
 })
 
-test('최소 안전 규칙 릴리즈 PR에 통합본을 다시 만들어 넣는다', () => {
-  const yml = read('.github/workflows/release.yml')
-  assert.match(yml, /rules_pr_branch:.*release-please--branches--main--components--safety-rules/)
-  const job = yml.slice(yml.indexOf('\n  prepare-rules-pr:'), yml.indexOf('\n  after-release:'))
-  assert.match(job, /if: needs\.release-please\.outputs\.rules_pr_branch != ''/)
-  assert.match(job, /node scripts\/build-rules\.ts/)
-})
-
 test('커밋 훅이 조각을 고친 커밋에 통합본을 함께 넣는다', () => {
   const hook = read('.husky/pre-commit')
   assert.match(hook, /rules\/safety-rules\/\(parts\//)

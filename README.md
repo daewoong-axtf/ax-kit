@@ -40,8 +40,10 @@ Notion 연결 확인, 업데이트, 스킬을 추가하는 법은 [plugins/READM
 커밋 메시지(conventional commits)와 바뀐 파일의 폴더로 버전이 정해진다. `feat:`은 마이너, `fix:`·`perf:`는 패치, `feat!:`은 메이저를 올리고 `docs:`·`chore:`·`ci:`·`refactor:`는 릴리즈하지 않는다.
 
 1. `main`에 머지하면 [release-please](https://github.com/googleapis/release-please)가 바뀐 폴더마다 릴리즈 PR을 따로 만들거나 갱신한다. 설정은 `release-please-config.json`, 지금 버전은 `.release-please-manifest.json`에 있다.
-2. 릴리즈 PR을 확인하고 머지하면 태그 · CHANGELOG · GitHub Release가 생긴다.
+2. 릴리즈 PR을 확인하고 머지하면 태그 · CHANGELOG · GitHub Release가 생긴다. **PR의 `Check` 체크가 통과한 뒤에 머지한다.**
 3. 릴리즈 뒤 Pages를 다시 올린다. 디자인 시스템이면 `design.zip` 업로드와 받는 저장소 알림도 한다 — `.github/workflows/release.yml`
+
+`main` 대상 PR마다 `Check` 워크플로(`.github/workflows/check.yml`)가 `pnpm test`와 생성 파일 차이(`pnpm build:rules` · `pnpm -C design-system build`)를 확인한다. release-please가 만든 릴리즈 PR에는 이 워크플로가 저절로 돌지 않아(GITHUB_TOKEN으로 만든 PR) Release 워크플로가 준비 커밋을 붙인 뒤 직접 부른다.
 
 한 PR에서 두 폴더를 고치면 두 폴더의 버전이 함께 오른다. 폴더별로 PR을 나눈다.
 
