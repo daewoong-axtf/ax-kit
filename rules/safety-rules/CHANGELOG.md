@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.0.2](https://github.com/daewoong-axtf/ax-kit/compare/safety-rules-v3.0.1...safety-rules-v3.0.2) (2026-12-10)
+
+
+### 수정된 문제
+
+* **safety-rules:** 3.0.1 게시본 머리말 버전 바로잡기 ([#70](https://github.com/daewoong-axtf/ax-kit/issues/70)) ([7179e5d](https://github.com/daewoong-axtf/ax-kit/commit/7179e5d1ce2991dba738899c66f948558c2c5063))
+
 ## [3.0.1](https://github.com/daewoong-axtf/ax-kit/compare/safety-rules-v3.0.0...safety-rules-v3.0.1) (2026-12-10)
 
 
