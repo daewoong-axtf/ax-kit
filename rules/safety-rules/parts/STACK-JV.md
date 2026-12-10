@@ -101,7 +101,7 @@ Spring은 PoEAA 패턴을 거의 그대로 구현한다. 직접 만들지 않고
 
 ## JV-8. Spring Boot + Thymeleaf 화면
 
-JV 규칙을 쓰는 앱이 화면을 Spring Boot에서 함께 제공하면 Thymeleaf를 쓴다(`spring-boot-starter-thymeleaf`). 프론트엔드와 백엔드를 나눈 앱은 화면에 TS 규칙을 적용한다. 이 구조에는 TS 규칙(TS-1~TS-9)을 적용하지 않고 아래를 따른다. 새로 JSP로 만들지 않는다.
+JV 규칙을 쓰는 앱이 화면을 Spring Boot에서 함께 제공하면 Thymeleaf를 쓴다(`spring-boot-starter-thymeleaf`). 프론트엔드와 백엔드를 나눈 앱은 화면에 TS 규칙을 적용한다. 이 구조에는 TS 규칙(TS-1~TS-10)을 적용하지 않고 아래를 따른다. 새로 JSP로 만들지 않는다.
 
 - HTML은 `src/main/resources/templates/`, JavaScript·CSS는 `src/main/resources/static/`에 둔다. 실제 업무 데이터는 두지 않는다(3번). 한 파일이 300줄을 넘으면 기능별로 나눈다.
 - 화면을 돌려주는 Controller는 `@Controller`로 쓰고, 입력 검증과 응답 변환만 한다. 업무 로직, DB 접근, 권한 판단은 Service 이하에 둔다(JV-3).
@@ -125,3 +125,39 @@ val uploadDir = System.getenv("UPLOAD_DIR") ?: "./uploads"
 
 val target = java.nio.file.Path.of(uploadDir, fileName)
 ```
+
+## JV-10. 포트와 상태 확인 (앱허브 개발환경)
+
+- 포트는 숫자로 고정하지 않고 환경 변수 `PORT`로 받는다. `application.yml`에 `server.port: ${PORT:8080}`을 둔다. 화면과 백엔드를 나누지 않은 앱(JV-8 포함)도 같다. 앱허브 개발환경은 `PORT`로 알려 준 포트에서 앱이 기다리지 않으면 앱이 켜지지 않은 것으로 본다.
+- 화면과 백엔드를 나눈 앱(13번)의 백엔드는 `backend/` 폴더에 두고 아래를 지킨다.
+  - 포트 기본값은 8081로 적는다(`server.port: ${PORT:8081}`). 개발환경은 백엔드에 `PORT`로 8081을 넣고, 내 PC에서 `PORT` 없이 켜도 화면의 기본 연결 주소(`http://127.0.0.1:8081`, TS-10)와 맞는다.
+  - API 주소는 모두 `/api/…`로 시작한다(`@RequestMapping("/api/...")`). 화면은 `/api/…` 요청만 백엔드로 넘긴다(TS-10).
+  - 상태 확인 주소 `/healthz`를 두고 로그인 없이 200을 돌려준다. 본문에는 상태만 싣는다. 개발환경이 이 주소로 앱이 준비됐는지 보고, 없거나 200이 아니면 앱 전체가 켜지지 않은 것으로 본다. Actuator를 쓰면 `health`를 `/healthz`로 매핑하고(`management.endpoints.web.base-path: /`, `management.endpoints.web.path-mapping.health: healthz`) 상세 정보를 끈다(`management.endpoint.health.show-details: never`). Actuator를 쓰지 않으면 `/healthz` Controller를 따로 둔다.
+  - 로그인 없이 받는 주소는 `/healthz` 하나뿐이다. Spring Security 설정에서 `/healthz`만 `permitAll()`로 열고, 그 밖의 모든 요청은 `x-goog-iap-jwt-assertion` 헤더의 토큰을 검증해 로그인한 사람을 정한다. 토큰이 없거나 틀리면 401로 거절한다(10번, JV-3).
+    - 검증은 서명·발급자·대상(audience)·만료를 모두 확인한다. 하나도 빼지 않는다.
+    - 요청이 `127.0.0.1`에서 왔다는 것이나 다른 `x-goog-…` 헤더만으로 믿지 않는다.
+    - 검증과 권한 확인은 `common/security/`(JV-2) 한 곳에 둔다. `/healthz`와 앞부분이 같은 주소, 다른 Actuator 엔드포인트(JV-3), API 문서 화면, 관리용 주소까지 로그인 없이 열지 않는다.
+  - DB 접속 정보와 Flyway 마이그레이션은 백엔드에만 둔다. 화면은 DB에 접근하지 않고 백엔드의 `/api/…`를 불러 데이터를 받는다(TS-4).
+
+```yaml
+# backend/src/main/resources/application.yml (화면과 백엔드를 나눈 앱)
+server:
+  port: ${PORT:8081}
+management:
+  endpoints:
+    web:
+      base-path: /
+      path-mapping:
+        health: healthz
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+```
+
+### AI 코딩 도구에 알려 줄 문장
+
+사용자가 AI 코딩 도구에 Spring Boot 앱의 실행·배포 설정을 요청하면 아래 문장을 쓰도록 안내한다.
+
+> 이 Spring Boot 앱은 Google Buildpacks로 빌드돼. 포트는 숫자로 고정하지 말고 `application.yml`에 `server.port: ${PORT:8080}`으로 받아 줘. 화면과 백엔드를 나눈 앱이면 백엔드는 `backend/` 폴더에 두고 `server.port: ${PORT:8081}`로 받아. API 주소는 모두 `/api/…`로 시작하게 하고, `/healthz`는 로그인 없이 200을 돌려줘(Actuator면 health를 `/healthz`로 매핑하고 상세 정보는 꺼). Spring Security에서 `/healthz`만 열고, 그 밖의 요청은 `x-goog-iap-jwt-assertion` 토큰의 서명·발급자·대상·만료를 검증하고 실패하면 401로 거절해 줘.
