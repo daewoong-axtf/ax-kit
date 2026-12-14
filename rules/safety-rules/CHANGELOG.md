@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.0.3](https://github.com/daewoong-axtf/ax-kit/compare/safety-rules-v3.0.2...safety-rules-v3.0.3) (2026-12-14)
+
+
+### 수정된 문제
+
+* **safety-rules:** STACK-JV 예시의 @RequestMapping 말줄임표를 점 없는 경로로 바꾼다 ([#75](https://github.com/daewoong-axtf/ax-kit/issues/75)) ([dfecaf5](https://github.com/daewoong-axtf/ax-kit/commit/dfecaf5fc30f31400a84071e03b4e5dedf27dd6e))
+
 ## [3.0.2](https://github.com/daewoong-axtf/ax-kit/compare/safety-rules-v3.0.1...safety-rules-v3.0.2) (2026-12-10)
 
 
