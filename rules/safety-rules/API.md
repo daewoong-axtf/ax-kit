@@ -1,6 +1,6 @@
 # 최소 안전 규칙 받기 API
 
-AI로 만든 웹앱 최소 안전 규칙 원문을 다른 서비스에서 받아 쓰는 방법이다. 한 파일로 된 통합본(2번)과 그것을 이루는 조각(3번)을 받을 수 있다. 둘은 같은 내용이고 버전도 같다. 원문은 릴리즈 때 GitHub Pages에 정적 파일로 올라간다(`scripts/build-site.ts`). 받는 쪽은 다시 배포하지 않아도 최신 버전을 보인다.
+AI로 만든 웹앱 최소 안전 규칙 원문을 다른 서비스에서 받아 쓰는 방법이다. AI에게 붙여 넣는 설치 지시문(2번), 한 파일로 된 통합본(2-1번), 그것을 이루는 조각(3번)을 받을 수 있다. 통합본과 조각은 같은 내용이고 셋의 버전은 같다. 원문은 릴리즈 때 GitHub Pages에 정적 파일로 올라간다(`scripts/build-site.ts`). 받는 쪽은 다시 배포하지 않아도 최신 버전을 보인다.
 
 | 항목 | 값 |
 | --- | --- |
@@ -27,13 +27,24 @@ Host: daewoong-axtf.github.io
 {
   "guides": {
     "safety-rules": {
-      "fileName": "daewoong-coding-guide.md",
-      "latest": "1.2.0",
+      "fileName": "daewoong-safety-rules.md",
+      "latest": "3.1.0",
       "versions": [
+        {
+          "version": "3.1.0",
+          "updatedAt": "2026-12-14",
+          "path": "guides/safety-rules/3.1.0.md",
+          "guidePath": "guides/safety-rules/3.1.0/daewoong-coding-guide.md",
+          "files": [
+            { "name": "AX-CHECK.md", "path": "guides/safety-rules/3.1.0/AX-CHECK.md" },
+            "...(조각 아홉 개, 이름순)"
+          ]
+        },
         {
           "version": "1.2.0",
           "updatedAt": "2026-11-30",
           "path": "guides/safety-rules/1.2.0.md",
+          "guidePath": "guides/safety-rules/1.2.0.md",
           "files": [
             { "name": "COMMIT.md", "path": "guides/safety-rules/1.2.0/COMMIT.md" },
             { "name": "SECURITY.md", "path": "guides/safety-rules/1.2.0/SECURITY.md" },
@@ -43,8 +54,7 @@ Host: daewoong-axtf.github.io
             { "name": "WORKFLOW.md", "path": "guides/safety-rules/1.2.0/WORKFLOW.md" }
           ]
         },
-        { "version": "1.1.0", "updatedAt": "2026-11-19", "path": "guides/safety-rules/1.1.0.md" },
-        { "version": "1.0.0", "updatedAt": "2026-11-05", "path": "guides/safety-rules/1.0.0.md" }
+        { "version": "1.1.0", "updatedAt": "2026-11-19", "path": "guides/safety-rules/1.1.0.md", "guidePath": "guides/safety-rules/1.1.0.md" }
       ]
     },
     "design-system": { "...": "디자인 시스템은 design-system/API.md" }
@@ -54,12 +64,13 @@ Host: daewoong-axtf.github.io
 
 | 필드 | 타입 | 설명 |
 | --- | --- | --- |
-| `guides["safety-rules"].fileName` | string | 받기(다운로드) 때 쓸 파일 이름 |
+| `guides["safety-rules"].fileName` | string | 받기(다운로드) 때 쓸 파일 이름. 최신 버전이 설치 지시문이면 `daewoong-safety-rules.md`, 그 전에는 `daewoong-coding-guide.md` |
 | `guides["safety-rules"].latest` | string | 최신 버전. `x.y.z` |
 | `versions[]` | array | 모든 버전. 새 버전이 앞에 온다 |
 | `versions[].version` | string | 버전. `x.y.z` (태그 `safety-rules-vX.Y.Z`에서 읽는다) |
 | `versions[].updatedAt` | string | 기준일. `YYYY-MM-DD` (태그 날짜, 한국 시간) |
-| `versions[].path` | string | 통합본 경로. Base URL 뒤에 붙여 2번으로 받는다 |
+| `versions[].path` | string | AX Desk에 보이는 원문 경로. 3.1.0부터 설치 지시문, 그 전 버전은 통합본. Base URL 뒤에 붙여 2번으로 받는다 |
+| `versions[].guidePath` | string | 통합본 경로. 3.1.0부터 `guides/safety-rules/<버전>/daewoong-coding-guide.md`, 그 전 버전은 `path`와 같다. 2-1번으로 받는다 |
 | `versions[].files` | array · 없을 수 있음 | 그 버전의 조각. 조각으로 나누기 전의 버전(1.1.0까지)에는 이 필드가 없다. 이름순이다 |
 | `versions[].files[].name` | string | 조각 파일 이름. 받아서 저장할 때 이 이름을 쓴다 |
 | `versions[].files[].path` | string | 조각 경로. Base URL 뒤에 붙여 3번으로 받는다 |
@@ -81,15 +92,38 @@ Host: daewoong-axtf.github.io
 
 `Content-Type: text/markdown; charset=utf-8`
 
-```markdown
-# AI로 만든 웹앱 최소 안전 규칙 (v1.1.0)
+3.1.0부터는 사용자가 AI에게 붙여 넣는 설치 지시문이다(원본 `rules/safety-rules/setup-prompt.md`). 저장소 주소와 ref는 그 버전의 태그로 채워져 있다. AI가 저장소를 그 태그로 받아 조각을 앱 맨 위 폴더에 복사하고 진입 파일이 늘 읽을 세 조각을 가리키게 한다.
 
-- 제공: AXTF
-- 기준일: 2026-11-19
-...(원문 전체)
+```markdown
+이 앱에 「AI로 만든 웹앱 최소 안전 규칙」을 넣어줘. ...
+
+저장소: https://github.com/daewoong-axtf/ax-kit
+가져올 위치(ref): safety-rules-v3.1.0
+...(지시문 전체)
 ```
 
+3.0.3까지는 통합본이다(2-1번과 같은 글).
+
 한 번 올린 버전(`<버전>.md`)은 바뀌지 않는다. `latest.md`만 릴리즈 때 바뀐다.
+
+## 2-1. 통합본 조회
+
+조각을 한 파일로 합친 원문이다. 저장소를 받을 수 없을 때의 대체 수단이고, `/rules:safety-rules` 플러그인이 프로젝트에 넣는 파일이다.
+
+```http
+GET /ax-kit/{guidePath} HTTP/1.1
+Host: daewoong-axtf.github.io
+```
+
+`guidePath`는 1번의 `versions[].guidePath`다. 최신 버전은 `guides/safety-rules/latest/daewoong-coding-guide.md`로도 받는다(3.1.0부터).
+
+```markdown
+# AI로 만든 웹앱 최소 안전 규칙 (v3.1.0)
+
+- 제공: AXTF
+- 기준일: 2026-12-14
+...(원문 전체)
+```
 
 첫 줄의 `(vX.Y.Z)`는 경로의 `{version}`과 같다. 3.0.1부터 릴리즈 PR이 첫 줄을 새 버전으로 함께 올리므로(3.0.1 게시본은 첫 줄이 `v3.0.0`으로 남아 있다), 첫 줄로 받은 버전을 판별해야 하면 3.0.2 이상에서 믿는다.
 
@@ -193,7 +227,7 @@ async function getSafetyRuleParts() {
 
 ## 받아 쓸 때 지킬 것
 
-- **1번을 먼저 받고 그 `path`로 원문을 받는다.** `latest.md`를 따로 받으면 릴리즈 직후 잠깐 버전과 원문이 어긋날 수 있다.
+- **1번을 먼저 받고 그 `path`(통합본은 `guidePath`)로 원문을 받는다.** `latest.md`를 따로 받으면 릴리즈 직후 잠깐 버전과 원문이 어긋날 수 있다.
 - **버전 · 기준일은 1번 값을 보인다.** 원문 첫머리의 `(vX.Y.Z)` · `기준일` 글이 아니라 태그 값이 정본이다.
 - **서버에서 받아 캐시한다.** 5분이면 충분하다. 화면을 열 때마다 부르지 않는다.
 - **받지 못하면 저장해 둔 사본을 보인다.** 실패한 결과는 짧게(1분쯤) 캐시해 곧 다시 받는다.

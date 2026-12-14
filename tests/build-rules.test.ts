@@ -167,7 +167,13 @@ function unsafeImportPaths(text: string): { line: number; path: string }[] {
 }
 
 test('규칙 파일 본문의 @ 뒤 글자가 AppHub 가져오기 검사(숨은 파일 · 저장소 밖 경로)에 걸리지 않는다 — issue #74', () => {
-  const files = [...parts.map(({ file, text }) => ({ file: `${PARTS_DIR}/${file}`, text })), { file: GUIDE_PATH, text: guide }]
+  // 설치 지시문(setup-prompt.md)도 같은 기준이다 — AX Desk에서 복사해 AI에게 붙여 넣는 글이고 진입 파일에 옮겨 적는 줄이 들어 있다
+  const setup = `${RULES_DIR}/setup-prompt.md`
+  const files = [
+    ...parts.map(({ file, text }) => ({ file: `${PARTS_DIR}/${file}`, text })),
+    { file: GUIDE_PATH, text: guide },
+    { file: setup, text: read(setup) },
+  ]
   const bad = files.flatMap(({ file, text }) => unsafeImportPaths(text).map(({ line, path }) => `${file}:${line} @${path}`))
   assert.deepEqual(bad, [], `@ 뒤에 점으로 시작하는 조각이나 ~ · /로 시작하는 경로가 있다. 점 없는 구체 예시로 바꾼다:\n${bad.join('\n')}`)
 })
