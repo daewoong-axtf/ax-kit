@@ -893,7 +893,7 @@ val target = java.nio.file.Path.of(uploadDir, fileName)
 - 포트는 숫자로 고정하지 않고 환경 변수 `PORT`로 받는다. `application.yml`에 `server.port: ${PORT:8080}`을 둔다. 화면과 백엔드를 나누지 않은 앱(JV-8 포함)도 같다. 앱허브 개발환경은 `PORT`로 알려 준 포트에서 앱이 기다리지 않으면 앱이 켜지지 않은 것으로 본다.
 - 화면과 백엔드를 나눈 앱(13번)의 백엔드는 `backend/` 폴더에 두고 아래를 지킨다.
   - 포트 기본값은 8081로 적는다(`server.port: ${PORT:8081}`). 개발환경은 백엔드에 `PORT`로 8081을 넣고, 내 PC에서 `PORT` 없이 켜도 화면의 기본 연결 주소(`http://127.0.0.1:8081`, TS-10)와 맞는다.
-  - API 주소는 모두 `/api/…`로 시작한다(`@RequestMapping("/api/...")`). 화면은 `/api/…` 요청만 백엔드로 넘긴다(TS-10).
+  - API 주소는 모두 `/api/…`로 시작한다(`@RequestMapping("/api/users")`). 화면은 `/api/…` 요청만 백엔드로 넘긴다(TS-10).
   - 상태 확인 주소 `/healthz`를 두고 로그인 없이 200을 돌려준다. 본문에는 상태만 싣는다. 개발환경이 이 주소로 앱이 준비됐는지 보고, 없거나 200이 아니면 앱 전체가 켜지지 않은 것으로 본다. Actuator를 쓰면 `health`를 `/healthz`로 매핑하고(`management.endpoints.web.base-path: /`, `management.endpoints.web.path-mapping.health: healthz`) 상세 정보를 끈다(`management.endpoint.health.show-details: never`). Actuator를 쓰지 않으면 `/healthz` Controller를 따로 둔다.
   - 로그인 없이 받는 주소는 `/healthz` 하나뿐이다. Spring Security 설정에서 `/healthz`만 `permitAll()`로 열고, 그 밖의 모든 요청은 `x-goog-iap-jwt-assertion` 헤더의 토큰을 검증해 로그인한 사람을 정한다. 토큰이 없거나 틀리면 401로 거절한다(10번, JV-3).
     - 검증은 서명·발급자·대상(audience)·만료를 모두 확인한다. 하나도 빼지 않는다.
