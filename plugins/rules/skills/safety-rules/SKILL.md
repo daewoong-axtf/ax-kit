@@ -22,8 +22,8 @@ description: AI로 만든 웹앱 최소 안전 규칙(daewoong-coding-guide.md)�
 
 | 무엇 | 위치 |
 | --- | --- |
-| 버전 목록 | `https://daewoong-axtf.github.io/ax-kit/guides/index.json`의 `guides["safety-rules"]` — `latest`, `versions[].version` · `path` |
-| 규칙 원문 | `https://daewoong-axtf.github.io/ax-kit/<path>` (예: `guides/safety-rules/1.3.0.md`) |
+| 버전 목록 | `https://daewoong-axtf.github.io/ax-kit/guides/index.json`의 `guides["safety-rules"]` — `latest`, `versions[].version` · `guidePath` |
+| 규칙 원문 | `https://daewoong-axtf.github.io/ax-kit/<guidePath>` (예: `guides/safety-rules/3.1.0/daewoong-coding-guide.md`). 한 파일 통합본이다. `guidePath`가 없는 버전 항목이면 `path`를 쓴다. `path`는 3.1.0부터 통합본이 아니라 AX Desk에 보이는 설치 지시문이다 |
 | 변경 기록 | `https://raw.githubusercontent.com/daewoong-axtf/ax-kit/main/rules/safety-rules/CHANGELOG.md` |
 | 프로젝트의 규칙 파일 | 프로젝트 맨 위 폴더의 `daewoong-coding-guide.md` |
 | 프로젝트의 진입 파일 | 프로젝트 맨 위 폴더의 `CLAUDE.md` · `AGENTS.md` |
@@ -38,7 +38,7 @@ description: AI로 만든 웹앱 최소 안전 규칙(daewoong-coding-guide.md)�
 
 1~4번은 읽고 정하기만 한다. 프로젝트의 파일은 5번부터 쓴다.
 
-1. **넣을 버전을 정한다.** `curl -fsSL`로 버전 목록을 받는다. 사용자가 버전을 말했으면 `versions`에서 그 버전을, 말하지 않았으면 `latest`와 같은 버전을 찾아 그 `path`를 쓴다. 목록에 없는 버전이면 있는 버전을 알려 주고 멈춘다.
+1. **넣을 버전을 정한다.** `curl -fsSL`로 버전 목록을 받는다. 사용자가 버전을 말했으면 `versions`에서 그 버전을, 말하지 않았으면 `latest`와 같은 버전을 찾아 그 `guidePath`를 쓴다. `guidePath`가 없으면 `path`를 쓴다. 목록에 없는 버전이면 있는 버전을 알려 주고 멈춘다.
 
 2. **프로젝트에 지금 있는 버전을 읽는다.** 맨 위 폴더에서 아래를 차례로 본다.
    - `daewoong-coding-guide.md`가 있으면 그 첫 줄의 버전이 지금 버전이다.
@@ -49,11 +49,11 @@ description: AI로 만든 웹앱 최소 안전 규칙(daewoong-coding-guide.md)�
 
 4. **원문을 임시 폴더로 받아 확인한다.** 임시 폴더는 하나만 만들고, 출력된 경로를 적어 둔다. 명령마다 셸이 새로 뜨면 변수는 사라지므로 뒤 단계에서는 적어 둔 경로를 그대로 쓴다.
    ```
-   TMP=$(mktemp -d) && echo "$TMP" && curl -fsSL "https://daewoong-axtf.github.io/ax-kit/<path>" -o "$TMP/new.md" && head -1 "$TMP/new.md"
+   TMP=$(mktemp -d) && echo "$TMP" && curl -fsSL "https://daewoong-axtf.github.io/ax-kit/<1번에서 정한 경로>" -o "$TMP/new.md" && head -1 "$TMP/new.md"
    ```
    첫 줄이 `# AI로 만든 웹앱 최소 안전 규칙 (v<넣을 버전>)`이 아니면 넣지 않는다.
 
-   옛 방식이면 지금 버전의 원문도 같은 임시 폴더에 `old.md`로 받아 그 진입 파일과 `diff`한다. 다른 곳이 있으면 프로젝트에서 손댄 것이다. 원문에 없던 줄을 더한 것은 **덧붙인 내용**, 원문의 줄을 바꾸거나 지운 것은 **규칙을 고친 것**으로 나눈다. 지금 버전의 원문을 받지 못했으면 진입 파일 전체를 프로젝트에서 고친 것으로 본다.
+   옛 방식이면 지금 버전의 원문(그 버전의 `guidePath`, 없으면 `path`)도 같은 임시 폴더에 `old.md`로 받아 그 진입 파일과 `diff`한다. 다른 곳이 있으면 프로젝트에서 손댄 것이다. 원문에 없던 줄을 더한 것은 **덧붙인 내용**, 원문의 줄을 바꾸거나 지운 것은 **규칙을 고친 것**으로 나눈다. 지금 버전의 원문을 받지 못했으면 진입 파일 전체를 프로젝트에서 고친 것으로 본다.
 
 5. **규칙 파일을 쓴다.** 받은 원문을 맨 위 폴더의 `daewoong-coding-guide.md`로 그대로 복사한다. 이미 있으면 바꾼다. 내용은 한 글자도 고치지 않는다. 이미 있던 파일이 그 버전의 원문과 달랐어도(누군가 고쳤어도) 새 원문으로 바꾸고, 바뀌었던 곳이 있었다고 보고에 적는다.
 
