@@ -145,3 +145,36 @@ test('커밋 훅이 조각을 고친 커밋에 통합본을 함께 넣는다', (
   assert.match(hook, /node scripts\/build-rules\.ts/)
   assert.match(hook, /git add rules\/safety-rules\/daewoong-coding-guide\.md/)
 })
+
+/**
+ * AppHub는 규칙 파일 본문의 `@` 뒤 글자(공백 전까지)를 Claude Code 가져오기 경로(@경로)로 보고,
+ * 그 경로가 저장소 밖 · 숨은 파일에 닿으면 파일을 통째로 받지 않는다(issue #74 — `@RequestMapping("/api/...")`로 3.0.0~3.0.2 탈락)
+ * 같은 기준으로 막는다: `/`로 나눈 조각 중 점으로 시작하는 것(`...`, `..`, `.env`)이 있거나, `~` 또는 `/`로 시작하면 실패
+ */
+function unsafeImportPaths(text: string): { line: number; path: string }[] {
+  const found: { line: number; path: string }[] = []
+  text.split('\n').forEach((line, i) => {
+    for (const [, path] of line.matchAll(/@(\S*)/g)) {
+      // 예외: `@/` 경로 별칭 표기(STACK-TS.md "import는 `@/` 경로 별칭을 쓴다") — `@/` 바로 뒤가 백틱이거나 줄 끝이면
+      // 가리키는 파일이 없는 별칭 이름일 뿐이고, AppHub 검사도 이 줄을 통과시킨다고 확인됐다(issue #74)
+      if (/^\/(`|$)/.test(path)) continue
+      if (path.startsWith('~') || path.startsWith('/') || path.split('/').some((seg) => seg.startsWith('.'))) {
+        found.push({ line: i + 1, path })
+      }
+    }
+  })
+  return found
+}
+
+test('규칙 파일 본문의 @ 뒤 글자가 AppHub 가져오기 검사(숨은 파일 · 저장소 밖 경로)에 걸리지 않는다 — issue #74', () => {
+  const files = [...parts.map(({ file, text }) => ({ file: `${PARTS_DIR}/${file}`, text })), { file: GUIDE_PATH, text: guide }]
+  const bad = files.flatMap(({ file, text }) => unsafeImportPaths(text).map(({ line, path }) => `${file}:${line} @${path}`))
+  assert.deepEqual(bad, [], `@ 뒤에 점으로 시작하는 조각이나 ~ · /로 시작하는 경로가 있다. 점 없는 구체 예시로 바꾼다:\n${bad.join('\n')}`)
+})
+
+test('@ 경로 검사는 말줄임표 · 상위 폴더 · 숨은 파일 · ~ · 절대경로를 잡고, 어노테이션과 `@/` 별칭 표기는 통과시킨다', () => {
+  const paths = (s: string) => unsafeImportPaths(s).map((f) => f.path)
+  assert.deepEqual(paths('(`@RequestMapping("/api/...")`)'), ['RequestMapping("/api/...")`)'])
+  assert.deepEqual(paths('@../x @docs/.env @~/a @/etc/passwd'), ['../x', 'docs/.env', '~/a', '/etc/passwd'])
+  assert.deepEqual(paths('`@RequestMapping("/api/users")` @Transactional @Valid `@/` 경로 별칭 @/'), [])
+})
