@@ -108,7 +108,7 @@ Host: daewoong-axtf.github.io
 
 ## 2-1. 통합본 조회
 
-조각을 한 파일로 합친 원문이다. 저장소를 받을 수 없을 때의 대체 수단이고, `/rules:safety-rules` 플러그인이 프로젝트에 넣는 파일이다.
+조각을 한 파일로 합친 원문이다. 저장소를 받을 수 없을 때의 대체 수단이다.
 
 ```http
 GET /ax-kit/{guidePath} HTTP/1.1

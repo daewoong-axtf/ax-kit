@@ -6,7 +6,7 @@ AX팀이 함께 쓰는 Claude 스킬이다. 이 저장소가 Claude 플러그인
 | --- | --- | --- | --- |
 | `ax` | AX팀 업무 스킬 두 개. [`write-prd`](ax/skills/write-prd/SKILL.md) — 노션 'PRD 작성 기준'을 매번 읽어 그대로 PRD를 쓰고 'AX PRD 문서' DB에 저장한다. 기존 PRD 점검도 한다. [`mail-inquiry-log`](ax/skills/mail-inquiry-log/SKILL.md) — 메일·웍스 문의와 AX팀 대응을 노션 'AX 라운지 메일·메신저 문의' DB에 정해진 형식으로 기록한다 | Notion — 'PRD 작성 기준' · 'AX PM 문서' 페이지, 'AX PRD 문서' DB, 'AX 라운지 메일·메신저 문의' DB | [![ax](https://img.shields.io/github/v/tag/daewoong-axtf/ax-kit?filter=ax-v*&sort=semver&label=%EC%B5%9C%EC%8B%A0)](https://github.com/daewoong-axtf/ax-kit/tags) |
 | [`dds`](dds/skills/dds/SKILL.md) | Daewoong Design System을 프로젝트에 설정하고, 화면을 만들거나 고칠 때 토큰·컴포넌트를 적용한 뒤 `web-design-guidelines` · `ux-heuristics` 스킬로 점검한다 | GitHub 접속 — 설정 프롬프트와 점검 스킬 두 개를 처음 한 번, 새 버전으로 올릴 때 그 버전의 저장소를 받아 온다 | [![dds](https://img.shields.io/github/v/tag/daewoong-axtf/ax-kit?filter=dds-v*&sort=semver&label=%EC%B5%9C%EC%8B%A0)](https://github.com/daewoong-axtf/ax-kit/tags) |
-| [`rules`](rules/skills/safety-rules/SKILL.md) | 「AI로 만든 웹앱 최소 안전 규칙」을 프로젝트에 넣고, 새 버전이 나오면 올린다. 규칙 원문은 `daewoong-coding-guide.md`로 두고 `CLAUDE.md` · `AGENTS.md`가 그 파일을 가리키게 한다 | 인터넷 접속 — 릴리즈된 규칙 원문을 받아 온다 | [![rules](https://img.shields.io/github/v/tag/daewoong-axtf/ax-kit?filter=rules-v*&sort=semver&label=%EC%B5%9C%EC%8B%A0)](https://github.com/daewoong-axtf/ax-kit/tags) |
+| [`rules`](rules/skills/safety-rules/SKILL.md) | 「AI로 만든 웹앱 최소 안전 규칙」을 프로젝트에 넣고, 새 버전이 나오면 올린다. 규칙 조각 아홉 개를 프로젝트 맨 위에 두고 `CLAUDE.md` · `AGENTS.md`가 `WORKFLOW.md` · `SECURITY.md` · `COMMIT.md`를 늘 읽게 한다 | 인터넷 접속 · git — 릴리즈 태그의 조각을 받아 온다 | [![rules](https://img.shields.io/github/v/tag/daewoong-axtf/ax-kit?filter=rules-v*&sort=semver&label=%EC%B5%9C%EC%8B%A0)](https://github.com/daewoong-axtf/ax-kit/tags) |
 
 ## 설치
 
@@ -151,15 +151,16 @@ PRD 써줘 — https://www.notion.so/<티켓 또는 회의록>
 
 "최소 안전 규칙 넣어줘", "안전 규칙 최신 버전으로 올려줘"라고 말해도 된다. 버전을 말하면("안전 규칙 1.2.0으로") 그 버전을 넣는다.
 
-- [릴리즈된 규칙 원문](../rules/README.md#다른-서비스에서-받아-쓰기)을 받아 프로젝트 맨 위 폴더에 `daewoong-coding-guide.md`로 그대로 둔다. 내용은 고치지 않는다.
-- `CLAUDE.md` · `AGENTS.md`에는 그 파일을 읽으라는 짧은 블록만 넣는다. 이미 있던 프로젝트 고유 내용은 그대로 남는다. 그래서 다음에 올릴 때는 규칙 파일 하나만 바뀐다.
-- 프로젝트의 버전이 넣을 버전과 같으면 "이미 그 버전이다"라고 알리고 멈춘다.
-- 규칙 원문의 이름을 바꿔 `CLAUDE.md` · `AGENTS.md`로 쓰던 프로젝트는 규칙을 `daewoong-coding-guide.md`로 옮긴다. 그 파일에 덧붙여 쓴 내용이 있으면 남길지 한 번 묻는다.
+- 결과는 AX Desk의 [설치 지시문](../rules/README.md)을 AI에게 붙여 넣었을 때와 같다. 어느 쪽으로 넣었든 다른 쪽이 그대로 이어받는다.
+- 릴리즈 태그(`safety-rules-vX.Y.Z`)의 조각 아홉 개(`WORKFLOW.md` · `SECURITY.md` · `COMMIT.md` · `STACK-*.md` · `AX-CHECK.md` · `REFACTOR.md` · `MIGRATE-SQLITE.md`)를 프로젝트 맨 위 폴더에 그대로 둔다. 내용은 고치지 않는다. 같은 이름의 다른 파일(GitHub 보안 정책 `SECURITY.md` 등)은 덮어쓰지 않고 묻는다. AppHub가 넣고 잠근 조각은 바꾸지 않는다.
+- `CLAUDE.md` · `AGENTS.md`에는 세 조각을 읽으라는 짧은 블록만 넣는다(`CLAUDE.md`에는 `@WORKFLOW.md` 등 세 줄도). `APPHUB.md`가 있으면 그 파일이 이미 불러오므로 넣지 않는다. 이미 있던 프로젝트 고유 내용은 그대로 남는다.
+- 넣은 ref와 커밋 값을 `docs/safety-rules.md`에 기록한다. 프로젝트의 버전이 넣을 버전과 같으면 "이미 그 버전이다"라고 알리고 멈춘다.
+- 예전 방식으로 넣은 통합본 `daewoong-coding-guide.md`는 지우고 진입 파일에서 그 파일을 가리키던 줄을 새 블록으로 바꾼다. 규칙 원문의 이름을 바꿔 `CLAUDE.md` · `AGENTS.md`로 쓰던 프로젝트도 블록으로 바꾼다. 덧붙여 쓴 내용이 있으면 남길지 한 번 묻는다.
 - 올렸으면 그사이 바뀐 규칙을 요약해 준다. 새 규칙은 새 대화부터 읽힌다. 커밋은 하지 않는다.
 
 Codex · Grok Build · Antigravity 등 `safety-rules` 스킬만 설치한 곳에서는 `/safety-rules`라고 하거나 같은 말로 시킨다. 이때 진입 파일은 `AGENTS.md`다. 진입 파일이 하나도 없을 때 만드는 파일이 이것이고, 이미 있는 진입 파일(`CLAUDE.md` · `AGENTS.md`)에는 모두 넣는다. 네 도구 모두 `AGENTS.md`를 읽는다. `GEMINI.md`는 새로 만들지 않고 블록도 넣지 않으며, 예전 버전이 넣어 둔 블록은 그대로 둔다. `CLAUDE.md` · `AGENTS.md`가 심볼릭 링크나 `@GEMINI.md` 줄로 `GEMINI.md`를 불러오면 그 진입 파일의 일부로 보고 링크를 끊지 않는다. 이렇게 보는 것은 진입 파일끼리의 링크 · 가져오기뿐이고, `@README.md`처럼 다른 문서를 불러오는 줄은 블록을 넣을 곳을 정할 때 따라가지 않는다. Claude Code의 `/rules:safety-rules`와 Codex의 `/safety-rules`는 같은 스킬이라, 예전 안내의 `/rules:apply`(`safety-rules` 스킬 원문을 읽고 따르는 짧은 스킬)도 같은 일을 한다. 절차는 [`safety-rules` 스킬](rules/skills/safety-rules/SKILL.md) 한 곳에만 있다.
 
-AX Desk에서 규칙을 복사하거나 파일로 받아 쓰는 방법은 그대로 쓸 수 있다. 이 커맨드는 같은 원문을 받아 넣는 일을 대신한다.
+AX Desk에서 설치 지시문을 복사해 AI에게 붙여 넣는 방법도 그대로 쓸 수 있다. 이 커맨드는 같은 일을 대신한다.
 
 ## 업데이트
 

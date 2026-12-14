@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
-import { stripReleaseMarkers } from '../scripts/build-rules.ts'
+import { PARTS, stripReleaseMarkers } from '../scripts/build-rules.ts'
 
 // 플러그인 하나를 넣을 때 고치는 곳: plugins/<이름>/ · marketplace.json · release-please-config · manifest · version.txt
 const read = (p: string): string => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8')
@@ -118,12 +118,43 @@ test('rules 플러그인의 safety-rules 스킬은 규칙을 복사해 두지 �
   const skill = read('plugins/rules/skills/safety-rules/SKILL.md')
   assert.ok(skill.includes('https://daewoong-axtf.github.io/ax-kit/guides/index.json'))
   assert.ok(skill.includes('guides["safety-rules"]'))
-  // 프로젝트에 두는 파일 이름과 버전을 읽는 첫 줄은 게시본(release-please 표지를 뗀 통합본)과 같아야 한다
+  // 예전에 넣은 통합본을 알아보는 첫 줄은 게시본(release-please 표지를 뗀 통합본)과 같아야 한다
   assert.ok(skill.includes('daewoong-coding-guide.md'))
   const published = stripReleaseMarkers(read('rules/safety-rules/daewoong-coding-guide.md'))
   const title = published.split('\n')[0].replace(/\(v[\d.]+\)$/, '(vX.Y.Z)')
   assert.ok(skill.includes(title), `통합본 첫 줄 모양이 다르다: ${title}`)
   assert.ok(skill.includes('mktemp'))
+})
+
+test('rules 플러그인과 설치 지시문은 같은 결과를 만든다 — 서로 되돌리지 않는다', () => {
+  const skill = read('plugins/rules/skills/safety-rules/SKILL.md')
+  const setup = read('rules/safety-rules/setup-prompt.md')
+  // 조각 아홉 개를 같은 이름으로 같은 곳(저장소의 태그 안 parts/)에서 받는다
+  for (const { file } of PARTS) {
+    assert.ok(skill.includes(`\`${file}\``), `스킬에 ${file}이 없다`)
+    assert.ok(setup.includes(`\`${file}\``), `설치 지시문에 ${file}이 없다`)
+  }
+  for (const text of [skill, setup]) assert.ok(text.includes('rules/safety-rules/parts/'))
+  assert.ok(skill.includes('git clone --depth 1 --branch safety-rules-v<버전> https://github.com/daewoong-axtf/ax-kit.git'))
+  // 진입 파일에 넣는 제목과 규칙 줄이 한 글자도 같다
+  const rule = setup.split('\n').find((l) => l.startsWith('   "작업 전에'))?.trim().replace(/^"|"$/g, '')
+  assert.ok(rule, '설치 지시문 4번의 규칙 줄을 찾지 못했다')
+  assert.ok(skill.includes(`## 최소 안전 규칙\n\n${rule}\n`), '스킬의 진입 파일 블록이 설치 지시문 4번 규칙 줄과 다르다')
+  assert.ok(setup.includes('`## 최소 안전 규칙`'))
+  for (const line of ['@WORKFLOW.md', '@SECURITY.md', '@COMMIT.md']) {
+    assert.ok(skill.includes(line) && setup.includes(line), line)
+  }
+  // 같은 기록 파일, 같은 충돌 규칙
+  for (const text of [skill, setup]) {
+    assert.ok(text.includes('docs/safety-rules.md'))
+    assert.ok(text.includes('APPHUB.md'))
+    assert.ok(text.includes('잠금 안내'))
+    assert.ok(text.includes('GitHub 보안 정책'))
+    assert.ok(text.includes('daewoong-coding-guide.md'))
+  }
+  // 스킬은 통합본을 더는 넣지 않는다
+  assert.ok(!skill.includes('`daewoong-coding-guide.md`로 그대로 복사'))
+  assert.ok(!skill.includes('\n@daewoong-coding-guide.md\n'))
   assert.ok(read('plugins/README.md').includes('/rules:safety-rules'))
   assert.ok(read('README.md').includes('/rules:safety-rules'))
   assert.ok(read('plugins/README.md').includes('--skill safety-rules'))
