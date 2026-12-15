@@ -1,6 +1,6 @@
 ---
 name: apply
-description: AI로 만든 웹앱 최소 안전 규칙(daewoong-coding-guide.md)을 프로젝트에 넣거나 최신 버전으로 올린다. 사용자가 /rules:apply라고 하거나 "최소 안전 규칙 넣어줘", "안전 규칙 최신 버전으로 올려줘"라고 할 때 쓴다. 자동으로는 쓰지 않는다.
+description: AI로 만든 웹앱 최소 안전 규칙의 조각 파일(WORKFLOW.md · SECURITY.md · COMMIT.md 등)을 프로젝트에 넣거나 최신 버전으로 올린다. 사용자가 /rules:apply라고 하거나 "최소 안전 규칙 넣어줘", "안전 규칙 최신 버전으로 올려줘"라고 할 때 쓴다. 자동으로는 쓰지 않는다.
 ---
 
 # rules:apply
