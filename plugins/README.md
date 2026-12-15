@@ -158,6 +158,7 @@ PRD 써줘 — https://www.notion.so/<티켓 또는 회의록>
 - 넣은 ref와 커밋 값을 `docs/safety-rules.md`에 기록한다. 프로젝트의 버전이 넣을 버전과 같으면 "이미 그 버전이다"라고 알리고 멈춘다.
 - 예전 방식으로 넣은 통합본 `daewoong-coding-guide.md`는 지우고 진입 파일에서 그 파일을 가리키던 줄을 새 블록으로 바꾼다. 규칙 원문의 이름을 바꿔 `CLAUDE.md` · `AGENTS.md`로 쓰던 프로젝트도 블록으로 바꾼다. 덧붙여 쓴 내용이 있으면 남길지 한 번 묻는다.
 - 올렸으면 그사이 바뀐 규칙을 요약해 준다. 새 규칙은 새 대화부터 읽힌다. 커밋은 하지 않는다.
+- 규칙을 넣거나 올린 뒤, 앱 코드가 이미 있고 `reports/`에 AX 검사 리포트가 없으면 지금 검사할지 한 번 묻는다. 좋다고 하면 그 대화에서 `AX-CHECK.md`대로 검사해 점수를 알려 준다. 검사는 코드를 고치지 않는다.
 
 Codex · Grok Build · Antigravity 등 `safety-rules` 스킬만 설치한 곳에서는 `/safety-rules`라고 하거나 같은 말로 시킨다. 이때 진입 파일은 `AGENTS.md`다. 진입 파일이 하나도 없을 때 만드는 파일이 이것이고, 이미 있는 진입 파일(`CLAUDE.md` · `AGENTS.md`)에는 모두 넣는다. 네 도구 모두 `AGENTS.md`를 읽는다. `GEMINI.md`는 새로 만들지 않고 블록도 넣지 않으며, 예전 버전이 넣어 둔 블록은 그대로 둔다. `CLAUDE.md` · `AGENTS.md`가 심볼릭 링크나 `@GEMINI.md` 줄로 `GEMINI.md`를 불러오면 그 진입 파일의 일부로 보고 링크를 끊지 않는다. 이렇게 보는 것은 진입 파일끼리의 링크 · 가져오기뿐이고, `@README.md`처럼 다른 문서를 불러오는 줄은 블록을 넣을 곳을 정할 때 따라가지 않는다. Claude Code의 `/rules:safety-rules`와 Codex의 `/safety-rules`는 같은 스킬이라, 예전 안내의 `/rules:apply`(`safety-rules` 스킬 원문을 읽고 따르는 짧은 스킬)도 같은 일을 한다. 절차는 [`safety-rules` 스킬](rules/skills/safety-rules/SKILL.md) 한 곳에만 있다.
 

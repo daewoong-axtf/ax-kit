@@ -164,6 +164,18 @@ test('rules 플러그인과 설치 지시문은 같은 결과를 만든다 — �
     assert.ok(text.indexOf(apphub) < text.indexOf(first), `${name}: APPHUB.md 확인이 받기보다 뒤에 있다`)
     assert.ok(!text.slice(text.indexOf(first)).includes('APPHUB.md'), `${name}: APPHUB.md 예외가 다른 단계에 남아 있다`)
   }
+  // 설치를 마친 뒤 마지막 단계에서 검사할지 한 번만 묻는다. 단계 본문이 한 글자도 같다
+  const ask = setup.match(/^8\. ([\s\S]*?)\n\n/m)?.[1]
+  assert.ok(ask, '설치 지시문 8번(검사 질문)을 찾지 못했다')
+  assert.ok(steps.includes(`\n9. **검사할지 묻는다.** ${ask}\n\n## 멈출 때`), '스킬 9번이 설치 지시문 8번과 다르거나 마지막 단계가 아니다')
+  const question = '규칙을 넣었어요. 이미 만든 앱이니 지금 규칙을 얼마나 지키는지 검사해 점수를 알려 드릴까요?'
+  for (const text of [skill, setup]) assert.equal(text.split(question).length, 2, '검사 질문이 없거나 여러 번 있다')
+  assert.ok(!read('plugins/rules/skills/apply/SKILL.md').includes(question), 'apply는 safety-rules 스킬의 질문을 되풀이하지 않는다')
+  // 질문이 가리키는 절이 AX-CHECK.md에 있다
+  const axCheck = read('rules/safety-rules/parts/AX-CHECK.md')
+  for (const heading of ['리포트', '검사 후 안내']) {
+    assert.ok(ask.includes(`"${heading}"`) && axCheck.includes(`\n## ${heading}\n`), heading)
+  }
   // 스킬은 통합본을 더는 넣지 않는다
   assert.ok(!skill.includes('`daewoong-coding-guide.md`로 그대로 복사'))
   assert.ok(!skill.includes('\n@daewoong-coding-guide.md\n'))
