@@ -147,10 +147,22 @@ test('rules 플러그인과 설치 지시문은 같은 결과를 만든다 — �
   // 같은 기록 파일, 같은 충돌 규칙
   for (const text of [skill, setup]) {
     assert.ok(text.includes('docs/safety-rules.md'))
-    assert.ok(text.includes('APPHUB.md'))
-    assert.ok(text.includes('잠금 안내'))
     assert.ok(text.includes('GitHub 보안 정책'))
     assert.ok(text.includes('daewoong-coding-guide.md'))
+  }
+  // AppHub로 만든 앱(APPHUB.md)은 파일을 하나도 바꾸지 않고 끝낸다. 같은 문장이 받기 · 바꾸기보다 앞에 한 번만 있다
+  const apphub = setup.split('\n').find((l) => l.includes('`APPHUB.md`가 있으면'))?.trim()
+  assert.ok(apphub, '설치 지시문에 APPHUB.md 확인이 없다')
+  assert.ok(apphub.includes('이 앱의 규칙 파일은 AppHub가 관리하고 최신화한다'))
+  assert.ok(apphub.includes('어떤 파일도 바꾸지 않는다'))
+  const steps = skill.slice(skill.indexOf('## 순서'))
+  for (const [name, text, first] of [
+    ['설치 지시문', setup, 'git clone'],
+    ['스킬', steps, '1. **넣을 버전을 정한다.**'],
+  ]) {
+    assert.equal(text.split(apphub).length, 2, `${name}: APPHUB.md 문장이 다르거나 여러 번 있다`)
+    assert.ok(text.indexOf(apphub) < text.indexOf(first), `${name}: APPHUB.md 확인이 받기보다 뒤에 있다`)
+    assert.ok(!text.slice(text.indexOf(first)).includes('APPHUB.md'), `${name}: APPHUB.md 예외가 다른 단계에 남아 있다`)
   }
   // 스킬은 통합본을 더는 넣지 않는다
   assert.ok(!skill.includes('`daewoong-coding-guide.md`로 그대로 복사'))

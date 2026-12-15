@@ -3,7 +3,9 @@
 저장소: {{REPOSITORY}}
 가져올 위치(ref): {{REF}}
 
-1. 앱 맨 위 폴더를 확인해줘. `git rev-parse --show-toplevel`이 알려 주는 폴더이고, git 저장소가 아니면 지금 폴더다. 프론트엔드와 백엔드가 한 저장소에 있어도 조각은 맨 위에 한 벌만 둔다. 이 AI가 실제로 읽는 진입 파일도 정해줘. Claude Code는 `CLAUDE.md`, Codex·Grok Build·Antigravity는 `AGENTS.md`다.
+1. 앱 맨 위 폴더를 확인해줘. `git rev-parse --show-toplevel`이 알려 주는 폴더이고, git 저장소가 아니면 지금 폴더다. 프론트엔드와 백엔드가 한 저장소에 있어도 조각은 맨 위에 한 벌만 둔다.
+   앱 맨 위 폴더에 `APPHUB.md`가 있으면 AppHub로 만든 앱이다. 조각 복사, 진입 파일 등록, `docs/safety-rules.md` 기록을 모두 건너뛰고, 예전 통합본 삭제를 포함해 어떤 파일도 바꾸지 않는다. 사용자에게 "이 앱의 규칙 파일은 AppHub가 관리하고 최신화한다"고 알리고 끝낸다.
+   `APPHUB.md`가 없으면 이 AI가 실제로 읽는 진입 파일을 정하고 2번부터 이어서 해줘. Claude Code는 `CLAUDE.md`, Codex·Grok Build·Antigravity는 `AGENTS.md`다.
 
 2. 저장소를 임시 폴더로 받아줘.
    git clone --depth 1 --branch {{REF}} {{REPOSITORY}}.git <임시 폴더>
@@ -11,11 +13,10 @@
 
 3. 받은 저장소의 `rules/safety-rules/parts/`에 있는 파일 아홉 개(`WORKFLOW.md`, `SECURITY.md`, `COMMIT.md`, `STACK-TS.md`, `STACK-PY.md`, `STACK-JV.md`, `AX-CHECK.md`, `REFACTOR.md`, `MIGRATE-SQLITE.md`)를 앱 맨 위 폴더에 같은 이름으로 복사해줘. 조각은 서로를 파일 이름으로 가리키므로 이름을 바꾸지 않고 모두 함께 둔다. 내용은 한 글자도 고치지 않는다.
    - 같은 이름의 파일이 없거나 내용이 같으면 그대로 복사한다.
-   - `APPHUB.md`가 있는 앱에서 AppHub가 넣은 조각(맨 위에 잠금 안내가 있는 파일)은 AppHub가 관리한다. 바꾸지 말고 사용자에게 알린다.
    - 이전 버전의 이 규칙 조각이면 새 버전으로 바꾼다. `docs/safety-rules.md`에 기록된 조각이거나, 첫 줄 제목이 받은 조각의 첫 줄과 같으면 이전 버전 조각으로 본다. `docs/safety-rules.md`에 이 ref보다 높은 버전이 기록돼 있으면 내릴지 먼저 사용자에게 물어본다.
    - 그 밖에 내용이 다른 파일은 덮어쓰지 말고 무슨 파일인지 사용자에게 물어본다. GitHub 보안 정책으로 흔히 쓰는 `SECURITY.md`가 그런 예다.
 
-4. 진입 파일 하나에 `## 최소 안전 규칙` 제목과 그 아래 규칙 한 줄을 병합해줘. 기존 내용은 유지한다. 같은 줄이 이미 있거나, `APPHUB.md`가 있어 그 파일이 세 조각을 불러오고 있으면 넣지 않는다.
+4. 진입 파일 하나에 `## 최소 안전 규칙` 제목과 그 아래 규칙 한 줄을 병합해줘. 기존 내용은 유지한다. 같은 줄이 이미 있으면 넣지 않는다.
    "작업 전에 WORKFLOW.md, SECURITY.md, COMMIT.md를 처음부터 끝까지 읽고 따른다. 나머지 조각(STACK-TS.md, STACK-PY.md, STACK-JV.md, AX-CHECK.md, REFACTOR.md, MIGRATE-SQLITE.md)은 WORKFLOW.md의 '상황별 규칙 파일' 표와 '스택 판별'에 따라 그 상황이 되면 연다. 이 규칙 파일들은 고치지 않는다."
    진입 파일이 Claude Code의 `CLAUDE.md`면 그 아래에 `@WORKFLOW.md`, `@SECURITY.md`, `@COMMIT.md`를 한 줄씩 넣어 대화마다 불러오게 해줘.
 
