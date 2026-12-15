@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.4.0](https://github.com/daewoong-axtf/ax-kit/compare/rules-v1.3.0...rules-v1.4.0) (2026-12-15)
+
+
+### 새로 추가된 기능
+
+* **safety-rules:** AX Desk 원문을 조각 설치 지시문으로 바꾼다 ([#77](https://github.com/daewoong-axtf/ax-kit/issues/77)) ([d3bbffb](https://github.com/daewoong-axtf/ax-kit/commit/d3bbffbcb8ca36f88f0c5765a00cd5de51bfe6c4))
+* **safety-rules:** 설치를 마친 뒤 이미 만든 앱이면 지금 검사할지 묻는다 ([#80](https://github.com/daewoong-axtf/ax-kit/issues/80)) ([1675be6](https://github.com/daewoong-axtf/ax-kit/commit/1675be65c2780c309cd77dc50bdbc0aae540a187))
+
 ## [1.3.0](https://github.com/daewoong-axtf/ax-kit/compare/rules-v1.2.0...rules-v1.3.0) (2026-12-10)
 
 
