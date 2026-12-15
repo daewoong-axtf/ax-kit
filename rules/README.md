@@ -8,7 +8,7 @@ AI 코딩 도구에 넣어 쓰는 회사 규칙의 원문이다. 폴더 하나�
 | --- | --- | --- | --- | --- |
 | `safety-rules/` | AI로 만든 웹앱 최소 안전 규칙 | 설치 지시문 (`daewoong-safety-rules.md`) | 통합본 `daewoong-coding-guide.md` | 코딩 가이드 › 최소 안전 규칙 |
 
-3.1.0부터 AX Desk의 "md" 탭 · 복사 · 받기는 짧은 **설치 지시문**이다. 사용자가 AI에게 붙여 넣으면 AI가 저장소를 그 버전 태그(`safety-rules-vX.Y.Z`)로 받아 `parts/`의 조각 아홉 개를 앱 맨 위 폴더에 복사하고, 진입 파일(`CLAUDE.md` · `AGENTS.md`)이 늘 읽을 `WORKFLOW.md` · `SECURITY.md` · `COMMIT.md`를 가리키게 한다. 앱 맨 위에 `APPHUB.md`가 있으면(AppHub로 만든 앱) 규칙 파일은 AppHub가 관리하고 최신화하므로 아무 파일도 바꾸지 않고 그렇게 알리고 끝낸다. Codex처럼 긴 파일을 끝까지 읽지 못하는 도구가 있어 통합본 대신 이렇게 한다. 지시문의 원본은 `safety-rules/setup-prompt.md`이고, 저장소 주소와 ref(`{{REPOSITORY}}` · `{{REF}}`)는 Pages에 올릴 때 태그로 채운다. 통합본은 저장소를 받을 수 없을 때 쓰는 대체 수단으로 계속 만들고 게시한다.
+3.1.0부터 AX Desk의 "md" 탭 · 복사 · 받기는 짧은 **설치 지시문**이다. 사용자가 AI에게 붙여 넣으면 AI가 저장소를 그 버전 태그(`safety-rules-vX.Y.Z`)로 받아 `parts/`의 조각 아홉 개를 앱 맨 위 폴더에 복사하고, 진입 파일(`CLAUDE.md` · `AGENTS.md`)이 늘 읽을 `WORKFLOW.md` · `SECURITY.md` · `COMMIT.md`를 가리키게 한다. 앱 맨 위에 `APPHUB.md`가 있으면(AppHub로 만든 앱) 규칙 파일은 AppHub가 관리하고 최신화하므로 아무 파일도 바꾸지 않고 그렇게 알리고 끝낸다. 규칙을 넣은 뒤 앱 코드가 이미 있고 AX 검사 리포트가 없으면 지금 검사할지 한 번 묻고, 사용자가 좋다고 할 때만 `AX-CHECK.md`대로 검사한다. Codex처럼 긴 파일을 끝까지 읽지 못하는 도구가 있어 통합본 대신 이렇게 한다. 지시문의 원본은 `safety-rules/setup-prompt.md`이고, 저장소 주소와 ref(`{{REPOSITORY}}` · `{{REF}}`)는 Pages에 올릴 때 태그로 채운다. 통합본은 저장소를 받을 수 없을 때 쓰는 대체 수단으로 계속 만들고 게시한다.
 
 ## 다른 서비스에서 받아 쓰기
 
