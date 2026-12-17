@@ -44,10 +44,9 @@ tests/
 - 호출 방향은 router → service → repository 한 방향이다. router에서 DB를 직접 조회하지 않는다. service와 repository는 HTTP 요청·응답 객체를 모른다.
 - 요청·응답은 Pydantic v2 모델로 정의하고 라우터에 `response_model`을 적는다. dict나 DB 모델 객체를 그대로 반환하지 않는다(필요 없는 필드와 개인정보가 함께 나간다, 4번).
 - 입력 검증(9번)은 Pydantic 필드 제약(`Field(max_length=...)` 등)으로 한다.
-- DB는 SQLAlchemy 2.x(`select()` 방식)로 다룬다. 테이블 구조 변경은 Alembic 마이그레이션으로만 한다. 운영에서 `create_all`로 테이블을 만들지 않는다.
-- SQLite에서 옮길 때는 SQLAlchemy 연결 URL과 드라이버를 PostgreSQL용으로 바꾸고 Alembic으로 PostgreSQL용 마이그레이션을 새로 만든다(`MIGRATE-SQLITE.md`의 "SQLite를 PostgreSQL로 옮기기").
-- DB 접속 정보는 `core/config.py`가 환경 변수 `DB_HOST`·`DB_PORT`·`DB_NAME`·`DB_USER`·`DB_PASSWORD`에서 읽는다. 앱허브는 이 다섯 값을 넣어 주고 `DATABASE_URL`은 넣지 않는다. 이미 `DATABASE_URL`을 읽는 앱은 이 방식으로 바꾼다.
-- 연결 URL은 SQLAlchemy의 `URL.create("postgresql+psycopg", username=…, password=…, host=…, port=…, database=…)`로 만들어 `create_engine`에 그대로 넘긴다. 문자열을 이어 붙이면 비밀번호에 든 `@`·`/`·`#` 때문에 주소가 깨진다. Alembic도 `migrations/env.py`에서 같은 엔진을 가져다 쓴다. `str(url)`은 비밀번호를 `***`로 가린 값이라 연결에 쓰지 않는다.
+- DB는 SQLAlchemy 2.x(`select()` 방식)로 다룬다. 테이블 구조 변경은 Alembic 마이그레이션으로만 한다. `create_all`로 테이블을 만들지 않는다.
+- DB를 쓰는 기능을 만들거나 고치면 `DATABASE.md`를 열어 따른다. 접속 정보는 `core/config.py`가 환경 변수 `DB_HOST`·`DB_PORT`·`DB_NAME`·`DB_USER`·`DB_PASSWORD`에서 읽는다. `DATABASE_URL`은 쓰지 않는다.
+- SQLite에서 옮길 때는 드라이버를 PostgreSQL용(psycopg)으로 바꾸고 Alembic으로 PostgreSQL용 마이그레이션을 새로 만든다(`MIGRATE-SQLITE.md`의 "SQLite를 PostgreSQL로 옮기기").
 - DB 세션과 로그인 사용자는 `Depends`로 주입한다. 권한 확인 함수는 `core/security.py` 한 곳에 두고 모든 라우터가 `Depends`로 쓴다(10번).
 - 한 프로젝트 안에서 동기(`def`)와 비동기(`async def`) 방식을 섞지 않는다. 템플릿을 따르고, `async def` 안에서 동기 DB 드라이버나 블로킹 호출을 쓰지 않는다.
 - 외부 HTTP 호출은 httpx로 하고 timeout을 반드시 지정한다(14번).
@@ -111,6 +110,7 @@ FastAPI가 HTML 화면을 직접 제공하는 구조는 새 앱과 기존 앱 �
 
 - 업로드·생성 파일의 저장 위치는 `UPLOAD_DIR` 환경 변수로 읽고, 값이 없으면 `./uploads`를 쓴다(17번). 경로를 코드에 직접 쓰지 않는다.
 - 사용자가 보낸 파일 이름은 그대로 경로에 붙이지 않고, 정해진 폴더 밖으로 나가지 못하게 검사한다(9번). 아래 예시는 위치를 읽는 부분만 보여 준다.
+- 저장한 파일은 `/api/files/…` 주소에서 권한을 확인한 뒤 `FileResponse`로 보낸다(17번). `read()`로 통째로 읽어 응답에 담지 않는다.
 
 ```python
 import os

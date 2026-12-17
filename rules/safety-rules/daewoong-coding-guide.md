@@ -4,7 +4,7 @@
 - 기준일: 2026-12-17 <!-- x-release-please-date -->
 - 용도: 코딩 에이전트로 업무용 웹앱을 새로 만들거나 이미 만든 앱에 적용할 때 넣는 규칙 파일 원문. 앱 폴더 맨 위에 `daewoong-coding-guide.md` 이름 그대로 두고, 쓰는 AI 도구의 진입 파일(Claude Code `CLAUDE.md`, Codex·Grok Build·Antigravity `AGENTS.md`)에 "작업 전에 `daewoong-coding-guide.md`를 처음부터 끝까지 읽고 따른다"는 줄을 넣어 가리키게 한다. 이름을 바꿔 진입 파일로 쓰지 않는다. 도구가 진입 파일을 일정 크기에서 잘라 읽으면 뒤쪽 규칙이 빠진다.
 
-이 파일은 아홉 부분으로 되어 있다. 규칙 문장에 조각 파일 이름(`AX-CHECK.md` 등)이 나오면 이 파일에서는 아래 표에서 그 이름의 부분을 읽는다.
+이 파일은 열 부분으로 되어 있다. 규칙 문장에 조각 파일 이름(`AX-CHECK.md` 등)이 나오면 이 파일에서는 아래 표에서 그 이름의 부분을 읽는다.
 
 | 부분 | 조각 파일 | 내용 | 적용 |
 | --- | --- | --- | --- |
@@ -16,6 +16,7 @@
 | Java·Kotlin + Spring Boot 규칙 | `STACK-JV.md` | 백엔드의 도구·구조·아키텍처·코드 스타일(JV-1~JV-10) | Java·Kotlin 백엔드 코드, Spring Boot가 제공하는 Thymeleaf 화면 |
 | AX 검사 절차 | `AX-CHECK.md` | 채점 방법, 리포트 양식, 검사 후 안내, 마이그레이션 대화, 리팩토링, 핸드오프 | 검사·점검·규칙 마이그레이션 요청, 새 앱 첫 기능 완성·공유 전, 리포트가 없는 기존 앱 |
 | 리팩토링 절차 | `REFACTOR.md` | 규격화와 리팩토링, 테스트가 없는 프로젝트, 코드 악취와 대응 기법 | 리팩토링·구조 변경, 표준 밖 스택 옮기기, 테스트가 없는 앱 |
+| DB 만들기와 연결 | `DATABASE.md` | 내 PC의 PostgreSQL, 연결(접속 정보, 연결 수, SSL), 테이블 구조 바꾸기, 데이터 넣기 | DB를 쓰는 기능을 만들거나 고칠 때 |
 | SQLite를 PostgreSQL로 옮기기 | `MIGRATE-SQLITE.md` | SQLite를 PostgreSQL로 옮기는 순서 | SQLite를 발견했을 때 |
 
 ## 작업 방식
@@ -42,7 +43,8 @@
 | --- | --- | --- |
 | "검사해줘", "규칙 파일 기준으로 점검해줘", "안전 규칙 준수하도록 해줘", "규칙에 맞게 마이그레이션해줘" 등을 요청받음 · 새 앱의 첫 기능을 완성함 · 공유·배포 전 · 앱 코드가 있는데 `reports/`에 리포트가 없음 · 핸드오프를 안내해야 함 | `AX-CHECK.md` | 채점 방법, 리포트 양식, 검사 후 안내, 마이그레이션 대화, 리포트를 바탕으로 한 리팩토링, 핸드오프 안내 |
 | 리팩토링·구조 정리를 요청받음 · 리포트의 미달 기준을 고침 · 표준 밖 스택을 옮김 · 기능을 넣기 어려운 구조를 먼저 고침 · 테스트가 없는 앱의 구조를 바꿈 · 긴 함수·중복 코드 같은 코드 악취를 고침 | `REFACTOR.md` | 규격화와 리팩토링(고치는 순서, 큰 변경), 테스트가 없는 프로젝트(안전망 테스트), 코드 악취와 대응 기법 |
-| SQLite를 쓴 흔적을 발견함(`sqlite3`·`better-sqlite3`·`sqlite-jdbc` 등 패키지, `.db`·`.sqlite` 파일, `sqlite:` 연결 문자열) · DB를 PostgreSQL로 바꿔 달라는 요청 | `MIGRATE-SQLITE.md` | SQLite를 PostgreSQL로 옮기기(찾기, 계획 확인, 로컬 PostgreSQL 준비, 스키마·데이터 옮기기, 확인) |
+| DB를 쓰는 기능을 만들거나 고침 · 테이블이나 열을 만들거나 바꿈 · DB 연결을 설정하거나 DB 오류를 고침 · 내 PC에 PostgreSQL을 준비함 · DB에 코드표나 업무 데이터를 넣음 | `DATABASE.md` | 내 PC의 PostgreSQL, 연결(접속 정보, 연결 수, SSL), 테이블 구조 바꾸기(마이그레이션), 데이터 넣기 |
+| SQLite를 쓴 흔적을 발견함(`sqlite3`·`better-sqlite3`·`sqlite-jdbc` 등 패키지, `.db`·`.sqlite` 파일, `sqlite:` 연결 문자열) · DB를 PostgreSQL로 바꿔 달라는 요청 | `MIGRATE-SQLITE.md` | SQLite를 PostgreSQL로 옮기기(찾기, 계획 확인, 내 PC의 PostgreSQL 준비, 스키마·데이터 옮기기, 확인) |
 | 코드를 읽거나 쓴다("스택 판별"로 정한 스택마다) | `STACK-TS.md` · `STACK-PY.md` · `STACK-JV.md` | TS 규칙 · PY 규칙 · JV 규칙 |
 
 ### 이런 규칙을 정한 이유
@@ -66,7 +68,7 @@
 | 프론트엔드(Java 계열)      | Spring Boot가 제공하는 Thymeleaf 화면. JV 규칙을 쓰는 앱에서만 사용                   | JV-8         |
 | 백엔드(기본)               | Python 3.15 + FastAPI                                                                 | PY 규칙      |
 | 백엔드(Java 계열)          | Java 25 LTS 또는 Kotlin 2.4 + Spring Boot                                             | JV 규칙      |
-| DB                         | PostgreSQL. SQLite는 쓰지 않는다(로컬 개발도 PostgreSQL)                              | 13번         |
+| DB                         | PostgreSQL. SQLite는 쓰지 않는다(로컬 개발도 PostgreSQL)                              | 13번, `DATABASE.md` |
 | 배포 단위                  | 화면·백엔드를 나누면 `frontend/`·`backend/` 폴더에 각 1개(FastAPI + HTML, Spring Boot + Thymeleaf 구조는 맨 위 폴더에 1개) | 13번         |
 
 - 런타임은 위 표의 버전을 쓰고, 그 버전 안에서 최신 패치를 설치한다. 최신 패치는 AI가 기억하는 버전이 아니라 공식 사이트(nodejs.org, python.org, kotlinlang.org, Java는 사용하는 JDK 배포처)나 설치 도구로 확인한다. 표의 버전을 지원하지 않는 라이브러리가 있으면 임의로 버전을 낮추지 말고 사용자에게 알린다. 확인할 수 없으면 사용자에게 알리고 묻는다.
@@ -311,7 +313,8 @@
 이유: 앱이 기억해야 할 내용을 메모리에만 두면 재시작할 때 사라지고, 서버를 여러 대로 늘리면 서로 다른 값을 보게 된다. 같은 방식으로 만들어야 앱허브에서 같은 방식으로 배포·운영할 수 있다.
 
 - 재시작 뒤에도 남아야 하거나 여러 서버가 함께 써야 하는 상태는 메모리나 로컬 파일이 아니라 PostgreSQL에 저장한다.
-- DB 테이블 구조는 마이그레이션 파일로만 바꾼다(PY-3, JV-3). 운영 DB를 손으로 고치거나 앱 시작 시 자동 생성하지 않는다.
+- DB 테이블 구조는 마이그레이션 파일로만 바꾼다(PY-3, JV-3). 운영 DB를 손으로 고치거나, 앱 시작 시 코드의 모델을 보고 테이블을 자동 생성하지 않는다(`create_all`, `ddl-auto`의 `create`·`update`). 커밋한 마이그레이션 파일을 배포 때 자동으로 적용하는 것은 이와 다르며, 서버에는 그 방식으로 적용한다.
+- DB를 쓰는 기능을 만들거나 고치면 `DATABASE.md`를 열어 연결, 테이블 구조 변경, 데이터 넣기를 따른다.
 - 실행 환경에 따라 달라지는 설정은 코드에 넣지 않고 환경 변수로 관리한다.
 - 화면과 백엔드를 나누는 앱은 저장소 맨 위에 `frontend/`(Next.js)와 `backend/`(FastAPI 또는 Spring Boot) 두 폴더를 두고, 각 폴더를 따로 실행할 수 있게 만든다. 맨 위 폴더에는 앱 파일(`package.json`·`pyproject.toml`·`requirements.txt`·`pom.xml`·`build.gradle`·`build.gradle.kts`·`Procfile`)을 두지 않는다. 규칙 파일과 `README.md`는 맨 위 폴더에 둔다.
   - 이유: 앱허브 개발환경은 맨 위 폴더에 앱 파일이 없고 `frontend/`·`backend/`가 둘 다 있을 때만 화면과 백엔드를 따로 만들어 함께 켠다. 다른 이름(`web/`·`api/`, `apps/web`·`apps/api` 등)을 쓰면 빌드가 실패하고, 맨 위에 앱 파일이 있으면 맨 위 폴더만 앱으로 만들어 백엔드가 켜지지 않는다.
@@ -327,6 +330,7 @@
 
 - 입력 길이, 요청 크기(업로드 파일 포함), 사용자별 요청 횟수, 외부 호출 대기 시간(timeout)에 기본 한도를 정해 적용한다. 별도 설정이 없어도 한도가 적용되게 한다.
 - 적용한 기본값은 설정 파일과 `README.md`에 남겨 사용자가 확인하고 조정할 수 있게 한다.
+- 서버가 쓸 수 있는 메모리는 많지 않고, 넘으면 앱이 재시작된다. 큰 파일을 통째로 메모리에 올리지 않고 조금씩 나눠 읽고 쓴다. 대량 변환이나 전체 재계산 같은 무거운 일괄 작업은 요청을 처리하는 동안 하지 않는다.
 - 한도를 넘거나 대기 시간이 지나면 처리를 멈추고, 이유와 다시 시도할 방법을 쉬운 말로 화면에 보여 준다.
 
 ### 15. 권한과 핵심 기능을 확인하는 테스트를 남긴다
@@ -369,6 +373,7 @@
 - 로그를 파일에 계속 덧붙이지 않는다. 느려진다. 로그는 화면 출력(`print`, `console.log`)으로 남기면 자동으로 수집된다(12번).
 - 앱 소스 폴더 안에 저장하지 않는다. 내 PC에서는 되지만 앱허브에서는 `permission denied` 오류가 난다.
 - 사용자가 보낸 파일 이름을 그대로 경로에 붙이지 않는다. 정해진 폴더 밖으로 나가지 못하게 경로를 검사한다(9번).
+- 저장한 파일을 화면에 보여 주거나 내려받게 하려면 백엔드에 `/api/files/`로 시작하는 주소를 만든다. 화면과 백엔드를 나눈 앱은 `/api`로 시작하는 요청만 백엔드로 넘어간다. 파일마다 권한(10번)과 경로(9번)를 확인하고, 파일을 조금씩 나눠 보낸다(스트림). HTML·SVG처럼 스크립트가 들어갈 수 있는 파일은 화면에서 열지 않고 내려받게 한다. 프론트엔드의 `public/`에는 저장하지 않는다.
 - 저장 위치를 읽는 코드 예시는 스택 규칙(TS-9, PY-9, JV-9)을 따른다.
 - 사용자가 AI 코딩 도구에 파일 저장을 요청하면 아래 문장을 쓰도록 안내한다.
 
@@ -469,6 +474,7 @@ public/                # 정적 파일(실제 업무 데이터는 두지 않는�
 - 보안 헤더(11번)는 `next.config.mjs`의 `headers()`에서 모든 경로에 적용한다.
 - `next.config.mjs`에 `poweredByHeader: false`를 둔다.
 - 외부 스크립트는 npm 패키지로 설치해 쓴다. 외부 URL에서 스크립트를 불러오지 않는다.
+- `instrumentation.ts`와 OpenTelemetry 패키지(`@opentelemetry/*`, `@vercel/otel`)가 이미 있으면 지우거나 버전을 바꾸지 않는다. 앱의 동작을 추적하는 데 쓴다. 이 패키지에 취약점이 있으면 올리기 전에 5번대로 사용자에게 알린다.
 
 ### TS-7. 테스트
 
@@ -499,6 +505,7 @@ public/                # 정적 파일(실제 업무 데이터는 두지 않는�
 
 - 업로드·생성 파일의 저장 위치는 `UPLOAD_DIR` 환경 변수로 읽고, 값이 없으면 `./uploads`를 쓴다(17번). 경로를 코드에 직접 쓰지 않는다.
 - 사용자가 보낸 파일 이름은 그대로 경로에 붙이지 않고, 정해진 폴더 밖으로 나가지 못하게 검사한다(9번). 아래 예시는 위치를 읽는 부분만 보여 준다.
+- 저장한 파일을 화면에 보여 줄 때는 백엔드의 `/api/files/…` 주소를 쓴다(17번). `public/`에 저장하지 않는다. 앱허브에서는 쓰기가 거부되고, `public/`에서는 빌드할 때 있던 파일만 나간다.
 
 ```ts
 import path from "node:path";
@@ -609,10 +616,9 @@ tests/
 - 호출 방향은 router → service → repository 한 방향이다. router에서 DB를 직접 조회하지 않는다. service와 repository는 HTTP 요청·응답 객체를 모른다.
 - 요청·응답은 Pydantic v2 모델로 정의하고 라우터에 `response_model`을 적는다. dict나 DB 모델 객체를 그대로 반환하지 않는다(필요 없는 필드와 개인정보가 함께 나간다, 4번).
 - 입력 검증(9번)은 Pydantic 필드 제약(`Field(max_length=...)` 등)으로 한다.
-- DB는 SQLAlchemy 2.x(`select()` 방식)로 다룬다. 테이블 구조 변경은 Alembic 마이그레이션으로만 한다. 운영에서 `create_all`로 테이블을 만들지 않는다.
-- SQLite에서 옮길 때는 SQLAlchemy 연결 URL과 드라이버를 PostgreSQL용으로 바꾸고 Alembic으로 PostgreSQL용 마이그레이션을 새로 만든다(`MIGRATE-SQLITE.md`의 "SQLite를 PostgreSQL로 옮기기").
-- DB 접속 정보는 `core/config.py`가 환경 변수 `DB_HOST`·`DB_PORT`·`DB_NAME`·`DB_USER`·`DB_PASSWORD`에서 읽는다. 앱허브는 이 다섯 값을 넣어 주고 `DATABASE_URL`은 넣지 않는다. 이미 `DATABASE_URL`을 읽는 앱은 이 방식으로 바꾼다.
-- 연결 URL은 SQLAlchemy의 `URL.create("postgresql+psycopg", username=…, password=…, host=…, port=…, database=…)`로 만들어 `create_engine`에 그대로 넘긴다. 문자열을 이어 붙이면 비밀번호에 든 `@`·`/`·`#` 때문에 주소가 깨진다. Alembic도 `migrations/env.py`에서 같은 엔진을 가져다 쓴다. `str(url)`은 비밀번호를 `***`로 가린 값이라 연결에 쓰지 않는다.
+- DB는 SQLAlchemy 2.x(`select()` 방식)로 다룬다. 테이블 구조 변경은 Alembic 마이그레이션으로만 한다. `create_all`로 테이블을 만들지 않는다.
+- DB를 쓰는 기능을 만들거나 고치면 `DATABASE.md`를 열어 따른다. 접속 정보는 `core/config.py`가 환경 변수 `DB_HOST`·`DB_PORT`·`DB_NAME`·`DB_USER`·`DB_PASSWORD`에서 읽는다. `DATABASE_URL`은 쓰지 않는다.
+- SQLite에서 옮길 때는 드라이버를 PostgreSQL용(psycopg)으로 바꾸고 Alembic으로 PostgreSQL용 마이그레이션을 새로 만든다(`MIGRATE-SQLITE.md`의 "SQLite를 PostgreSQL로 옮기기").
 - DB 세션과 로그인 사용자는 `Depends`로 주입한다. 권한 확인 함수는 `core/security.py` 한 곳에 두고 모든 라우터가 `Depends`로 쓴다(10번).
 - 한 프로젝트 안에서 동기(`def`)와 비동기(`async def`) 방식을 섞지 않는다. 템플릿을 따르고, `async def` 안에서 동기 DB 드라이버나 블로킹 호출을 쓰지 않는다.
 - 외부 HTTP 호출은 httpx로 하고 timeout을 반드시 지정한다(14번).
@@ -676,6 +682,7 @@ FastAPI가 HTML 화면을 직접 제공하는 구조는 새 앱과 기존 앱 �
 
 - 업로드·생성 파일의 저장 위치는 `UPLOAD_DIR` 환경 변수로 읽고, 값이 없으면 `./uploads`를 쓴다(17번). 경로를 코드에 직접 쓰지 않는다.
 - 사용자가 보낸 파일 이름은 그대로 경로에 붙이지 않고, 정해진 폴더 밖으로 나가지 못하게 검사한다(9번). 아래 예시는 위치를 읽는 부분만 보여 준다.
+- 저장한 파일은 `/api/files/…` 주소에서 권한을 확인한 뒤 `FileResponse`로 보낸다(17번). `read()`로 통째로 읽어 응답에 담지 않는다.
 
 ```python
 import os
@@ -814,20 +821,8 @@ src/test/...           # main과 같은 패키지 구조
 - Controller는 Entity를 그대로 반환하지 않고 DTO로 바꿔 반환한다(4번). DTO는 Java `record`, Kotlin `data class`로 만든다.
 - 입력 검증(9번)은 Jakarta Bean Validation(`@Valid`, `@NotBlank`, `@Size` 등)으로 한다.
 - DB는 Spring Data JPA로 다룬다. 직접 쿼리가 필요하면 `@Query`에 파라미터를 바인딩한다. 테이블 구조 변경은 Flyway 마이그레이션으로만 하고, 운영에서는 `spring.jpa.hibernate.ddl-auto=validate`로 둔다(`create`·`update` 금지).
+- DB를 쓰는 기능을 만들거나 고치면 `DATABASE.md`를 열어 따른다. 접속 정보는 `application.yml`에서 환경 변수 `DB_HOST`·`DB_PORT`·`DB_NAME`·`DB_USER`·`DB_PASSWORD`로 읽고, `DB_SSLMODE`를 주소의 `sslmode`에 넣는다. `DATABASE_URL`은 쓰지 않는다.
 - SQLite에서 옮길 때는 JDBC 드라이버와 Hibernate 방언을 PostgreSQL용으로 바꾸고 Flyway로 PostgreSQL용 마이그레이션을 새로 만든다(`MIGRATE-SQLITE.md`의 "SQLite를 PostgreSQL로 옮기기").
-- DB 접속 정보는 `application.yml`에서 환경 변수 `DB_HOST`·`DB_PORT`·`DB_NAME`·`DB_USER`·`DB_PASSWORD`로 읽는다. 앱허브는 이 다섯 값을 넣어 주고 `DATABASE_URL`은 넣지 않는다. 이미 `DATABASE_URL`을 읽는 앱은 이 방식으로 바꾼다.
-  - 계정과 비밀번호는 주소에 넣지 않고 `username`·`password`에 따로 둔다. 주소에 이어 붙이면 비밀번호에 든 `&`·`%` 같은 글자 때문에 주소가 깨진다.
-  - 앱허브의 DB는 SSL(암호화 연결)이 아니면 연결을 거부한다. Java 드라이버는 `PGSSLMODE`를 읽지 않으므로 앱허브가 넣어 주는 `DB_SSLMODE`를 주소의 `sslmode`에 넣는다. 내 PC처럼 값이 없으면 `prefer`를 써서 SSL이 없는 DB에도 연결되게 한다.
-
-```yaml
-# application.yml
-spring:
-  datasource:
-    url: jdbc:postgresql://${DB_HOST}:${DB_PORT}/${DB_NAME}?sslmode=${DB_SSLMODE:prefer}
-    username: ${DB_USER}
-    password: ${DB_PASSWORD}
-```
-
 - 의존성은 생성자 주입만 쓴다. 필드에 `@Autowired`를 붙이지 않는다.
 - 인증·권한은 Spring Security로 처리한다. 권한 확인은 `common/security/`의 한 곳에 두고 `@PreAuthorize` 등으로 모든 조회 경로에 적용한다(10번).
 - 오류는 `@RestControllerAdvice`에서 공통 응답으로 바꾼다. `server.error.include-stacktrace=never`, `server.error.include-message=never`로 둔다.
@@ -897,6 +892,7 @@ JV 규칙을 쓰는 앱이 화면을 Spring Boot에서 함께 제공하면 Thyme
 
 - 업로드·생성 파일의 저장 위치는 `UPLOAD_DIR` 환경 변수로 읽고, 값이 없으면 `./uploads`를 쓴다(17번). 경로를 코드에 직접 쓰지 않는다.
 - 사용자가 보낸 파일 이름은 그대로 경로에 붙이지 않고, 정해진 폴더 밖으로 나가지 못하게 검사한다(9번). 아래 예시는 위치를 읽는 부분만 보여 준다.
+- 저장한 파일은 `/api/files/…` 주소에서 권한을 확인한 뒤 `ResponseEntity<Resource>`(`FileSystemResource`)로 보낸다(17번). `byte[]`로 통째로 읽어 응답에 담지 않는다.
 
 ```kotlin
 val uploadDir = System.getenv("UPLOAD_DIR") ?: "./uploads"
@@ -1134,6 +1130,155 @@ management:
 | 거대한 클래스·모듈      | 책임이 둘 이상이거나 길이 기준 초과                           | 클래스 추출하기, 함수 옮기기                               |
 | 추측성 일반화           | 쓰지 않는 매개변수·추상화·확장 지점                           | 함수 인라인하기, 계층 합치기                               |
 
+## DB 만들기와 연결
+
+이 부분은 PostgreSQL을 쓰는 앱의 개발 환경, 연결, 테이블 구조 변경, 데이터 넣기를 정한다. 아래 상황이 되면 처음부터 끝까지 읽고 그대로 따른다.
+
+- DB를 쓰는 기능을 만들거나 고친다.
+- 테이블이나 열을 만들거나 바꾼다.
+- DB 연결을 설정하거나 DB 오류를 고친다.
+- 내 PC에 개발용 PostgreSQL을 준비한다.
+- DB에 코드표나 업무 데이터를 넣는다.
+
+작업 방식(`WORKFLOW.md`)·공통 규칙(`SECURITY.md`)·커밋 규칙(`COMMIT.md`)과 해당 스택 규칙을 함께 적용한다. 이 부분은 그 규칙을 대신하지 않는다. DB 코드는 백엔드(PY·JV 규칙)에만 둔다. Next.js에서는 DB에 접근하지 않는다(TS-4).
+
+### 내 PC에서 개발하기
+
+이유: 서버(앱허브) DB에는 내 PC에서 접속할 수 없다. 내 PC에서 다른 종류나 다른 버전의 DB를 쓰면 내 PC에서는 되는데 서버에서 깨지는 일이 생긴다.
+
+- 개발은 내 PC의 PostgreSQL 18로 한다. SQLite로 대신하지 않고(13번), 18보다 새 버전도 쓰지 않는다. 테스트용 DB도 18로 맞춘다.
+- 서버 DB 주소나 비밀번호를 사용자에게 묻거나 서버 DB에 직접 연결하려고 하지 않는다. 서버에서 잘 동작하는지는 앱허브에 배포해 확인한다.
+- 접속 정보는 `.env`에 `DB_HOST`(`localhost`)·`DB_PORT`·`DB_NAME`·`DB_USER`·`DB_PASSWORD`로 두고, `.env.example`에는 값을 비운 항목을 적는다(1번). 서버는 같은 이름으로 서버 값을 넣어 주므로 코드를 고치지 않고 그대로 쓴다.
+- Docker를 쓸 수 있으면(`docker --version`) `.env`가 있는 폴더에 아래 파일을 두고 `docker compose up -d`로 켠다. `.env`의 값을 그대로 읽는다.
+
+```yaml
+# compose.yaml: 내 PC 개발용
+services:
+  db:
+    image: postgres:18
+    ports: ["127.0.0.1:${DB_PORT:-5432}:5432"]
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes: ["pgdata:/var/lib/postgresql"]
+volumes:
+  pgdata:
+```
+
+- Docker가 없으면 PostgreSQL 18을 PC에 직접 설치한다. macOS는 Postgres.app이나 Homebrew(`brew install postgresql@18`), Windows는 PostgreSQL 공식 설치 프로그램을 쓴다. 설치한 뒤 `.env`의 이름과 비밀번호로 계정과 DB를 만든다.
+- Docker Desktop은 회사에서 쓰려면 유료 라이선스가 필요할 수 있다. 회사 PC에서 써도 되는지 확인되지 않았으므로 새로 설치하라고 안내하지 않는다.
+- 설치와 실행은 에이전트가 안내하거나 실행한다. 관리자 권한이 필요한 설치는 먼저 사용자에게 묻는다.
+- 다른 버전의 PostgreSQL이 이미 5432 포트를 쓰고 있으면 지우지 않는다. `DB_PORT`를 바꿔 18을 따로 켠다.
+
+### 연결
+
+이유: 서버는 DB 하나를 여러 앱이 나눠 쓴다. 한 앱이 연결을 많이 잡거나 오래 쥐고 있으면 그 앱도 다른 앱도 DB를 쓰지 못한다.
+
+- 접속 정보는 `DB_HOST`·`DB_PORT`·`DB_NAME`·`DB_USER`·`DB_PASSWORD` 다섯 환경 변수로 읽는다. 앱허브는 이 다섯 값을 넣어 주고 `DATABASE_URL`은 넣지 않는다. 이미 `DATABASE_URL`을 읽는 앱은 이 방식으로 바꾼다.
+- 계정과 비밀번호를 주소 문자열에 이어 붙이지 않는다. 비밀번호에 든 `@`·`/`·`#` 같은 글자 때문에 주소가 깨진다. 아래 예시처럼 값을 따로 넘긴다.
+- 앱이 동시에 여는 연결 수(연결 풀 크기)는 환경 변수 `DB_POOL_SIZE`로 읽고, 값이 없으면 5를 쓴다. 서버 값은 앱허브가 정해 넣는다. 코드에 다른 숫자를 쓰거나 라이브러리 기본값에 맡기지 않는다.
+- DB 세션이나 트랜잭션을 연 채로 외부 API나 LLM의 응답을 기다리지 않는다. 필요한 값을 읽어 변수에 담고, 커밋하거나 세션을 닫아 연결을 돌려준 뒤 부른다. 결과를 저장할 때 다시 연다. LLM 응답을 화면에 조금씩 보내는 동안에도 같다.
+- 서버 DB는 SSL(암호화 연결)이 아니면 연결을 거부한다. 앱허브가 넣어 주는 값을 그대로 쓰고 코드에서 SSL을 끄거나 다른 방식으로 바꾸지 않는다. 내 PC에는 이 값이 없으며 SSL 없이 연결된다.
+  - Python(psycopg)은 `PGSSLMODE`를 스스로 읽으므로 코드에 쓸 것이 없다.
+  - Java 드라이버는 `PGSSLMODE`를 읽지 않는다. `DB_SSLMODE`를 주소의 `sslmode`에 넣고, 값이 없으면 `prefer`를 쓴다.
+
+```python
+# app/core/config.py
+from pydantic import SecretStr
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=".env", extra="ignore")
+
+    db_host: str
+    db_port: int = 5432
+    db_name: str
+    db_user: str
+    db_password: SecretStr
+    db_pool_size: int = 5
+
+
+settings = Settings()
+```
+
+```python
+# app/core/db.py
+from sqlalchemy import URL, create_engine
+
+from app.core.config import settings
+
+url = URL.create(
+    "postgresql+psycopg",
+    username=settings.db_user,
+    password=settings.db_password.get_secret_value(),
+    host=settings.db_host,
+    port=settings.db_port,
+    database=settings.db_name,
+)
+engine = create_engine(url, pool_size=settings.db_pool_size, max_overflow=0)
+```
+
+Alembic의 `migrations/env.py`도 이 `engine`을 가져다 쓴다. `str(url)`은 비밀번호를 `***`로 가린 값이라 연결에 쓰지 않는다.
+
+```yaml
+# src/main/resources/application.yml (Spring Boot)
+spring:
+  config:
+    import: "optional:file:.env[.properties]" # 내 PC의 .env. 서버에는 없어도 된다
+  datasource:
+    url: jdbc:postgresql://${DB_HOST}:${DB_PORT}/${DB_NAME}?sslmode=${DB_SSLMODE:prefer}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:5}
+      minimum-idle: 1
+```
+
+### 테이블 구조 바꾸기
+
+이유: 서버 DB에는 사람이 접속해 테이블을 만들 수 없다. 코드와 함께 배포되는 마이그레이션 파일(테이블을 만들고 바꾸는 순서를 적은 파일)로만 구조가 바뀐다.
+
+| 스택 | 도구 | 파일 위치 | 내 PC에서 적용 | 배포 때 적용 |
+| --- | --- | --- | --- | --- |
+| Python | Alembic | `migrations/versions/` | `uv run alembic upgrade head` | `Procfile`의 `alembic upgrade head && …`(PY-10) |
+| Java·Kotlin | Flyway | `src/main/resources/db/migration/` | 앱을 켜면 적용된다 | 앱이 켜지며 적용된다 |
+
+- 테이블과 열은 마이그레이션 파일로만 만들고 바꾼다. 내 PC에서도 손으로 만들지 않는다. 손으로 만든 테이블은 서버에 없다. 파일은 그 구조를 쓰는 코드와 함께 커밋한다.
+- 배포 때 마이그레이션 파일을 자동으로 적용하는 것과 앱이 테이블을 자동으로 만드는 것은 다르다.
+  - 마이그레이션 자동 적용은 커밋한 파일을 정한 순서대로 한 번씩 실행하고 기록을 남긴다. 이 방식을 쓴다.
+  - SQLAlchemy `create_all`, Hibernate `ddl-auto`의 `create`·`update`는 코드의 모델을 보고 앱이 그때그때 테이블을 만든다. 무엇이 바뀌었는지 남지 않으므로 쓰지 않는다(13번).
+- 한 번 배포한 마이그레이션 파일은 고치거나 지우지 않는다. 서버는 이미 적용한 파일을 다시 실행하지 않는다. 바꿀 것이 있으면 새 파일을 추가한다.
+- 앱을 이전 버전으로 되돌려도 테이블 구조는 돌아가지 않는다. 그래서 이전 버전의 코드도 새 구조에서 동작해야 한다.
+  - 추가 위주로 바꾼다. 이미 있는 테이블에 더하는 열은 비어 있어도 되게 하거나 기본값을 둔다.
+  - 열이나 테이블을 지울 때는 배포를 두 번에 나눈다. 첫 배포에서 코드가 그 열을 쓰지 않게 하고(꼭 채워야 하는 열이면 비어 있어도 되게 바꾼다), 다음 배포에서 지운다.
+  - 이름을 바꿀 때도 나눈다. 첫 배포에서 새 열을 더해 값을 옮기고 코드가 새 열만 쓰게 한다. 옛 열은 다음 배포에서 위와 같이 지운다.
+  - 지우는 마이그레이션은 만들기 전에 사용자 확인을 받는다(7번).
+- 마이그레이션이 실패하면 새 버전이 켜지지 않는다. 내 PC에서 적용해 보고, 개발환경에 먼저 배포해 확인한 뒤 운영으로 올린다.
+- PostgreSQL 확장(기능을 더하는 모듈)은 마이그레이션 파일에서 `CREATE EXTENSION IF NOT EXISTS`로 켠다. 쓸 수 있는 것은 `pgcrypto`·`uuid-ossp`·`pg_trgm`·`citext`·`hstore`·`unaccent`다.
+  - `vector`(pgvector)는 지금 쓸 수 없다. 내 PC에서 되더라도 서버에서는 마이그레이션이 실패해 앱이 켜지지 않는다. 임베딩 검색이나 목록에 없는 확장이 필요하면 만들기 전에 AppHub 담당자에게 확인하도록 사용자에게 안내한다.
+
+### 데이터 넣기
+
+개발환경(dev)과 운영(prod)의 DB는 따로다. 내 PC의 데이터는 서버로 가지 않고, 개발환경에 넣은 데이터는 운영에 없다. 필요한 데이터는 환경마다 넣는다.
+
+| 데이터 | 넣는 방법 |
+| --- | --- |
+| 코드표, 설정값 | 마이그레이션 파일에 넣어 배포한다 |
+| 실제 업무 데이터, 자주 바뀌는 데이터 | 앱 안의 가져오기 화면(엑셀·CSV 업로드)으로 넣는다 |
+| 잘못 들어간 데이터 고치기 | 앱 안의 관리 화면에서 고친다 |
+
+- 코드표와 설정값을 넣는 문장은 두 번 실행해도 결과가 같게 쓴다(`INSERT … ON CONFLICT DO NOTHING`). `Procfile`에 데이터를 넣는 명령을 따로 더하지 않는다. 앱허브는 구조 적용 명령 하나와 앱 시작 명령만 받는다.
+- 개인정보와 실제 업무 데이터는 마이그레이션 파일이나 코드에 넣지 않는다. 저장소와 배포한 앱에 그대로 남는다(3번, 4번).
+- 가져오기 화면과 관리 화면은 관리자만 쓸 수 있게 서버에서 권한을 확인한다(10번). 가져오기는 파일을 통째로 메모리에 올리지 않고 몇백 행씩 나눠 읽고 저장한다(14번). 행마다 값을 검증하고(9번), 같은 파일을 두 번 올려도 데이터가 겹치지 않게 한다(16번).
+
+### AI 코딩 도구에 알려 줄 문장
+
+사용자가 AI 코딩 도구에 DB를 쓰는 기능을 요청하면 아래 문장을 쓰도록 안내한다.
+
+> 이 앱은 PostgreSQL 18을 써. 접속 정보는 `DB_HOST`·`DB_PORT`·`DB_NAME`·`DB_USER`·`DB_PASSWORD` 환경 변수로 읽고, 연결 풀 크기는 `DB_POOL_SIZE`로 읽어(없으면 5). 테이블은 마이그레이션 파일(Python은 Alembic, Spring Boot는 Flyway)로만 만들고, 이미 배포한 파일은 고치지 말고 새 파일을 추가해 줘. 서버 DB에는 내 PC에서 접속할 수 없으니 내 PC의 PostgreSQL로 개발하게 준비해 줘. 개인정보와 실제 업무 데이터는 코드에 넣지 마.
+
 ## SQLite를 PostgreSQL로 옮기기
 
 이 부분은 SQLite를 쓰는 앱을 PostgreSQL로 옮기는 순서다. 아래 상황이 되면 처음부터 끝까지 읽고 그대로 따른다.
@@ -1142,16 +1287,13 @@ management:
 - AX 검사에서 SQLite 때문에 공통 13번이 미달이다.
 - 사용자가 DB를 PostgreSQL로 바꿔 달라고 요청했다.
 
-작업 방식(`WORKFLOW.md`)·공통 규칙(`SECURITY.md`)·커밋 규칙(`COMMIT.md`)과 해당 스택 규칙을 함께 적용한다. 이 부분은 그 규칙을 대신하지 않는다. DB 전환은 큰 변경이므로 `REFACTOR.md`도 함께 연다.
+작업 방식(`WORKFLOW.md`)·공통 규칙(`SECURITY.md`)·커밋 규칙(`COMMIT.md`)과 해당 스택 규칙을 함께 적용한다. 이 부분은 그 규칙을 대신하지 않는다. DB 전환은 큰 변경이므로 `REFACTOR.md`와 `DATABASE.md`도 함께 연다.
 
 13번에 따라 SQLite는 쓰지 않는다. SQLite를 쓰는 앱은 사용자가 따로 요청하지 않아도 에이전트가 아래 순서로 PostgreSQL로 옮긴다. 사용자는 개발자가 아닐 수 있으므로 명령과 설정은 에이전트가 실행하고, 사용자에게는 결과와 확인이 필요한 것만 쉬운 말로 알린다. DB 전환은 `REFACTOR.md`의 "규격화와 리팩토링"이 말하는 큰 변경이므로 한 단계씩 하고 단계마다 테스트를 실행한 뒤 커밋한다.
 
 1. 찾기: SQLite를 쓴 흔적을 찾는다. SQLite 드라이버·패키지(`sqlite3`, `better-sqlite3`, `sqlite-jdbc` 등), `.db`·`.sqlite` 파일, `sqlite:` 연결 문자열, ORM의 SQLite 방언 설정이 대상이다. 찾으면 어디에 쓰이는지와 데이터가 들어 있는지를 쉬운 말로 알린다.
 2. 계획 설명과 확인: 무엇이 바뀌는지(DB 종류, 연결 설정, 필요하면 데이터 이동)와 사용자가 할 일을 설명하고 확인을 받은 뒤 시작한다. 확인 없이 데이터를 지우거나 덮어쓰지 않는다(7번).
-3. 로컬 PostgreSQL 준비: 먼저 Docker를 쓸 수 있는지 확인한다(`docker --version`). 사용자 PC에서 가장 쉬운 방법 하나를 골라 안내하고 실행한다.
-   - Docker가 있으면 `docker run` 명령 한 줄로 PostgreSQL을 띄운다.
-   - Docker가 없거나 쓸 수 없으면 PC에 직접 설치한다. macOS는 Postgres.app이나 Homebrew(`brew install postgresql`), Windows는 PostgreSQL 공식 설치 프로그램을 쓴다. 설치·실행 명령은 에이전트가 안내하거나 실행하고, 관리자 권한이 필요한 설치는 실행하기 전에 사용자에게 먼저 묻는다.
-   - 어느 방법이든 접속 정보는 환경 변수 `DB_HOST`·`DB_PORT`·`DB_NAME`·`DB_USER`·`DB_PASSWORD`로 읽고(PY-3, JV-3) 코드에 직접 쓰지 않는다. 서버(앱허브)도 같은 이름으로 넣어 주므로 코드를 고치지 않고 그대로 쓴다. `.env`에 값을 넣고 `.env.example`에는 값을 비운 항목을 적는다(1번).
-4. 스키마 옮기기: ORM 방언과 드라이버를 PostgreSQL용으로 바꾸고, 마이그레이션 도구가 있으면 그 도구로 PostgreSQL용 마이그레이션을 새로 만든다(도구는 PY-3, JV-3). SQLite와 달라서 깨지기 쉬운 것을 점검한다: 날짜·시간 타입, 불리언, 자동 증가 ID, 대소문자 구분 비교, SQLite 전용 문법.
+3. 내 PC의 PostgreSQL 준비: `DATABASE.md`를 열어 "내 PC에서 개발하기"대로 PostgreSQL 18을 켜고, "연결"대로 접속 정보를 `DB_HOST`·`DB_PORT`·`DB_NAME`·`DB_USER`·`DB_PASSWORD`로 읽게 한다. 명령은 에이전트가 안내하거나 실행한다.
+4. 스키마 옮기기: ORM 방언과 드라이버를 PostgreSQL용으로 바꾸고, Alembic(PY-3)이나 Flyway(JV-3)로 PostgreSQL용 마이그레이션을 새로 만든다. 만드는 방법은 `DATABASE.md`의 "테이블 구조 바꾸기"를 따른다. SQLite와 달라서 깨지기 쉬운 것을 점검한다: 날짜·시간 타입, 불리언, 자동 증가 ID, 대소문자 구분 비교, SQLite 전용 문법.
 5. 데이터 옮기기: 기존 `.db`에 남길 데이터가 있으면 PostgreSQL로 옮기고, 테이블별 건수를 옮기기 전과 비교해 사용자에게 알린다. 원본 `.db` 파일은 지우지 않고 보관·삭제를 사용자에게 맡긴다. `.db` 파일은 커밋하지 않는다(3번).
 6. 확인: 앱 실행과 테스트를 PostgreSQL로 돌려 통과를 확인한다. 통과하면 SQLite 의존성, 설정, 안 쓰는 코드를 지우고 `README.md`에 DB 실행 방법과 `DB_HOST`·`DB_PORT`·`DB_NAME`·`DB_USER`·`DB_PASSWORD` 항목을 적는다.
