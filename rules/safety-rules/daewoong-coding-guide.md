@@ -1,4 +1,4 @@
-# AI로 만든 웹앱 최소 안전 규칙 (v3.1.1) <!-- x-release-please-version -->
+# AI로 만든 웹앱 최소 안전 규칙 (v4.0.0) <!-- x-release-please-version -->
 
 - 제공: AXTF
 - 기준일: 2026-12-17 <!-- x-release-please-date -->
