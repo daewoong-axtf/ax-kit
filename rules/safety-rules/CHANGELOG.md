@@ -1,5 +1,16 @@
 # Changelog
 
+## [4.0.0](https://github.com/daewoong-axtf/ax-kit/compare/safety-rules-v3.1.1...safety-rules-v4.0.0) (2026-12-17)
+
+
+### ⚠ BREAKING CHANGES
+
+* **safety-rules:** 조각 DATABASE.md를 더해 조각이 9개에서 10개가 된다. 조각을 이름으로 받는 쪽(AppHub)은 받는 목록에 DATABASE.md를 더해야 한다. 더하지 않으면 WORKFLOW.md가 가리키는 파일이 앱에 없게 된다.
+
+### 새로 추가된 기능
+
+* **safety-rules:** DB 조각 DATABASE.md와 파일 보여 주기·메모리·추적 파일 규칙을 더한다 ([af68a5e](https://github.com/daewoong-axtf/ax-kit/commit/af68a5e637262b45da9d86ee928e53e9dea89a91))
+
 ## [3.1.1](https://github.com/daewoong-axtf/ax-kit/compare/safety-rules-v3.1.0...safety-rules-v3.1.1) (2026-12-17)
 
 
