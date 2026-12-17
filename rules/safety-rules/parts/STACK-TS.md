@@ -20,6 +20,8 @@
 ## TS-2. TypeScript
 
 - 모든 코드는 `.ts`·`.tsx`로 쓴다. `.js`·`.jsx`는 TypeScript로 옮긴다.
+  - 예외는 Next.js 설정 파일 하나다. `next.config.ts`가 아니라 `next.config.mjs`로 쓴다. 앱허브의 실행 이미지에는 개발용 패키지인 `typescript`가 없다. Next.js 버전에 따라 `next start`가 `next.config.ts`를 읽으려고 `typescript`를 찾다가 멈춰, 빌드는 성공해도 앱이 시작하지 못한다.
+  - 이미 `next.config.ts`가 있으면 `next.config.mjs`로 옮기고 지운다. 타입 표기(`import type`, `: NextConfig`)는 빼고 내용은 그대로 둔다.
 - `tsconfig.json`에 `"strict": true`와 `"noUncheckedIndexedAccess": true`를 켠다.
 - `any`, `as any`, `@ts-ignore`를 쓰지 않는다. 타입을 모르면 `unknown`으로 받고 검사해서 좁힌다.
 - 백엔드 응답, 폼 입력, URL 파라미터처럼 밖에서 들어오는 값은 zod 스키마로 검증하고, 타입은 스키마에서 만든다(`z.infer`).
@@ -65,8 +67,8 @@ public/                # 정적 파일(실제 업무 데이터는 두지 않는�
 
 ## TS-6. 보안 헤더와 설정
 
-- 보안 헤더(11번)는 `next.config.ts`의 `headers()`에서 모든 경로에 적용한다.
-- `next.config.ts`에 `poweredByHeader: false`를 둔다.
+- 보안 헤더(11번)는 `next.config.mjs`의 `headers()`에서 모든 경로에 적용한다.
+- `next.config.mjs`에 `poweredByHeader: false`를 둔다.
 - 외부 스크립트는 npm 패키지로 설치해 쓴다. 외부 URL에서 스크립트를 불러오지 않는다.
 
 ## TS-7. 테스트
@@ -111,7 +113,7 @@ const filePath = path.join(UPLOAD_DIR, fileName);
 
 화면(`frontend/`)과 백엔드(`backend/`)를 나눈 앱(13번)에 적용한다. 앱허브 개발환경은 두 쪽을 같은 주소에서 함께 켜고(화면 8080, 백엔드 8081), 화면이 `/api/…` 요청을 같은 앱의 백엔드로 넘긴다. 로그인(IAP)과 권한은 화면·백엔드를 나누지 않은 앱과 같다.
 
-- `next.config.ts`(TS-6)의 `rewrites()`로 `/api/:path*`를 `${process.env.API_URL || "http://127.0.0.1:8081"}/api/:path*`로 넘긴다. Next.js 설정 파일은 하나만 둔다.
+- `next.config.mjs`(TS-6)의 `rewrites()`로 `/api/:path*`를 `${process.env.API_URL || "http://127.0.0.1:8081"}/api/:path*`로 넘긴다. Next.js 설정 파일은 하나만 둔다.
 - 브라우저에서 도는 코드는 백엔드를 상대 주소 `/api/…`로만 부른다. 이 요청은 rewrites가 로그인 헤더째 백엔드로 넘긴다. `127.0.0.1:8081`이나 `API_URL`을 브라우저 코드와 `NEXT_PUBLIC_` 환경 변수에 쓰지 않는다.
 - `/api/…` 주소에 Route Handler(`app/api/`)를 두지 않는다. Route Handler가 rewrites보다 먼저 요청을 받아 백엔드로 가지 않는다.
 - 서버 컴포넌트·Route Handler·Server Action이 백엔드를 직접 부를 때는 `src/lib/api/`(TS-4)의 함수로 `API_URL` 주소를 부르고, 들어온 요청의 `x-goog-iap-jwt-assertion` 헤더를 같은 이름으로 함께 넘긴다. 넘기지 않으면 백엔드가 누가 요청했는지 알 수 없다.
@@ -121,13 +123,12 @@ const filePath = path.join(UPLOAD_DIR, fileName);
   - 헤더 값을 로그·화면·오류 메시지에 남기거나 저장하지 않는다(12번).
 - 포트는 TS-1의 `start`를 따른다.
 
-```ts
-// frontend/next.config.ts
-import type { NextConfig } from "next";
-
+```js
+// frontend/next.config.mjs
 const API_URL = process.env.API_URL || "http://127.0.0.1:8081"; // 같은 앱의 백엔드만
 
-const nextConfig: NextConfig = {
+/** @type {import("next").NextConfig} */
+const nextConfig = {
   poweredByHeader: false,
   async rewrites() {
     return [{ source: "/api/:path*", destination: `${API_URL}/api/:path*` }];
@@ -161,4 +162,4 @@ export async function serverFetch(path: `/api/${string}`, init: RequestInit = {}
 
 사용자가 AI 코딩 도구에 화면과 백엔드를 나눈 앱의 연결 설정을 요청하면 아래 문장을 쓰도록 안내한다.
 
-> 화면은 `frontend/`, 백엔드는 `backend/`에 둬. `frontend/next.config.ts`의 rewrites로 `/api/:path*`를 `${process.env.API_URL || "http://127.0.0.1:8081"}/api/:path*`로 넘기고, 브라우저 코드는 `/api/…` 상대 주소로만 불러 줘. 서버 컴포넌트·Route Handler·Server Action에서 백엔드를 부를 때는 `src/lib/api/`의 함수로 `API_URL`을 부르고, 들어온 요청의 `x-goog-iap-jwt-assertion` 헤더를 그대로 넘겨 줘. `API_URL`은 같은 앱 백엔드만 가리키게 하고, 이 헤더는 다른 주소로 보내거나 로그에 남기지 마. `package.json`의 `start`는 포트 없이 `next start`로 둬.
+> 화면은 `frontend/`, 백엔드는 `backend/`에 둬. `frontend/next.config.mjs`(`.ts`로 만들지 말고 이미 있으면 옮겨 줘)의 rewrites로 `/api/:path*`를 `${process.env.API_URL || "http://127.0.0.1:8081"}/api/:path*`로 넘기고, 브라우저 코드는 `/api/…` 상대 주소로만 불러 줘. 서버 컴포넌트·Route Handler·Server Action에서 백엔드를 부를 때는 `src/lib/api/`의 함수로 `API_URL`을 부르고, 들어온 요청의 `x-goog-iap-jwt-assertion` 헤더를 그대로 넘겨 줘. `API_URL`은 같은 앱 백엔드만 가리키게 하고, 이 헤더는 다른 주소로 보내거나 로그에 남기지 마. `package.json`의 `start`는 포트 없이 `next start`로 둬.

@@ -15,7 +15,7 @@
 3. 로컬 PostgreSQL 준비: 먼저 Docker를 쓸 수 있는지 확인한다(`docker --version`). 사용자 PC에서 가장 쉬운 방법 하나를 골라 안내하고 실행한다.
    - Docker가 있으면 `docker run` 명령 한 줄로 PostgreSQL을 띄운다.
    - Docker가 없거나 쓸 수 없으면 PC에 직접 설치한다. macOS는 Postgres.app이나 Homebrew(`brew install postgresql`), Windows는 PostgreSQL 공식 설치 프로그램을 쓴다. 설치·실행 명령은 에이전트가 안내하거나 실행하고, 관리자 권한이 필요한 설치는 실행하기 전에 사용자에게 먼저 묻는다.
-   - 어느 방법이든 연결은 환경 변수 `DATABASE_URL`로 읽고 코드에 직접 쓰지 않는다. `.env`에 값을 넣고 `.env.example`에는 값을 비운 항목을 적는다(1번).
+   - 어느 방법이든 접속 정보는 환경 변수 `DB_HOST`·`DB_PORT`·`DB_NAME`·`DB_USER`·`DB_PASSWORD`로 읽고(PY-3, JV-3) 코드에 직접 쓰지 않는다. 서버(앱허브)도 같은 이름으로 넣어 주므로 코드를 고치지 않고 그대로 쓴다. `.env`에 값을 넣고 `.env.example`에는 값을 비운 항목을 적는다(1번).
 4. 스키마 옮기기: ORM 방언과 드라이버를 PostgreSQL용으로 바꾸고, 마이그레이션 도구가 있으면 그 도구로 PostgreSQL용 마이그레이션을 새로 만든다(도구는 PY-3, JV-3). SQLite와 달라서 깨지기 쉬운 것을 점검한다: 날짜·시간 타입, 불리언, 자동 증가 ID, 대소문자 구분 비교, SQLite 전용 문법.
 5. 데이터 옮기기: 기존 `.db`에 남길 데이터가 있으면 PostgreSQL로 옮기고, 테이블별 건수를 옮기기 전과 비교해 사용자에게 알린다. 원본 `.db` 파일은 지우지 않고 보관·삭제를 사용자에게 맡긴다. `.db` 파일은 커밋하지 않는다(3번).
-6. 확인: 앱 실행과 테스트를 PostgreSQL로 돌려 통과를 확인한다. 통과하면 SQLite 의존성, 설정, 안 쓰는 코드를 지우고 `README.md`에 DB 실행 방법과 `DATABASE_URL` 항목을 적는다.
+6. 확인: 앱 실행과 테스트를 PostgreSQL로 돌려 통과를 확인한다. 통과하면 SQLite 의존성, 설정, 안 쓰는 코드를 지우고 `README.md`에 DB 실행 방법과 `DB_HOST`·`DB_PORT`·`DB_NAME`·`DB_USER`·`DB_PASSWORD` 항목을 적는다.
