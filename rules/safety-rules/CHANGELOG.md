@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.1.1](https://github.com/daewoong-axtf/ax-kit/compare/safety-rules-v3.1.0...safety-rules-v3.1.1) (2026-12-17)
+
+
+### 수정된 문제
+
+* **safety-rules:** 앱허브에서 실패하는 DB 접속·Next.js 설정 파일·파일 저장 규칙을 바로잡는다 ([#83](https://github.com/daewoong-axtf/ax-kit/issues/83)) ([5efd874](https://github.com/daewoong-axtf/ax-kit/commit/5efd8748596b3a1c775a418c25a5c275717728b2))
+
 ## [3.1.0](https://github.com/daewoong-axtf/ax-kit/compare/safety-rules-v3.0.3...safety-rules-v3.1.0) (2026-12-15)
 
 
