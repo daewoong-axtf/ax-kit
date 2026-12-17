@@ -355,7 +355,7 @@
 이유: 앱 소스 폴더 안에 저장한 파일은 내 PC에서는 되지만 사내 서버(앱허브)에서는 쓰기가 거부되어 `permission denied` 오류가 난다. 저장할 수 있는 위치라도 재시작·재배포 뒤에 남는지가 위치마다 달라서, 용도에 맞지 않는 곳에 두면 올린 파일이나 데이터가 사라지거나 깨진다.
 
 - 사용자가 올린 파일과 앱이 만든 파일(문서·이미지 등)은 `/data` 폴더에 저장한다. 이 폴더의 파일은 앱을 재시작하거나 새로 배포해도 남는다.
-- 경로를 코드에 직접 쓰지 않고 환경 변수 `UPLOAD_DIR`을 읽어서 쓴다. 앱허브에서는 `UPLOAD_DIR=/data`가 자동으로 들어가므로 따로 설정하지 않는다. 내 PC에서 개발할 때는 값이 없으므로 `./uploads`를 기본값으로 둔다.
+- 경로를 코드에 직접 쓰지 않고 환경 변수 `UPLOAD_DIR`을 읽어서 쓴다. 앱허브에서는 파일 저장을 켠 앱에만 `/data` 폴더와 `UPLOAD_DIR=/data`가 들어간다. 값을 직접 설정하지 않는다. 켜지 않은 앱은 값이 없어 `./uploads`에 쓰려다 거부된다. 파일을 저장하는 앱은 배포하기 전에 파일 저장이 켜져 있는지, 켜는 방법이 무엇인지 AppHub 담당자에게 확인하도록 사용자에게 안내한다. 내 PC에서 개발할 때는 값이 없으므로 `./uploads`를 기본값으로 둔다.
 - 저장할 것에 따라 위치를 나눈다.
 
   | 저장할 것 | 저장 위치 | 남는가 |
@@ -419,6 +419,8 @@
 ### TS-2. TypeScript
 
 - 모든 코드는 `.ts`·`.tsx`로 쓴다. `.js`·`.jsx`는 TypeScript로 옮긴다.
+  - 예외는 Next.js 설정 파일 하나다. `next.config.ts`가 아니라 `next.config.mjs`로 쓴다. 앱허브의 실행 이미지에는 개발용 패키지인 `typescript`가 없다. Next.js 버전에 따라 `next start`가 `next.config.ts`를 읽으려고 `typescript`를 찾다가 멈춰, 빌드는 성공해도 앱이 시작하지 못한다.
+  - 이미 `next.config.ts`가 있으면 `next.config.mjs`로 옮기고 지운다. 타입 표기(`import type`, `: NextConfig`)는 빼고 내용은 그대로 둔다.
 - `tsconfig.json`에 `"strict": true`와 `"noUncheckedIndexedAccess": true`를 켠다.
 - `any`, `as any`, `@ts-ignore`를 쓰지 않는다. 타입을 모르면 `unknown`으로 받고 검사해서 좁힌다.
 - 백엔드 응답, 폼 입력, URL 파라미터처럼 밖에서 들어오는 값은 zod 스키마로 검증하고, 타입은 스키마에서 만든다(`z.infer`).
@@ -464,8 +466,8 @@ public/                # 정적 파일(실제 업무 데이터는 두지 않는�
 
 ### TS-6. 보안 헤더와 설정
 
-- 보안 헤더(11번)는 `next.config.ts`의 `headers()`에서 모든 경로에 적용한다.
-- `next.config.ts`에 `poweredByHeader: false`를 둔다.
+- 보안 헤더(11번)는 `next.config.mjs`의 `headers()`에서 모든 경로에 적용한다.
+- `next.config.mjs`에 `poweredByHeader: false`를 둔다.
 - 외부 스크립트는 npm 패키지로 설치해 쓴다. 외부 URL에서 스크립트를 불러오지 않는다.
 
 ### TS-7. 테스트
@@ -510,7 +512,7 @@ const filePath = path.join(UPLOAD_DIR, fileName);
 
 화면(`frontend/`)과 백엔드(`backend/`)를 나눈 앱(13번)에 적용한다. 앱허브 개발환경은 두 쪽을 같은 주소에서 함께 켜고(화면 8080, 백엔드 8081), 화면이 `/api/…` 요청을 같은 앱의 백엔드로 넘긴다. 로그인(IAP)과 권한은 화면·백엔드를 나누지 않은 앱과 같다.
 
-- `next.config.ts`(TS-6)의 `rewrites()`로 `/api/:path*`를 `${process.env.API_URL || "http://127.0.0.1:8081"}/api/:path*`로 넘긴다. Next.js 설정 파일은 하나만 둔다.
+- `next.config.mjs`(TS-6)의 `rewrites()`로 `/api/:path*`를 `${process.env.API_URL || "http://127.0.0.1:8081"}/api/:path*`로 넘긴다. Next.js 설정 파일은 하나만 둔다.
 - 브라우저에서 도는 코드는 백엔드를 상대 주소 `/api/…`로만 부른다. 이 요청은 rewrites가 로그인 헤더째 백엔드로 넘긴다. `127.0.0.1:8081`이나 `API_URL`을 브라우저 코드와 `NEXT_PUBLIC_` 환경 변수에 쓰지 않는다.
 - `/api/…` 주소에 Route Handler(`app/api/`)를 두지 않는다. Route Handler가 rewrites보다 먼저 요청을 받아 백엔드로 가지 않는다.
 - 서버 컴포넌트·Route Handler·Server Action이 백엔드를 직접 부를 때는 `src/lib/api/`(TS-4)의 함수로 `API_URL` 주소를 부르고, 들어온 요청의 `x-goog-iap-jwt-assertion` 헤더를 같은 이름으로 함께 넘긴다. 넘기지 않으면 백엔드가 누가 요청했는지 알 수 없다.
@@ -520,13 +522,12 @@ const filePath = path.join(UPLOAD_DIR, fileName);
   - 헤더 값을 로그·화면·오류 메시지에 남기거나 저장하지 않는다(12번).
 - 포트는 TS-1의 `start`를 따른다.
 
-```ts
-// frontend/next.config.ts
-import type { NextConfig } from "next";
-
+```js
+// frontend/next.config.mjs
 const API_URL = process.env.API_URL || "http://127.0.0.1:8081"; // 같은 앱의 백엔드만
 
-const nextConfig: NextConfig = {
+/** @type {import("next").NextConfig} */
+const nextConfig = {
   poweredByHeader: false,
   async rewrites() {
     return [{ source: "/api/:path*", destination: `${API_URL}/api/:path*` }];
@@ -560,7 +561,7 @@ export async function serverFetch(path: `/api/${string}`, init: RequestInit = {}
 
 사용자가 AI 코딩 도구에 화면과 백엔드를 나눈 앱의 연결 설정을 요청하면 아래 문장을 쓰도록 안내한다.
 
-> 화면은 `frontend/`, 백엔드는 `backend/`에 둬. `frontend/next.config.ts`의 rewrites로 `/api/:path*`를 `${process.env.API_URL || "http://127.0.0.1:8081"}/api/:path*`로 넘기고, 브라우저 코드는 `/api/…` 상대 주소로만 불러 줘. 서버 컴포넌트·Route Handler·Server Action에서 백엔드를 부를 때는 `src/lib/api/`의 함수로 `API_URL`을 부르고, 들어온 요청의 `x-goog-iap-jwt-assertion` 헤더를 그대로 넘겨 줘. `API_URL`은 같은 앱 백엔드만 가리키게 하고, 이 헤더는 다른 주소로 보내거나 로그에 남기지 마. `package.json`의 `start`는 포트 없이 `next start`로 둬.
+> 화면은 `frontend/`, 백엔드는 `backend/`에 둬. `frontend/next.config.mjs`(`.ts`로 만들지 말고 이미 있으면 옮겨 줘)의 rewrites로 `/api/:path*`를 `${process.env.API_URL || "http://127.0.0.1:8081"}/api/:path*`로 넘기고, 브라우저 코드는 `/api/…` 상대 주소로만 불러 줘. 서버 컴포넌트·Route Handler·Server Action에서 백엔드를 부를 때는 `src/lib/api/`의 함수로 `API_URL`을 부르고, 들어온 요청의 `x-goog-iap-jwt-assertion` 헤더를 그대로 넘겨 줘. `API_URL`은 같은 앱 백엔드만 가리키게 하고, 이 헤더는 다른 주소로 보내거나 로그에 남기지 마. `package.json`의 `start`는 포트 없이 `next start`로 둬.
 
 ## Python + FastAPI 규칙
 
@@ -609,7 +610,9 @@ tests/
 - 요청·응답은 Pydantic v2 모델로 정의하고 라우터에 `response_model`을 적는다. dict나 DB 모델 객체를 그대로 반환하지 않는다(필요 없는 필드와 개인정보가 함께 나간다, 4번).
 - 입력 검증(9번)은 Pydantic 필드 제약(`Field(max_length=...)` 등)으로 한다.
 - DB는 SQLAlchemy 2.x(`select()` 방식)로 다룬다. 테이블 구조 변경은 Alembic 마이그레이션으로만 한다. 운영에서 `create_all`로 테이블을 만들지 않는다.
-- SQLite에서 옮길 때는 SQLAlchemy 연결 URL과 드라이버를 PostgreSQL용으로 바꾸고 Alembic으로 PostgreSQL용 마이그레이션을 새로 만든다(`MIGRATE-SQLITE.md`의 "SQLite를 PostgreSQL로 옮기기"). 연결 URL은 `core/config.py`가 환경 변수 `DATABASE_URL`에서 읽는다.
+- SQLite에서 옮길 때는 SQLAlchemy 연결 URL과 드라이버를 PostgreSQL용으로 바꾸고 Alembic으로 PostgreSQL용 마이그레이션을 새로 만든다(`MIGRATE-SQLITE.md`의 "SQLite를 PostgreSQL로 옮기기").
+- DB 접속 정보는 `core/config.py`가 환경 변수 `DB_HOST`·`DB_PORT`·`DB_NAME`·`DB_USER`·`DB_PASSWORD`에서 읽는다. 앱허브는 이 다섯 값을 넣어 주고 `DATABASE_URL`은 넣지 않는다. 이미 `DATABASE_URL`을 읽는 앱은 이 방식으로 바꾼다.
+- 연결 URL은 SQLAlchemy의 `URL.create("postgresql+psycopg", username=…, password=…, host=…, port=…, database=…)`로 만들어 `create_engine`에 그대로 넘긴다. 문자열을 이어 붙이면 비밀번호에 든 `@`·`/`·`#` 때문에 주소가 깨진다. Alembic도 `migrations/env.py`에서 같은 엔진을 가져다 쓴다. `str(url)`은 비밀번호를 `***`로 가린 값이라 연결에 쓰지 않는다.
 - DB 세션과 로그인 사용자는 `Depends`로 주입한다. 권한 확인 함수는 `core/security.py` 한 곳에 두고 모든 라우터가 `Depends`로 쓴다(10번).
 - 한 프로젝트 안에서 동기(`def`)와 비동기(`async def`) 방식을 섞지 않는다. 템플릿을 따르고, `async def` 안에서 동기 DB 드라이버나 블로킹 호출을 쓰지 않는다.
 - 외부 HTTP 호출은 httpx로 하고 timeout을 반드시 지정한다(14번).
@@ -811,7 +814,20 @@ src/test/...           # main과 같은 패키지 구조
 - Controller는 Entity를 그대로 반환하지 않고 DTO로 바꿔 반환한다(4번). DTO는 Java `record`, Kotlin `data class`로 만든다.
 - 입력 검증(9번)은 Jakarta Bean Validation(`@Valid`, `@NotBlank`, `@Size` 등)으로 한다.
 - DB는 Spring Data JPA로 다룬다. 직접 쿼리가 필요하면 `@Query`에 파라미터를 바인딩한다. 테이블 구조 변경은 Flyway 마이그레이션으로만 하고, 운영에서는 `spring.jpa.hibernate.ddl-auto=validate`로 둔다(`create`·`update` 금지).
-- SQLite에서 옮길 때는 JDBC 드라이버와 Hibernate 방언을 PostgreSQL용으로 바꾸고 Flyway로 PostgreSQL용 마이그레이션을 새로 만든다(`MIGRATE-SQLITE.md`의 "SQLite를 PostgreSQL로 옮기기"). 접속 정보는 `application.yml`에서 환경 변수 `DATABASE_URL`로 읽는다.
+- SQLite에서 옮길 때는 JDBC 드라이버와 Hibernate 방언을 PostgreSQL용으로 바꾸고 Flyway로 PostgreSQL용 마이그레이션을 새로 만든다(`MIGRATE-SQLITE.md`의 "SQLite를 PostgreSQL로 옮기기").
+- DB 접속 정보는 `application.yml`에서 환경 변수 `DB_HOST`·`DB_PORT`·`DB_NAME`·`DB_USER`·`DB_PASSWORD`로 읽는다. 앱허브는 이 다섯 값을 넣어 주고 `DATABASE_URL`은 넣지 않는다. 이미 `DATABASE_URL`을 읽는 앱은 이 방식으로 바꾼다.
+  - 계정과 비밀번호는 주소에 넣지 않고 `username`·`password`에 따로 둔다. 주소에 이어 붙이면 비밀번호에 든 `&`·`%` 같은 글자 때문에 주소가 깨진다.
+  - 앱허브의 DB는 SSL(암호화 연결)이 아니면 연결을 거부한다. Java 드라이버는 `PGSSLMODE`를 읽지 않으므로 앱허브가 넣어 주는 `DB_SSLMODE`를 주소의 `sslmode`에 넣는다. 내 PC처럼 값이 없으면 `prefer`를 써서 SSL이 없는 DB에도 연결되게 한다.
+
+```yaml
+# application.yml
+spring:
+  datasource:
+    url: jdbc:postgresql://${DB_HOST}:${DB_PORT}/${DB_NAME}?sslmode=${DB_SSLMODE:prefer}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+```
+
 - 의존성은 생성자 주입만 쓴다. 필드에 `@Autowired`를 붙이지 않는다.
 - 인증·권한은 Spring Security로 처리한다. 권한 확인은 `common/security/`의 한 곳에 두고 `@PreAuthorize` 등으로 모든 조회 경로에 적용한다(10번).
 - 오류는 `@RestControllerAdvice`에서 공통 응답으로 바꾼다. `server.error.include-stacktrace=never`, `server.error.include-message=never`로 둔다.
@@ -1135,7 +1151,7 @@ management:
 3. 로컬 PostgreSQL 준비: 먼저 Docker를 쓸 수 있는지 확인한다(`docker --version`). 사용자 PC에서 가장 쉬운 방법 하나를 골라 안내하고 실행한다.
    - Docker가 있으면 `docker run` 명령 한 줄로 PostgreSQL을 띄운다.
    - Docker가 없거나 쓸 수 없으면 PC에 직접 설치한다. macOS는 Postgres.app이나 Homebrew(`brew install postgresql`), Windows는 PostgreSQL 공식 설치 프로그램을 쓴다. 설치·실행 명령은 에이전트가 안내하거나 실행하고, 관리자 권한이 필요한 설치는 실행하기 전에 사용자에게 먼저 묻는다.
-   - 어느 방법이든 연결은 환경 변수 `DATABASE_URL`로 읽고 코드에 직접 쓰지 않는다. `.env`에 값을 넣고 `.env.example`에는 값을 비운 항목을 적는다(1번).
+   - 어느 방법이든 접속 정보는 환경 변수 `DB_HOST`·`DB_PORT`·`DB_NAME`·`DB_USER`·`DB_PASSWORD`로 읽고(PY-3, JV-3) 코드에 직접 쓰지 않는다. 서버(앱허브)도 같은 이름으로 넣어 주므로 코드를 고치지 않고 그대로 쓴다. `.env`에 값을 넣고 `.env.example`에는 값을 비운 항목을 적는다(1번).
 4. 스키마 옮기기: ORM 방언과 드라이버를 PostgreSQL용으로 바꾸고, 마이그레이션 도구가 있으면 그 도구로 PostgreSQL용 마이그레이션을 새로 만든다(도구는 PY-3, JV-3). SQLite와 달라서 깨지기 쉬운 것을 점검한다: 날짜·시간 타입, 불리언, 자동 증가 ID, 대소문자 구분 비교, SQLite 전용 문법.
 5. 데이터 옮기기: 기존 `.db`에 남길 데이터가 있으면 PostgreSQL로 옮기고, 테이블별 건수를 옮기기 전과 비교해 사용자에게 알린다. 원본 `.db` 파일은 지우지 않고 보관·삭제를 사용자에게 맡긴다. `.db` 파일은 커밋하지 않는다(3번).
-6. 확인: 앱 실행과 테스트를 PostgreSQL로 돌려 통과를 확인한다. 통과하면 SQLite 의존성, 설정, 안 쓰는 코드를 지우고 `README.md`에 DB 실행 방법과 `DATABASE_URL` 항목을 적는다.
+6. 확인: 앱 실행과 테스트를 PostgreSQL로 돌려 통과를 확인한다. 통과하면 SQLite 의존성, 설정, 안 쓰는 코드를 지우고 `README.md`에 DB 실행 방법과 `DB_HOST`·`DB_PORT`·`DB_NAME`·`DB_USER`·`DB_PASSWORD` 항목을 적는다.
