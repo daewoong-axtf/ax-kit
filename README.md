@@ -43,7 +43,7 @@ Notion 연결 확인, 업데이트, 스킬을 추가하는 법은 [plugins/READM
 2. 릴리즈 PR을 확인하고 머지하면 태그 · CHANGELOG · GitHub Release가 생긴다. **PR의 `Check` 체크가 통과한 뒤에 머지한다.**
 3. 릴리즈 뒤 Pages를 다시 올린다. 디자인 시스템이면 `design.zip` 업로드와 받는 저장소 알림도 한다 — `.github/workflows/release.yml`
 
-`main` 대상 PR마다 `Check` 워크플로(`.github/workflows/check.yml`)가 `pnpm test`와 생성 파일 차이(`pnpm build:rules` · `pnpm -C design-system build`)를 확인한다. release-please가 만든 릴리즈 PR에는 이 워크플로가 저절로 돌지 않아(GITHUB_TOKEN으로 만든 PR) Release 워크플로가 준비 커밋을 붙인 뒤 직접 부른다.
+`main` 대상 PR마다 `Check` 워크플로(`.github/workflows/check.yml`)가 `pnpm test`와 생성 파일 차이(`pnpm build:rules` · `pnpm -C design-system build`)를 확인한다. release-please가 만든 릴리즈 PR에서는 이 실행이 승인 대기로 멈춰(GITHUB_TOKEN으로 만든 PR) Release 워크플로가 준비 커밋을 붙인 뒤 `Check`를 직접 부른다. 그 결과가 커밋 상태 `check`로 붙어 `main`의 필수 체크를 채운다. PR에 "Approve workflows to run" 안내가 남아도 누르지 않아도 된다.
 
 한 PR에서 두 폴더를 고치면 두 폴더의 버전이 함께 오른다. 폴더별로 PR을 나눈다.
 

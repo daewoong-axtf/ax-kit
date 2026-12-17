@@ -1,8 +1,8 @@
 name: Test
 
 # PR마다 가드 테스트(pnpm test)를 돌린다. main에 머지하기 전에 실패를 잡는다.
-# 릴리즈 PR은 GITHUB_TOKEN으로 만들어져 이 워크플로가 자동으로 돌지 않는다.
-# 그래서 릴리즈 PR을 머지한 뒤 main에서는 release.yml의 test 잡이 한 번 더 막는다.
+# 릴리즈 PR은 GITHUB_TOKEN으로 만들어져 이 워크플로가 승인 대기로 멈춘다. 필수 체크가 아니라 승인하지 않아도 된다.
+# 릴리즈 PR의 pnpm test는 check.yml이 돌리고, 머지한 뒤 main에서는 release.yml의 test 잡이 한 번 더 막는다.
 on:
   pull_request:
 

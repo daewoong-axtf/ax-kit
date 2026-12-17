@@ -4,7 +4,7 @@ name: Release
 #   main에 머지 → release-please가 바뀐 폴더마다 릴리즈 PR을 따로 만들거나 갱신한다
 #   릴리즈 PR 머지 → <폴더>-vX.Y.Z 태그(design-system · safety-rules · 플러그인 이름)와 GitHub Release
 # 최소 안전 규칙 통합본 첫머리의 버전 · 기준일은 release-please가 릴리즈 PR을 만들 때 바꾼다 (release-please-config.json의 extra-files).
-# 릴리즈 PR이 준비되면 check.yml을 그 PR 브랜치에서 돌린다 — GITHUB_TOKEN이 만든 PR에는 pull_request 이벤트가 오지 않는다.
+# 릴리즈 PR이 준비되면 check.yml을 그 PR 브랜치에서 돌린다 — GITHUB_TOKEN이 만든 PR의 pull_request 실행은 승인 대기로 멈춘다.
 # 디자인 시스템 릴리즈면 design.zip을 올리고 받는 저장소(ax-desk-fe)에 알린다. 플러그인 릴리즈에는 없다. 어느 릴리즈든 Pages를 다시 올린다.
 on:
   push:
@@ -94,9 +94,10 @@ jobs:
           git commit -am "chore: 디자인 시스템 $NEXT 릴리즈 준비 (업데이트 기록 · 설치 ref)"
           git push
 
-  # GITHUB_TOKEN이 만들거나 고친 릴리즈 PR에는 pull_request 이벤트가 오지 않아 check.yml이 저절로 돌지 않는다
-  # 준비 커밋(prepare-pr)까지 붙은 뒤 열린 릴리즈 PR마다 check.yml을 부른다. workflow_dispatch는 GITHUB_TOKEN으로도 워크플로를 깨우고,
-  # 그 결과는 PR 머리 커밋의 체크로 붙는다
+  # GITHUB_TOKEN이 만들거나 고친 릴리즈 PR의 pull_request 실행은 사람이 승인할 때까지 멈춰 있다(action_required)
+  # 준비 커밋(prepare-pr)까지 붙은 뒤 열린 릴리즈 PR마다 check.yml을 부른다. workflow_dispatch는 GITHUB_TOKEN으로도 승인 없이 돈다
+  # 필수 체크는 check.yml의 report-release-check가 PR 머리 커밋에 남기는 커밋 상태로 채워진다
+  # 포크 PR은 브랜치 이름이 같아도 부르지 않는다
   check-release-prs:
     needs: [release-please, prepare-pr]
     if: always() && needs.release-please.result == 'success'
@@ -105,8 +106,8 @@ jobs:
       - env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          branches=$(gh pr list --repo "$GITHUB_REPOSITORY" --base main --state open --json headRefName \
-            --jq '.[].headRefName | select(startswith("release-please--branches--main--"))')
+          branches=$(gh pr list --repo "$GITHUB_REPOSITORY" --base main --state open --json headRefName,isCrossRepository \
+            --jq '.[] | select(.isCrossRepository | not) | .headRefName | select(startswith("release-please--branches--main--"))')
           if [ -z "$branches" ]; then echo "열린 릴리즈 PR 없음"; exit 0; fi
           for branch in $branches; do
             gh workflow run check.yml --repo "$GITHUB_REPOSITORY" --ref "$branch"
