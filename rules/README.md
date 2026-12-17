@@ -8,7 +8,7 @@ AI 코딩 도구에 넣어 쓰는 회사 규칙의 원문이다. 폴더 하나�
 | --- | --- | --- | --- | --- |
 | `safety-rules/` | AI로 만든 웹앱 최소 안전 규칙 | 설치 지시문 (`daewoong-safety-rules.md`) | 통합본 `daewoong-coding-guide.md` | 코딩 가이드 › 최소 안전 규칙 |
 
-3.1.0부터 AX Desk의 "md" 탭 · 복사 · 받기는 짧은 **설치 지시문**이다. 사용자가 AI에게 붙여 넣으면 AI가 저장소를 그 버전 태그(`safety-rules-vX.Y.Z`)로 받아 `parts/`의 조각 아홉 개를 앱 맨 위 폴더에 복사하고, 진입 파일(`CLAUDE.md` · `AGENTS.md`)이 늘 읽을 `WORKFLOW.md` · `SECURITY.md` · `COMMIT.md`를 가리키게 한다. 앱 맨 위에 `APPHUB.md`가 있으면(AppHub로 만든 앱) 규칙 파일은 AppHub가 관리하고 최신화하므로 아무 파일도 바꾸지 않고 그렇게 알리고 끝낸다. 규칙을 넣은 뒤 앱 코드가 이미 있고 AX 검사 리포트가 없으면 지금 검사할지 한 번 묻고, 사용자가 좋다고 할 때만 `AX-CHECK.md`대로 검사한다. Codex처럼 긴 파일을 끝까지 읽지 못하는 도구가 있어 통합본 대신 이렇게 한다. 지시문의 원본은 `safety-rules/setup-prompt.md`이고, 저장소 주소와 ref(`{{REPOSITORY}}` · `{{REF}}`)는 Pages에 올릴 때 태그로 채운다. 통합본은 저장소를 받을 수 없을 때 쓰는 대체 수단으로 계속 만들고 게시한다.
+3.1.0부터 AX Desk의 "md" 탭 · 복사 · 받기는 짧은 **설치 지시문**이다. 사용자가 AI에게 붙여 넣으면 AI가 저장소를 그 버전 태그(`safety-rules-vX.Y.Z`)로 받아 `parts/`의 조각을 모두 앱 맨 위 폴더에 복사하고, 진입 파일(`CLAUDE.md` · `AGENTS.md`)이 늘 읽을 `WORKFLOW.md` · `SECURITY.md` · `COMMIT.md`를 가리키게 한다. 앱 맨 위에 `APPHUB.md`가 있으면(AppHub로 만든 앱) 규칙 파일은 AppHub가 관리하고 최신화하므로 아무 파일도 바꾸지 않고 그렇게 알리고 끝낸다. 규칙을 넣은 뒤 앱 코드가 이미 있고 AX 검사 리포트가 없으면 지금 검사할지 한 번 묻고, 사용자가 좋다고 할 때만 `AX-CHECK.md`대로 검사한다. Codex처럼 긴 파일을 끝까지 읽지 못하는 도구가 있어 통합본 대신 이렇게 한다. 지시문의 원본은 `safety-rules/setup-prompt.md`이고, 저장소 주소와 ref(`{{REPOSITORY}}` · `{{REF}}`)는 Pages에 올릴 때 태그로 채운다. 통합본은 저장소를 받을 수 없을 때 쓰는 대체 수단으로 계속 만들고 게시한다.
 
 ## 다른 서비스에서 받아 쓰기
 
@@ -46,6 +46,7 @@ rules/safety-rules/
     STACK-JV.md               코드를 다룰 때 그 스택 하나. Java·Kotlin + Spring Boot 규칙 (JV-1~JV-10)
     AX-CHECK.md               상황별. 검사·점검 요청 등 — 채점 방법, 리포트 양식, 마이그레이션 대화, 리팩토링, 핸드오프
     REFACTOR.md               상황별. 리팩토링할 때 — 규격화와 리팩토링, 테스트가 없는 프로젝트, 코드 악취와 대응 기법
+    DATABASE.md               상황별. DB를 쓰는 기능을 만들거나 고칠 때 — 내 PC의 PostgreSQL, 연결, 테이블 구조 바꾸기, 데이터 넣기
     MIGRATE-SQLITE.md         상황별. SQLite를 발견했을 때 — SQLite를 PostgreSQL로 옮기기
   setup-prompt.md             설치 지시문. AX Desk에 보이는 원문. {{REPOSITORY}} · {{REF}} · {{GUIDE_URL}}은 Pages에 올릴 때 태그로 채운다
   daewoong-coding-guide.md    통합본. 조각을 위 순서로 합친 생성 파일 — 직접 고치지 않는다. 첫머리 버전 · 기준일은 release-please가 올린다
@@ -55,7 +56,7 @@ rules/safety-rules/
 ```
 
 - **설치 지시문**은 현업이 AX Desk에서 복사하거나 받아 AI에게 붙여 넣는 글이다. AI가 이 저장소를 그 태그로 받아 조각을 앱에 넣는다.
-- **통합본**은 조각을 합친 원페이지다. 저장소를 받을 수 없을 때의 대체 수단이다. `/rules:safety-rules` 플러그인은 설치 지시문과 같은 결과(조각 아홉 개 + 진입 파일 블록 + `docs/safety-rules.md`)를 만들고, 예전에 넣은 통합본은 조각으로 바꾼다.
+- **통합본**은 조각을 합친 원페이지다. 저장소를 받을 수 없을 때의 대체 수단이다. `/rules:safety-rules` 플러그인은 설치 지시문과 같은 결과(조각 전부 + 진입 파일 블록 + `docs/safety-rules.md`)를 만들고, 예전에 넣은 통합본은 조각으로 바꾼다.
 - **조각**은 앱 저장소에 파일을 나눠 넣는 서비스(AppHub)가 받아 쓴다. `WORKFLOW.md`·`SECURITY.md`·`COMMIT.md`는 대화마다 늘 읽고, 나머지는 `WORKFLOW.md`의 "상황별 규칙 파일" 표에 적힌 상황이 되면 에이전트가 파일을 열어 읽는다.
 - 둘은 같은 내용이고 버전도 하나다(`safety-rules-vX.Y.Z`). 조각마다 따로 버전을 매기지 않는다.
 
@@ -84,7 +85,7 @@ rules/safety-rules/
   - 통합본 첫머리 표에 부분마다 조각 파일 이름이 찍히므로 통합본에서도 파일 이름으로 그 부분을 찾을 수 있다. 조각에 적은 파일 이름이 실제 조각인지는 `pnpm test`가 확인한다.
 - 규칙 전체를 가리킬 때 "이 파일"이라고 쓰지 않는다. 조각으로 나눠 넣으면 그 조각 하나만 뜻하게 된다. "이 규칙"으로 쓴다. 조각 자신을 가리킬 때는 "이 부분"으로 쓴다.
 - 버전과 기준일은 조각에 적지 않는다. 빌드가 통합본 첫머리에 찍는다.
-- 조각을 더하거나 이름을 바꾸면 `scripts/build-rules.ts`의 `PARTS`(합치는 순서, 통합본 첫머리 표), `safety-rules/setup-prompt.md`의 조각 목록, 이 README의 폴더 구성, `safety-rules/API.md`의 조각 표도 고친다. 받는 쪽(AppHub)이 조각을 이름으로 받아 넣으므로 계약 변경이다. `feat!:`로 커밋하고 `BREAKING CHANGE:` 꼬리말에 바뀐 조각 이름·개수와 받는 쪽이 할 일을 적는다.
+- 조각을 더하거나 이름을 바꾸면 `scripts/build-rules.ts`의 `PARTS`(합치는 순서, 통합본 첫머리 표), `safety-rules/setup-prompt.md`와 `/rules:safety-rules` 스킬(`plugins/rules/skills/safety-rules/SKILL.md`)의 조각 목록, 이 README의 폴더 구성, `safety-rules/API.md`의 조각 표도 고친다. 받는 쪽(AppHub)이 조각을 이름으로 받아 넣으므로 계약 변경이다. `feat!:`로 커밋하고 `BREAKING CHANGE:` 꼬리말에 바뀐 조각 이름·개수와 받는 쪽이 할 일을 적는다.
 
 ### 2. 커밋하고 main에 머지한다
 

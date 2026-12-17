@@ -22,7 +22,8 @@
 | --- | --- | --- |
 | "검사해줘", "규칙 파일 기준으로 점검해줘", "안전 규칙 준수하도록 해줘", "규칙에 맞게 마이그레이션해줘" 등을 요청받음 · 새 앱의 첫 기능을 완성함 · 공유·배포 전 · 앱 코드가 있는데 `reports/`에 리포트가 없음 · 핸드오프를 안내해야 함 | `AX-CHECK.md` | 채점 방법, 리포트 양식, 검사 후 안내, 마이그레이션 대화, 리포트를 바탕으로 한 리팩토링, 핸드오프 안내 |
 | 리팩토링·구조 정리를 요청받음 · 리포트의 미달 기준을 고침 · 표준 밖 스택을 옮김 · 기능을 넣기 어려운 구조를 먼저 고침 · 테스트가 없는 앱의 구조를 바꿈 · 긴 함수·중복 코드 같은 코드 악취를 고침 | `REFACTOR.md` | 규격화와 리팩토링(고치는 순서, 큰 변경), 테스트가 없는 프로젝트(안전망 테스트), 코드 악취와 대응 기법 |
-| SQLite를 쓴 흔적을 발견함(`sqlite3`·`better-sqlite3`·`sqlite-jdbc` 등 패키지, `.db`·`.sqlite` 파일, `sqlite:` 연결 문자열) · DB를 PostgreSQL로 바꿔 달라는 요청 | `MIGRATE-SQLITE.md` | SQLite를 PostgreSQL로 옮기기(찾기, 계획 확인, 로컬 PostgreSQL 준비, 스키마·데이터 옮기기, 확인) |
+| DB를 쓰는 기능을 만들거나 고침 · 테이블이나 열을 만들거나 바꿈 · DB 연결을 설정하거나 DB 오류를 고침 · 내 PC에 PostgreSQL을 준비함 · DB에 코드표나 업무 데이터를 넣음 | `DATABASE.md` | 내 PC의 PostgreSQL, 연결(접속 정보, 연결 수, SSL), 테이블 구조 바꾸기(마이그레이션), 데이터 넣기 |
+| SQLite를 쓴 흔적을 발견함(`sqlite3`·`better-sqlite3`·`sqlite-jdbc` 등 패키지, `.db`·`.sqlite` 파일, `sqlite:` 연결 문자열) · DB를 PostgreSQL로 바꿔 달라는 요청 | `MIGRATE-SQLITE.md` | SQLite를 PostgreSQL로 옮기기(찾기, 계획 확인, 내 PC의 PostgreSQL 준비, 스키마·데이터 옮기기, 확인) |
 | 코드를 읽거나 쓴다("스택 판별"로 정한 스택마다) | `STACK-TS.md` · `STACK-PY.md` · `STACK-JV.md` | TS 규칙 · PY 규칙 · JV 규칙 |
 
 ## 이런 규칙을 정한 이유
@@ -46,7 +47,7 @@
 | 프론트엔드(Java 계열)      | Spring Boot가 제공하는 Thymeleaf 화면. JV 규칙을 쓰는 앱에서만 사용                   | JV-8         |
 | 백엔드(기본)               | Python 3.15 + FastAPI                                                                 | PY 규칙      |
 | 백엔드(Java 계열)          | Java 25 LTS 또는 Kotlin 2.4 + Spring Boot                                             | JV 규칙      |
-| DB                         | PostgreSQL. SQLite는 쓰지 않는다(로컬 개발도 PostgreSQL)                              | 13번         |
+| DB                         | PostgreSQL. SQLite는 쓰지 않는다(로컬 개발도 PostgreSQL)                              | 13번, `DATABASE.md` |
 | 배포 단위                  | 화면·백엔드를 나누면 `frontend/`·`backend/` 폴더에 각 1개(FastAPI + HTML, Spring Boot + Thymeleaf 구조는 맨 위 폴더에 1개) | 13번         |
 
 - 런타임은 위 표의 버전을 쓰고, 그 버전 안에서 최신 패치를 설치한다. 최신 패치는 AI가 기억하는 버전이 아니라 공식 사이트(nodejs.org, python.org, kotlinlang.org, Java는 사용하는 JDK 배포처)나 설치 도구로 확인한다. 표의 버전을 지원하지 않는 라이브러리가 있으면 임의로 버전을 낮추지 말고 사용자에게 알린다. 확인할 수 없으면 사용자에게 알리고 묻는다.

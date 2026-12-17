@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { test } from 'node:test'
 import { PARTS, stripReleaseMarkers } from '../scripts/build-rules.ts'
+import { SAFETY_SETUP_PATH, listParts, readSource } from '../scripts/build-site.ts'
 
 // 플러그인 하나를 넣을 때 고치는 곳: plugins/<이름>/ · marketplace.json · release-please-config · manifest · version.txt
 const read = (p: string): string => readFileSync(new URL(`../${p}`, import.meta.url), 'utf8')
@@ -129,7 +130,7 @@ test('rules 플러그인의 safety-rules 스킬은 규칙을 복사해 두지 �
 test('rules 플러그인과 설치 지시문은 같은 결과를 만든다 — 서로 되돌리지 않는다', () => {
   const skill = read('plugins/rules/skills/safety-rules/SKILL.md')
   const setup = read('rules/safety-rules/setup-prompt.md')
-  // 조각 아홉 개를 같은 이름으로 같은 곳(저장소의 태그 안 parts/)에서 받는다
+  // 조각을 같은 이름으로 같은 곳(저장소의 태그 안 parts/)에서 받는다
   for (const { file } of PARTS) {
     assert.ok(skill.includes(`\`${file}\``), `스킬에 ${file}이 없다`)
     assert.ok(setup.includes(`\`${file}\``), `설치 지시문에 ${file}이 없다`)
@@ -144,6 +145,10 @@ test('rules 플러그인과 설치 지시문은 같은 결과를 만든다 — �
   for (const line of ['@WORKFLOW.md', '@SECURITY.md', '@COMMIT.md']) {
     assert.ok(skill.includes(line) && setup.includes(line), line)
   }
+  // 조각을 더한 버전으로 올리면 새 조각을 넣고, 조각 목록이 다른 이전 규칙 줄은 더하지 않고 바꾼다
+  const oldRule = '이전 버전이 넣은 규칙 줄("작업 전에 WORKFLOW.md, SECURITY.md, COMMIT.md를 처음부터 끝까지 읽고 따른다."로 시작하고 조각 목록만 다른 줄)이 있으면 더하지 말고'
+  assert.ok(rule.startsWith('작업 전에 WORKFLOW.md, SECURITY.md, COMMIT.md를 처음부터 끝까지 읽고 따른다.'))
+  for (const text of [skill, setup]) assert.ok(text.includes(oldRule))
   // 같은 기록 파일, 같은 충돌 규칙
   for (const text of [skill, setup]) {
     assert.ok(text.includes('docs/safety-rules.md'))
@@ -182,4 +187,17 @@ test('rules 플러그인과 설치 지시문은 같은 결과를 만든다 — �
   assert.ok(read('plugins/README.md').includes('/rules:safety-rules'))
   assert.ok(read('README.md').includes('/rules:safety-rules'))
   assert.ok(read('plugins/README.md').includes('--skill safety-rules'))
+})
+
+test('safety-rules 스킬은 조각 수가 다른 이전 버전도 그 버전의 조각 목록대로 넣는다', () => {
+  const skill = read('plugins/rules/skills/safety-rules/SKILL.md')
+  assert.ok(skill.includes('`files[].name`으로 정한다'))
+  // 절차에 개수를 고정해 두지 않는다 — 3.1.0은 아홉 개, 그 뒤에 DATABASE.md가 더해졌다
+  assert.doesNotMatch(skill.slice(skill.indexOf('## 순서')), /(아홉|열) (개|파일)/)
+  // 3.1.0 규칙 줄에서 DATABASE.md만 더하면 지금 규칙 줄이다 → 그 버전에 없는 이름을 빼면 그 버전의 설치 지시문과 같은 줄이 된다
+  const line = (text: string) => text.split('\n').find((l) => l.startsWith('작업 전에') || l.startsWith('   "작업 전에'))!.trim().replace(/^"|"$/g, '')
+  const tag = 'safety-rules-v3.1.0'
+  assert.ok(!listParts(tag).includes('DATABASE.md'))
+  assert.equal(listParts(tag).length, 9)
+  assert.equal(line(skill).replace('DATABASE.md, ', ''), line(readSource(tag, SAFETY_SETUP_PATH)))
 })

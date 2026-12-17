@@ -45,6 +45,11 @@ export const PARTS = [
     scope: '리팩토링·구조 변경, 표준 밖 스택 옮기기, 테스트가 없는 앱',
   },
   {
+    file: 'DATABASE.md',
+    summary: '내 PC의 PostgreSQL, 연결(접속 정보, 연결 수, SSL), 테이블 구조 바꾸기, 데이터 넣기',
+    scope: 'DB를 쓰는 기능을 만들거나 고칠 때',
+  },
+  {
     file: 'MIGRATE-SQLITE.md',
     summary: 'SQLite를 PostgreSQL로 옮기는 순서',
     scope: 'SQLite를 발견했을 때',
@@ -59,7 +64,7 @@ export function stripReleaseMarkers(text: string): string {
   return text.replaceAll(/ <!-- x-release-please-[a-z-]+ -->/g, '')
 }
 
-const COUNT = ['', '한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉']
+const COUNT = ['', '한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉', '열']
 
 /** 조각의 제목(첫 줄의 # 제목) */
 export function partTitle(text: string, file: string): string {
