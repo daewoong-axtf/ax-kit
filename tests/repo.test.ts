@@ -50,7 +50,25 @@ test('GITHUB_TOKEN이 만든 릴리즈 PR에도 준비 커밋 뒤 check.yml을 �
   assert.match(job, /needs: \[release-please, prepare-pr\]/, '디자인 시스템 준비 커밋이 붙은 뒤에 돌아야 그 커밋에 체크가 붙는다')
   assert.match(job, /if: always\(\) && needs\.release-please\.result == 'success'/)
   assert.match(job, /startswith\("release-please--branches--main--"\)/)
+  assert.match(job, /select\(\.isCrossRepository \| not\)/, '포크 PR은 부르지 않는다')
   assert.match(job, /gh workflow run check\.yml --repo "\$GITHUB_REPOSITORY" --ref "\$branch"/)
+})
+
+test('릴리즈 PR의 필수 체크 check는 실제 검사 결과로만 채운다', () => {
+  const yml = read('.github/workflows/check.yml')
+  const at = yml.indexOf('\n  report-release-check:')
+  assert.ok(at > 0, 'workflow_dispatch로 돈 체크는 필수 체크로 세지 않아 커밋 상태가 필요하다')
+  const job = yml.slice(at)
+  assert.match(job, /needs: check\n/)
+  // 실패해도 돌아 failure를 남기고, 사람이 연 PR · 포크 PR(pull_request)에서는 돌지 않는다
+  assert.match(job, /!cancelled\(\) && github\.event_name == 'workflow_dispatch' &&\n\s+startsWith\(github\.ref, 'refs\/heads\/release-please--branches--main--'\)/)
+  assert.match(job, /RESULT: \$\{\{ needs\.check\.result \}\}/)
+  assert.match(job, /if \[ "\$RESULT" = "success" \]; then state=success; else state=failure; fi/)
+  assert.match(job, /statuses\/\$GITHUB_SHA"[\s\S]*-f context=check /)
+  // 쓰기 권한은 저장소 코드를 실행하지 않는 이 잡에만 준다
+  assert.match(job, /permissions:\n {6}statuses: write\n {4}steps:/)
+  assert.doesNotMatch(job, /\buses:/)
+  assert.doesNotMatch(yml.slice(0, at), /: write/)
 })
 
 test('Release 워크플로는 한 번에 하나씩 돈다 — 두 실행이 같은 릴리즈 PR 브랜치를 함께 고치지 않는다', () => {
