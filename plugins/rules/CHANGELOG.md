@@ -1,5 +1,16 @@
 # Changelog
 
+## [3.0.0](https://github.com/daewoong-axtf/ax-kit/compare/rules-v2.0.0...rules-v3.0.0) (2026-12-22)
+
+
+### ⚠ BREAKING CHANGES
+
+* **safety-rules:** MySQL·MongoDB를 PostgreSQL로 옮기는 조각을 더한다 ([#88](https://github.com/daewoong-axtf/ax-kit/issues/88))
+
+### 새로 추가된 기능
+
+* **safety-rules:** MySQL·MongoDB를 PostgreSQL로 옮기는 조각을 더한다 ([#88](https://github.com/daewoong-axtf/ax-kit/issues/88)) ([89fa9c2](https://github.com/daewoong-axtf/ax-kit/commit/89fa9c22caa2f66da2d3b1b98d8caf2a928f1505))
+
 ## [2.0.0](https://github.com/daewoong-axtf/ax-kit/compare/rules-v1.4.0...rules-v2.0.0) (2026-12-17)
 
 
