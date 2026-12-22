@@ -48,6 +48,8 @@ rules/safety-rules/
     REFACTOR.md               상황별. 리팩토링할 때 — 규격화와 리팩토링, 테스트가 없는 프로젝트, 코드 악취와 대응 기법
     DATABASE.md               상황별. DB를 쓰는 기능을 만들거나 고칠 때 — 내 PC의 PostgreSQL, 연결, 테이블 구조 바꾸기, 데이터 넣기
     MIGRATE-SQLITE.md         상황별. SQLite를 발견했을 때 — SQLite를 PostgreSQL로 옮기기
+    MIGRATE-MYSQL.md          상황별. MySQL·MariaDB를 발견했을 때 — MySQL·MariaDB를 PostgreSQL로 옮기기
+    MIGRATE-MONGODB.md        상황별. MongoDB를 발견했을 때 — MongoDB를 PostgreSQL로 옮기기
   setup-prompt.md             설치 지시문. AX Desk에 보이는 원문. {{REPOSITORY}} · {{REF}} · {{GUIDE_URL}}은 Pages에 올릴 때 태그로 채운다
   daewoong-coding-guide.md    통합본. 조각을 위 순서로 합친 생성 파일 — 직접 고치지 않는다. 첫머리 버전 · 기준일은 release-please가 올린다
   version.txt                 지금 버전. release-please가 올린다 — 직접 고치지 않는다

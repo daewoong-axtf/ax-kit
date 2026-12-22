@@ -27,7 +27,7 @@ description: AI로 만든 웹앱 최소 안전 규칙의 조각 파일(WORKFLOW.
 | 버전 목록 | `https://daewoong-axtf.github.io/ax-kit/guides/index.json`의 `guides["safety-rules"]` — `latest`, `versions[].version` · `files` |
 | 규칙 조각 | 저장소 `https://github.com/daewoong-axtf/ax-kit`의 태그 `safety-rules-v<버전>` 안 `rules/safety-rules/parts/` |
 | 변경 기록 | `https://raw.githubusercontent.com/daewoong-axtf/ax-kit/main/rules/safety-rules/CHANGELOG.md` |
-| 프로젝트의 규칙 조각 | 프로젝트 맨 위 폴더의 `WORKFLOW.md`, `SECURITY.md`, `COMMIT.md`, `STACK-TS.md`, `STACK-PY.md`, `STACK-JV.md`, `AX-CHECK.md`, `REFACTOR.md`, `DATABASE.md`, `MIGRATE-SQLITE.md`. 버전마다 다르다(아래 "버전마다 다른 조각") |
+| 프로젝트의 규칙 조각 | 프로젝트 맨 위 폴더의 `WORKFLOW.md`, `SECURITY.md`, `COMMIT.md`, `STACK-TS.md`, `STACK-PY.md`, `STACK-JV.md`, `AX-CHECK.md`, `REFACTOR.md`, `DATABASE.md`, `MIGRATE-SQLITE.md`, `MIGRATE-MYSQL.md`, `MIGRATE-MONGODB.md`. 버전마다 다르다(아래 "버전마다 다른 조각") |
 | 프로젝트의 적용 기록 | 프로젝트의 `docs/safety-rules.md` |
 | 프로젝트의 진입 파일 | 프로젝트 맨 위 폴더의 `CLAUDE.md` · `AGENTS.md` |
 
@@ -35,7 +35,7 @@ description: AI로 만든 웹앱 최소 안전 규칙의 조각 파일(WORKFLOW.
 
 진입 파일이 다른 진입 파일(`CLAUDE.md` · `AGENTS.md` · `GEMINI.md`)로 가는 심볼릭 링크이거나 `@` 줄로 그 파일을 불러오면, 그 파일도 이 진입 파일의 일부로 본다. 그 밖의 파일(`@README.md`, `@docs/…` 등)을 불러오는 `@` 줄은 블록을 넣을 곳을 정할 때 따라가지 않는다. 예전 버전이 `GEMINI.md`에 블록을 넣어 두고 `AGENTS.md` → `GEMINI.md` 심볼릭 링크나 `CLAUDE.md`의 `@GEMINI.md` 줄로 이어 둔 프로젝트가 있다. 이때 `GEMINI.md`는 그 진입 파일의 일부다. 어느 진입 파일도 불러오지 않는 `GEMINI.md`는 진입 파일로 보지 않는다(6번).
 
-**버전마다 다른 조각.** 조각의 수와 이름은 버전마다 다르다. 위 표는 최신 버전의 목록이다. 넣을 조각은 기억이나 위 표가 아니라 버전 목록에서 그 버전의 `files[].name`으로 정한다. 예를 들어 `DATABASE.md`는 나중에 더해진 조각이라 3.1.0에는 없고, 3.1.0의 조각은 아홉 개다. 아래에서 "그 버전의 조각"은 이 목록을 말한다.
+**버전마다 다른 조각.** 조각의 수와 이름은 버전마다 다르다. 위 표는 최신 버전의 목록이다. 넣을 조각은 기억이나 위 표가 아니라 버전 목록에서 그 버전의 `files[].name`으로 정한다. 예를 들어 `DATABASE.md`는 나중에 더해진 조각이라 3.1.0에는 없고, 3.1.0의 조각은 아홉 개다. `MIGRATE-MYSQL.md`와 `MIGRATE-MONGODB.md`는 그보다 뒤에 더해져 4.0.0에도 없다. 아래에서 "그 버전의 조각"은 이 목록을 말한다.
 
 예전 방식의 한 파일 통합본은 첫 줄이 `# AI로 만든 웹앱 최소 안전 규칙 (vX.Y.Z)`인 파일이다. 예전 이 스킬은 그것을 `daewoong-coding-guide.md`로 넣었다. 이제는 넣지 않고, 있으면 조각으로 바꾼다(5번).
 
@@ -46,10 +46,10 @@ description: AI로 만든 웹앱 최소 안전 규칙의 조각 파일(WORKFLOW.
 ```markdown
 ## 최소 안전 규칙
 
-작업 전에 WORKFLOW.md, SECURITY.md, COMMIT.md를 처음부터 끝까지 읽고 따른다. 나머지 조각(STACK-TS.md, STACK-PY.md, STACK-JV.md, AX-CHECK.md, REFACTOR.md, DATABASE.md, MIGRATE-SQLITE.md)은 WORKFLOW.md의 '상황별 규칙 파일' 표와 '스택 판별'에 따라 그 상황이 되면 연다. 이 규칙 파일들은 고치지 않는다.
+작업 전에 WORKFLOW.md, SECURITY.md, COMMIT.md를 처음부터 끝까지 읽고 따른다. 나머지 조각(STACK-TS.md, STACK-PY.md, STACK-JV.md, AX-CHECK.md, REFACTOR.md, DATABASE.md, MIGRATE-SQLITE.md, MIGRATE-MYSQL.md, MIGRATE-MONGODB.md)은 WORKFLOW.md의 '상황별 규칙 파일' 표와 '스택 판별'에 따라 그 상황이 되면 연다. 이 규칙 파일들은 고치지 않는다.
 ```
 
-괄호 안의 목록에는 그 버전의 조각만 적는다. 그 버전에 없는 이름은 뺀다(3.1.0이면 `DATABASE.md`를 뺀다). 없는 파일을 열라고 적지 않기 위해서다.
+괄호 안의 목록에는 그 버전의 조각만 적는다. 그 버전에 없는 이름은 뺀다(4.0.0이면 `MIGRATE-MYSQL.md`와 `MIGRATE-MONGODB.md`를, 3.1.0이면 `DATABASE.md`까지 뺀다). 없는 파일을 열라고 적지 않기 위해서다.
 
 `CLAUDE.md`(Claude Code)에 넣을 때만 그 아래에 빈 줄 하나를 두고 세 줄을 더한다. 대화마다 세 조각을 불러온다.
 

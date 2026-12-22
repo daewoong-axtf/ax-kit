@@ -23,7 +23,9 @@
 | "검사해줘", "규칙 파일 기준으로 점검해줘", "안전 규칙 준수하도록 해줘", "규칙에 맞게 마이그레이션해줘" 등을 요청받음 · 새 앱의 첫 기능을 완성함 · 공유·배포 전 · 앱 코드가 있는데 `reports/`에 리포트가 없음 · 핸드오프를 안내해야 함 | `AX-CHECK.md` | 채점 방법, 리포트 양식, 검사 후 안내, 마이그레이션 대화, 리포트를 바탕으로 한 리팩토링, 핸드오프 안내 |
 | 리팩토링·구조 정리를 요청받음 · 리포트의 미달 기준을 고침 · 표준 밖 스택을 옮김 · 기능을 넣기 어려운 구조를 먼저 고침 · 테스트가 없는 앱의 구조를 바꿈 · 긴 함수·중복 코드 같은 코드 악취를 고침 | `REFACTOR.md` | 규격화와 리팩토링(고치는 순서, 큰 변경), 테스트가 없는 프로젝트(안전망 테스트), 코드 악취와 대응 기법 |
 | DB를 쓰는 기능을 만들거나 고침 · 테이블이나 열을 만들거나 바꿈 · DB 연결을 설정하거나 DB 오류를 고침 · 내 PC에 PostgreSQL을 준비함 · DB에 코드표나 업무 데이터를 넣음 | `DATABASE.md` | 내 PC의 PostgreSQL, 연결(접속 정보, 연결 수, SSL), 테이블 구조 바꾸기(마이그레이션), 데이터 넣기 |
-| SQLite를 쓴 흔적을 발견함(`sqlite3`·`better-sqlite3`·`sqlite-jdbc` 등 패키지, `.db`·`.sqlite` 파일, `sqlite:` 연결 문자열) · DB를 PostgreSQL로 바꿔 달라는 요청 | `MIGRATE-SQLITE.md` | SQLite를 PostgreSQL로 옮기기(찾기, 계획 확인, 내 PC의 PostgreSQL 준비, 스키마·데이터 옮기기, 확인) |
+| SQLite를 쓴 흔적을 발견함(`sqlite3`·`better-sqlite3`·`sqlite-jdbc` 등 패키지, `.db`·`.sqlite` 파일, `sqlite:` 연결 문자열) · SQLite를 쓰는 앱의 DB를 PostgreSQL로 바꿔 달라는 요청 | `MIGRATE-SQLITE.md` | SQLite를 PostgreSQL로 옮기기(찾기, 계획 확인, 내 PC의 PostgreSQL 준비, 스키마·데이터 옮기기, 확인) |
+| MySQL·MariaDB를 쓴 흔적을 발견함(`mysql2`·`mysqlclient`·`PyMySQL`·`mysql-connector-j`·`mariadb-java-client` 등 패키지, `mysql:`·`mariadb:` 연결 문자열, ORM의 MySQL 방언) · MySQL·MariaDB를 쓰는 앱의 DB를 PostgreSQL로 바꿔 달라는 요청 | `MIGRATE-MYSQL.md` | MySQL·MariaDB를 PostgreSQL로 옮기기(찾기, 계획 확인, 내 PC의 PostgreSQL 준비, 스키마·쿼리·데이터 옮기기, 확인) |
+| MongoDB를 쓴 흔적을 발견함(`mongodb`·`mongoose`·`pymongo`·Spring Data MongoDB 등 패키지, `mongodb:`·`mongodb+srv:` 연결 문자열) · MongoDB를 쓰는 앱의 DB를 PostgreSQL로 바꿔 달라는 요청 | `MIGRATE-MONGODB.md` | MongoDB를 PostgreSQL로 옮기기(찾기, 계획 확인, 내 PC의 PostgreSQL 준비, 컬렉션을 표로 바꾸기, 코드·데이터 옮기기, 확인) |
 | 코드를 읽거나 쓴다("스택 판별"로 정한 스택마다) | `STACK-TS.md` · `STACK-PY.md` · `STACK-JV.md` | TS 규칙 · PY 규칙 · JV 규칙 |
 
 ## 이런 규칙을 정한 이유
@@ -72,6 +74,7 @@
 - 표준 밖 스택(Streamlit, Gradio, Flask, Django, Express, 바닐라 JS(PY-8의 FastAPI + HTML 구조 제외), JSP, PHP 등)이면 표준 스택으로 옮기는 대상이다. 화면은 TS 규칙으로, 서버 로직은 PY 규칙으로 옮긴다. 화면이 표·입력 폼 위주면 FastAPI + HTML(PY-8)로 옮겨도 된다. 기존 서버가 Java·Kotlin이면 서버 로직은 JV 규칙으로 옮기고, 화면은 JV-8로 옮겨도 된다. 옮기기 전에 `REFACTOR.md`를 열어 "규격화와 리팩토링" 순서로 계획을 세우고, 무엇이 바뀌는지 쉬운 말로 설명한 뒤 확인을 받는다. 옮기기 전에도 보안 규칙(1~17번)은 그대로 적용한다.
 - 표준 밖 스택으로 새로 만들지 않는다. 사용자가 요청해도 표준 스택으로 만든다.
 - SQLite를 쓰는 앱은 PostgreSQL로 마이그레이션하는 대상이다. SQLite를 발견하면 `MIGRATE-SQLITE.md`를 열어 "SQLite를 PostgreSQL로 옮기기" 순서를 따른다(13번).
+- MySQL·MariaDB나 MongoDB를 쓰는 앱도 PostgreSQL로 마이그레이션하는 대상이다. MySQL·MariaDB를 발견하면 `MIGRATE-MYSQL.md`를, MongoDB를 발견하면 `MIGRATE-MONGODB.md`를 열어 그 순서를 따른다(13번).
 
 ## 작업 시작 전 확인
 

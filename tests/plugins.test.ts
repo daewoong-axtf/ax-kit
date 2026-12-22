@@ -192,12 +192,19 @@ test('rules 플러그인과 설치 지시문은 같은 결과를 만든다 — �
 test('safety-rules 스킬은 조각 수가 다른 이전 버전도 그 버전의 조각 목록대로 넣는다', () => {
   const skill = read('plugins/rules/skills/safety-rules/SKILL.md')
   assert.ok(skill.includes('`files[].name`으로 정한다'))
-  // 절차에 개수를 고정해 두지 않는다 — 3.1.0은 아홉 개, 그 뒤에 DATABASE.md가 더해졌다
-  assert.doesNotMatch(skill.slice(skill.indexOf('## 순서')), /(아홉|열) (개|파일)/)
-  // 3.1.0 규칙 줄에서 DATABASE.md만 더하면 지금 규칙 줄이다 → 그 버전에 없는 이름을 빼면 그 버전의 설치 지시문과 같은 줄이 된다
+  // 절차에 개수를 고정해 두지 않는다 — 3.1.0은 아홉 개, 4.0.0은 열 개(DATABASE.md), 그 뒤에 MIGRATE-MYSQL.md · MIGRATE-MONGODB.md가 더해졌다
+  assert.doesNotMatch(skill.slice(skill.indexOf('## 순서')), /(아홉|열|열두) (개|파일)/)
+  // 그 버전에 없는 이름을 빼면 그 버전의 설치 지시문과 같은 줄이 된다
   const line = (text: string) => text.split('\n').find((l) => l.startsWith('작업 전에') || l.startsWith('   "작업 전에'))!.trim().replace(/^"|"$/g, '')
-  const tag = 'safety-rules-v3.1.0'
-  assert.ok(!listParts(tag).includes('DATABASE.md'))
-  assert.equal(listParts(tag).length, 9)
-  assert.equal(line(skill).replace('DATABASE.md, ', ''), line(readSource(tag, SAFETY_SETUP_PATH)))
+  for (const [version, count, missing] of [
+    ['4.0.0', 10, ['MIGRATE-MYSQL.md', 'MIGRATE-MONGODB.md']],
+    ['3.1.0', 9, ['DATABASE.md', 'MIGRATE-MYSQL.md', 'MIGRATE-MONGODB.md']],
+  ] as const) {
+    const tag = `safety-rules-v${version}`
+    const files = listParts(tag)
+    assert.equal(files.length, count, tag)
+    assert.deepEqual(PARTS.map((p) => p.file).filter((f) => !files.includes(f)).sort(), [...missing].sort(), tag)
+    const trimmed = missing.reduce((text, name) => text.replace(new RegExp(`(, )?${name.replace('.', '\\.')}`), ''), line(skill))
+    assert.equal(trimmed, line(readSource(tag, SAFETY_SETUP_PATH)), tag)
+  }
 })

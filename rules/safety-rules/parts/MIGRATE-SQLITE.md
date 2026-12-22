@@ -4,7 +4,7 @@
 
 - 코드·설정·파일에서 SQLite를 쓴 흔적을 발견했다. SQLite 드라이버·패키지(`sqlite3`, `better-sqlite3`, `sqlite-jdbc` 등), `.db`·`.sqlite` 파일, `sqlite:` 연결 문자열, ORM의 SQLite 방언 설정이 대상이다.
 - AX 검사에서 SQLite 때문에 공통 13번이 미달이다.
-- 사용자가 DB를 PostgreSQL로 바꿔 달라고 요청했다.
+- 사용자가 SQLite를 쓰는 앱의 DB를 PostgreSQL로 바꿔 달라고 요청했다.
 
 작업 방식(`WORKFLOW.md`)·공통 규칙(`SECURITY.md`)·커밋 규칙(`COMMIT.md`)과 해당 스택 규칙을 함께 적용한다. 이 부분은 그 규칙을 대신하지 않는다. DB 전환은 큰 변경이므로 `REFACTOR.md`와 `DATABASE.md`도 함께 연다.
 

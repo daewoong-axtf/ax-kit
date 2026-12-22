@@ -65,7 +65,7 @@
 
 ## 검사 후 안내
 
-검사에서 SQLite를 쓴 흔적(공통 13번 미달)이 나오면 리포트에 적고, 고치는 방법으로 "SQLite를 PostgreSQL로 옮기기"(`MIGRATE-SQLITE.md`)를 안내한다.
+검사에서 SQLite를 쓴 흔적(공통 13번 미달)이 나오면 리포트에 적고, 고치는 방법으로 "SQLite를 PostgreSQL로 옮기기"(`MIGRATE-SQLITE.md`)를 안내한다. MySQL·MariaDB를 쓴 흔적이면 `MIGRATE-MYSQL.md`, MongoDB를 쓴 흔적이면 `MIGRATE-MONGODB.md`를 같은 방법으로 안내한다.
 
 점수와 리포트 경로를 알리고, 핸드오프 기준을 채우지 못했으면 아래 문장으로 묻는다. 사용자가 답하기 전에는 리팩토링을 시작하지 않는다. 마이그레이션 요청으로 시작했으면 이미 동의한 것이므로 묻지 않고 "마이그레이션 대화"를 따른다.
 

@@ -54,6 +54,16 @@ export const PARTS = [
     summary: 'SQLite를 PostgreSQL로 옮기는 순서',
     scope: 'SQLite를 발견했을 때',
   },
+  {
+    file: 'MIGRATE-MYSQL.md',
+    summary: 'MySQL·MariaDB를 PostgreSQL로 옮기는 순서',
+    scope: 'MySQL·MariaDB를 발견했을 때',
+  },
+  {
+    file: 'MIGRATE-MONGODB.md',
+    summary: 'MongoDB를 PostgreSQL로 옮기는 순서',
+    scope: 'MongoDB를 발견했을 때',
+  },
 ] as const
 
 /** release-please generic 업데이터 표지. 이 표지가 있는 줄의 버전(x.y.z) · 날짜(YYYY-MM-DD)를 릴리즈 PR이 바꾼다 */
@@ -64,7 +74,7 @@ export function stripReleaseMarkers(text: string): string {
   return text.replaceAll(/ <!-- x-release-please-[a-z-]+ -->/g, '')
 }
 
-const COUNT = ['', '한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉', '열']
+const COUNT = ['', '한', '두', '세', '네', '다섯', '여섯', '일곱', '여덟', '아홉', '열', '열한', '열두']
 
 /** 조각의 제목(첫 줄의 # 제목) */
 export function partTitle(text: string, file: string): string {

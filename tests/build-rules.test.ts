@@ -66,7 +66,7 @@ test('상황별 조각은 작업 방식의 "상황별 규칙 파일" 표에 파�
     if (scope === '항상') continue
     assert.ok(table.includes(`\`${file}\``), `${file}: "상황별 규칙 파일" 표에 없다`)
   }
-  for (const file of ['AX-CHECK.md', 'REFACTOR.md', 'DATABASE.md', 'MIGRATE-SQLITE.md']) {
+  for (const file of ['AX-CHECK.md', 'REFACTOR.md', 'DATABASE.md', 'MIGRATE-SQLITE.md', 'MIGRATE-MYSQL.md', 'MIGRATE-MONGODB.md']) {
     const text = parts.find((p) => p.file === file)!.text
     const head = text.slice(0, text.indexOf('\n## '))
     assert.match(head, /처음부터 끝까지 읽고 그대로 따른다/, `${file}: 첫머리에 언제 읽는지가 없다`)
@@ -81,7 +81,7 @@ test('제목을 한 단계 내리되 코드 블록 안의 #은 그대로 둔다'
 test('통합본 첫머리에 버전 · 기준일과 조각 표가 들어간다', () => {
   const out = buildGuide(parts, '9.8.7', '2026-12-31')
   assert.deepEqual(readStamp(out), { version: '9.8.7', date: '2026-12-31' })
-  assert.match(out, /이 파일은 열 부분으로 되어 있다\./)
+  assert.match(out, /이 파일은 열두 부분으로 되어 있다\./)
   assert.match(out, /\| 리팩토링 절차 \| `REFACTOR\.md` \|/)
   for (const { file, text } of parts) assert.ok(out.includes(`| ${partTitle(text, file)} |`), file)
 })
