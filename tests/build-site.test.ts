@@ -130,8 +130,8 @@ test('게시되는 safety-rules 원문은 설치 지시문이고 ref가 그 버�
   for (const { file } of PARTS) assert.ok(main.includes(`\`${file}\``), file)
   assert.ok(main.includes('rules/safety-rules/parts/'))
   // 적힌 개수도 조각 수와 같다
-  assert.equal(PARTS.length, 10)
-  assert.ok(main.includes('조각 파일 열 개로') && main.includes('파일 열 개('))
+  assert.equal(PARTS.length, 12)
+  assert.ok(main.includes('조각 파일 열두 개로') && main.includes('파일 열두 개('))
   // 통합본은 대체 수단으로 함께 게시한다(표지를 뗀 저장소 사본 그대로)
   assert.equal(guide, stripReleaseMarkers(read('rules/safety-rules/daewoong-coding-guide.md')))
 })

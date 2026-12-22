@@ -153,7 +153,7 @@ PRD 써줘 — https://www.notion.so/<티켓 또는 회의록>
 
 - 결과는 AX Desk의 [설치 지시문](../rules/README.md)을 AI에게 붙여 넣었을 때와 같다. 어느 쪽으로 넣었든 다른 쪽이 그대로 이어받는다.
 - 프로젝트 맨 위에 `APPHUB.md`가 있으면(AppHub로 만든 앱) 아무 파일도 바꾸지 않고, 규칙 파일은 AppHub가 관리하고 최신화한다고 알리고 끝낸다. 아래는 `APPHUB.md`가 없는 프로젝트 이야기다.
-- 릴리즈 태그(`safety-rules-vX.Y.Z`)의 조각을 모두(`WORKFLOW.md` · `SECURITY.md` · `COMMIT.md` · `STACK-*.md` · `AX-CHECK.md` · `REFACTOR.md` · `DATABASE.md` · `MIGRATE-SQLITE.md`) 프로젝트 맨 위 폴더에 그대로 둔다. 조각의 수는 버전마다 다르고(3.1.0은 `DATABASE.md`가 없는 아홉 개), 올리면 새로 생긴 조각도 들어간다. 내용은 고치지 않는다. 같은 이름의 다른 파일(GitHub 보안 정책 `SECURITY.md` 등)은 덮어쓰지 않고 묻는다.
+- 릴리즈 태그(`safety-rules-vX.Y.Z`)의 조각을 모두(`WORKFLOW.md` · `SECURITY.md` · `COMMIT.md` · `STACK-*.md` · `AX-CHECK.md` · `REFACTOR.md` · `DATABASE.md` · `MIGRATE-SQLITE.md` · `MIGRATE-MYSQL.md` · `MIGRATE-MONGODB.md`) 프로젝트 맨 위 폴더에 그대로 둔다. 조각의 수는 버전마다 다르고(3.1.0은 아홉 개, 4.0.0은 열 개), 올리면 새로 생긴 조각도 들어간다. 내용은 고치지 않는다. 같은 이름의 다른 파일(GitHub 보안 정책 `SECURITY.md` 등)은 덮어쓰지 않고 묻는다.
 - `CLAUDE.md` · `AGENTS.md`에는 세 조각을 읽으라는 짧은 블록만 넣는다(`CLAUDE.md`에는 `@WORKFLOW.md` 등 세 줄도). 이미 있던 프로젝트 고유 내용은 그대로 남는다.
 - 넣은 ref와 커밋 값을 `docs/safety-rules.md`에 기록한다. 프로젝트의 버전이 넣을 버전과 같으면 "이미 그 버전이다"라고 알리고 멈춘다.
 - 예전 방식으로 넣은 통합본 `daewoong-coding-guide.md`는 지우고 진입 파일에서 그 파일을 가리키던 줄을 새 블록으로 바꾼다. 규칙 원문의 이름을 바꿔 `CLAUDE.md` · `AGENTS.md`로 쓰던 프로젝트도 블록으로 바꾼다. 덧붙여 쓴 내용이 있으면 남길지 한 번 묻는다.

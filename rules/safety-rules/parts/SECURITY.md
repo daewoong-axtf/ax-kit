@@ -140,6 +140,7 @@
 - 앱허브 개발환경 빌드는 `Dockerfile`을 쓰지 않는다. 실행 명령은 `Procfile`(PY-10)이나 `package.json`의 `start`(TS-1)에 두고, 포트는 숫자로 고정하지 않고 환경 변수 `PORT`로 받는다(TS-1, PY-10, JV-10).
 - 그 밖의 폴더 구조는 사내 표준 템플릿을 따른다. 템플릿이 정해져 있지 않거나 찾을 수 없으면 스택 규칙의 구조를 쓰고, 임의로 바꾸지 않는다.
 - SQLite는 쓰지 않는다. 로컬 개발도 PostgreSQL로 한다. SQLite를 발견하면 `MIGRATE-SQLITE.md`를 열어 "SQLite를 PostgreSQL로 옮기기" 순서로 마이그레이션한다.
+- 앱의 DB로 MySQL·MariaDB·MongoDB도 쓰지 않는다. MySQL·MariaDB를 발견하면 `MIGRATE-MYSQL.md`를, MongoDB를 발견하면 `MIGRATE-MONGODB.md`를 열어 PostgreSQL로 마이그레이션한다.
 
 ## 14. 입력과 사용량에 기본 한도를 둔다
 

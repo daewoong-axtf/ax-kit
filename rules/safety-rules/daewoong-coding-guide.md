@@ -4,7 +4,7 @@
 - 기준일: 2026-12-17 <!-- x-release-please-date -->
 - 용도: 코딩 에이전트로 업무용 웹앱을 새로 만들거나 이미 만든 앱에 적용할 때 넣는 규칙 파일 원문. 앱 폴더 맨 위에 `daewoong-coding-guide.md` 이름 그대로 두고, 쓰는 AI 도구의 진입 파일(Claude Code `CLAUDE.md`, Codex·Grok Build·Antigravity `AGENTS.md`)에 "작업 전에 `daewoong-coding-guide.md`를 처음부터 끝까지 읽고 따른다"는 줄을 넣어 가리키게 한다. 이름을 바꿔 진입 파일로 쓰지 않는다. 도구가 진입 파일을 일정 크기에서 잘라 읽으면 뒤쪽 규칙이 빠진다.
 
-이 파일은 열 부분으로 되어 있다. 규칙 문장에 조각 파일 이름(`AX-CHECK.md` 등)이 나오면 이 파일에서는 아래 표에서 그 이름의 부분을 읽는다.
+이 파일은 열두 부분으로 되어 있다. 규칙 문장에 조각 파일 이름(`AX-CHECK.md` 등)이 나오면 이 파일에서는 아래 표에서 그 이름의 부분을 읽는다.
 
 | 부분 | 조각 파일 | 내용 | 적용 |
 | --- | --- | --- | --- |
@@ -18,6 +18,8 @@
 | 리팩토링 절차 | `REFACTOR.md` | 규격화와 리팩토링, 테스트가 없는 프로젝트, 코드 악취와 대응 기법 | 리팩토링·구조 변경, 표준 밖 스택 옮기기, 테스트가 없는 앱 |
 | DB 만들기와 연결 | `DATABASE.md` | 내 PC의 PostgreSQL, 연결(접속 정보, 연결 수, SSL), 테이블 구조 바꾸기, 데이터 넣기 | DB를 쓰는 기능을 만들거나 고칠 때 |
 | SQLite를 PostgreSQL로 옮기기 | `MIGRATE-SQLITE.md` | SQLite를 PostgreSQL로 옮기는 순서 | SQLite를 발견했을 때 |
+| MySQL·MariaDB를 PostgreSQL로 옮기기 | `MIGRATE-MYSQL.md` | MySQL·MariaDB를 PostgreSQL로 옮기는 순서 | MySQL·MariaDB를 발견했을 때 |
+| MongoDB를 PostgreSQL로 옮기기 | `MIGRATE-MONGODB.md` | MongoDB를 PostgreSQL로 옮기는 순서 | MongoDB를 발견했을 때 |
 
 ## 작업 방식
 
@@ -44,7 +46,9 @@
 | "검사해줘", "규칙 파일 기준으로 점검해줘", "안전 규칙 준수하도록 해줘", "규칙에 맞게 마이그레이션해줘" 등을 요청받음 · 새 앱의 첫 기능을 완성함 · 공유·배포 전 · 앱 코드가 있는데 `reports/`에 리포트가 없음 · 핸드오프를 안내해야 함 | `AX-CHECK.md` | 채점 방법, 리포트 양식, 검사 후 안내, 마이그레이션 대화, 리포트를 바탕으로 한 리팩토링, 핸드오프 안내 |
 | 리팩토링·구조 정리를 요청받음 · 리포트의 미달 기준을 고침 · 표준 밖 스택을 옮김 · 기능을 넣기 어려운 구조를 먼저 고침 · 테스트가 없는 앱의 구조를 바꿈 · 긴 함수·중복 코드 같은 코드 악취를 고침 | `REFACTOR.md` | 규격화와 리팩토링(고치는 순서, 큰 변경), 테스트가 없는 프로젝트(안전망 테스트), 코드 악취와 대응 기법 |
 | DB를 쓰는 기능을 만들거나 고침 · 테이블이나 열을 만들거나 바꿈 · DB 연결을 설정하거나 DB 오류를 고침 · 내 PC에 PostgreSQL을 준비함 · DB에 코드표나 업무 데이터를 넣음 | `DATABASE.md` | 내 PC의 PostgreSQL, 연결(접속 정보, 연결 수, SSL), 테이블 구조 바꾸기(마이그레이션), 데이터 넣기 |
-| SQLite를 쓴 흔적을 발견함(`sqlite3`·`better-sqlite3`·`sqlite-jdbc` 등 패키지, `.db`·`.sqlite` 파일, `sqlite:` 연결 문자열) · DB를 PostgreSQL로 바꿔 달라는 요청 | `MIGRATE-SQLITE.md` | SQLite를 PostgreSQL로 옮기기(찾기, 계획 확인, 내 PC의 PostgreSQL 준비, 스키마·데이터 옮기기, 확인) |
+| SQLite를 쓴 흔적을 발견함(`sqlite3`·`better-sqlite3`·`sqlite-jdbc` 등 패키지, `.db`·`.sqlite` 파일, `sqlite:` 연결 문자열) · SQLite를 쓰는 앱의 DB를 PostgreSQL로 바꿔 달라는 요청 | `MIGRATE-SQLITE.md` | SQLite를 PostgreSQL로 옮기기(찾기, 계획 확인, 내 PC의 PostgreSQL 준비, 스키마·데이터 옮기기, 확인) |
+| MySQL·MariaDB를 쓴 흔적을 발견함(`mysql2`·`mysqlclient`·`PyMySQL`·`mysql-connector-j`·`mariadb-java-client` 등 패키지, `mysql:`·`mariadb:` 연결 문자열, ORM의 MySQL 방언) · MySQL·MariaDB를 쓰는 앱의 DB를 PostgreSQL로 바꿔 달라는 요청 | `MIGRATE-MYSQL.md` | MySQL·MariaDB를 PostgreSQL로 옮기기(찾기, 계획 확인, 내 PC의 PostgreSQL 준비, 스키마·쿼리·데이터 옮기기, 확인) |
+| MongoDB를 쓴 흔적을 발견함(`mongodb`·`mongoose`·`pymongo`·Spring Data MongoDB 등 패키지, `mongodb:`·`mongodb+srv:` 연결 문자열) · MongoDB를 쓰는 앱의 DB를 PostgreSQL로 바꿔 달라는 요청 | `MIGRATE-MONGODB.md` | MongoDB를 PostgreSQL로 옮기기(찾기, 계획 확인, 내 PC의 PostgreSQL 준비, 컬렉션을 표로 바꾸기, 코드·데이터 옮기기, 확인) |
 | 코드를 읽거나 쓴다("스택 판별"로 정한 스택마다) | `STACK-TS.md` · `STACK-PY.md` · `STACK-JV.md` | TS 규칙 · PY 규칙 · JV 규칙 |
 
 ### 이런 규칙을 정한 이유
@@ -93,6 +97,7 @@
 - 표준 밖 스택(Streamlit, Gradio, Flask, Django, Express, 바닐라 JS(PY-8의 FastAPI + HTML 구조 제외), JSP, PHP 등)이면 표준 스택으로 옮기는 대상이다. 화면은 TS 규칙으로, 서버 로직은 PY 규칙으로 옮긴다. 화면이 표·입력 폼 위주면 FastAPI + HTML(PY-8)로 옮겨도 된다. 기존 서버가 Java·Kotlin이면 서버 로직은 JV 규칙으로 옮기고, 화면은 JV-8로 옮겨도 된다. 옮기기 전에 `REFACTOR.md`를 열어 "규격화와 리팩토링" 순서로 계획을 세우고, 무엇이 바뀌는지 쉬운 말로 설명한 뒤 확인을 받는다. 옮기기 전에도 보안 규칙(1~17번)은 그대로 적용한다.
 - 표준 밖 스택으로 새로 만들지 않는다. 사용자가 요청해도 표준 스택으로 만든다.
 - SQLite를 쓰는 앱은 PostgreSQL로 마이그레이션하는 대상이다. SQLite를 발견하면 `MIGRATE-SQLITE.md`를 열어 "SQLite를 PostgreSQL로 옮기기" 순서를 따른다(13번).
+- MySQL·MariaDB나 MongoDB를 쓰는 앱도 PostgreSQL로 마이그레이션하는 대상이다. MySQL·MariaDB를 발견하면 `MIGRATE-MYSQL.md`를, MongoDB를 발견하면 `MIGRATE-MONGODB.md`를 열어 그 순서를 따른다(13번).
 
 ### 작업 시작 전 확인
 
@@ -323,6 +328,7 @@
 - 앱허브 개발환경 빌드는 `Dockerfile`을 쓰지 않는다. 실행 명령은 `Procfile`(PY-10)이나 `package.json`의 `start`(TS-1)에 두고, 포트는 숫자로 고정하지 않고 환경 변수 `PORT`로 받는다(TS-1, PY-10, JV-10).
 - 그 밖의 폴더 구조는 사내 표준 템플릿을 따른다. 템플릿이 정해져 있지 않거나 찾을 수 없으면 스택 규칙의 구조를 쓰고, 임의로 바꾸지 않는다.
 - SQLite는 쓰지 않는다. 로컬 개발도 PostgreSQL로 한다. SQLite를 발견하면 `MIGRATE-SQLITE.md`를 열어 "SQLite를 PostgreSQL로 옮기기" 순서로 마이그레이션한다.
+- 앱의 DB로 MySQL·MariaDB·MongoDB도 쓰지 않는다. MySQL·MariaDB를 발견하면 `MIGRATE-MYSQL.md`를, MongoDB를 발견하면 `MIGRATE-MONGODB.md`를 열어 PostgreSQL로 마이그레이션한다.
 
 ### 14. 입력과 사용량에 기본 한도를 둔다
 
@@ -618,7 +624,7 @@ tests/
 - 입력 검증(9번)은 Pydantic 필드 제약(`Field(max_length=...)` 등)으로 한다.
 - DB는 SQLAlchemy 2.x(`select()` 방식)로 다룬다. 테이블 구조 변경은 Alembic 마이그레이션으로만 한다. `create_all`로 테이블을 만들지 않는다.
 - DB를 쓰는 기능을 만들거나 고치면 `DATABASE.md`를 열어 따른다. 접속 정보는 `core/config.py`가 환경 변수 `DB_HOST`·`DB_PORT`·`DB_NAME`·`DB_USER`·`DB_PASSWORD`에서 읽는다. `DATABASE_URL`은 쓰지 않는다.
-- SQLite에서 옮길 때는 드라이버를 PostgreSQL용(psycopg)으로 바꾸고 Alembic으로 PostgreSQL용 마이그레이션을 새로 만든다(`MIGRATE-SQLITE.md`의 "SQLite를 PostgreSQL로 옮기기").
+- SQLite에서 옮길 때는 드라이버를 PostgreSQL용(psycopg)으로 바꾸고 Alembic으로 PostgreSQL용 마이그레이션을 새로 만든다(`MIGRATE-SQLITE.md`의 "SQLite를 PostgreSQL로 옮기기"). MySQL·MariaDB는 `MIGRATE-MYSQL.md`, MongoDB는 `MIGRATE-MONGODB.md`를 연다.
 - DB 세션과 로그인 사용자는 `Depends`로 주입한다. 권한 확인 함수는 `core/security.py` 한 곳에 두고 모든 라우터가 `Depends`로 쓴다(10번).
 - 한 프로젝트 안에서 동기(`def`)와 비동기(`async def`) 방식을 섞지 않는다. 템플릿을 따르고, `async def` 안에서 동기 DB 드라이버나 블로킹 호출을 쓰지 않는다.
 - 외부 HTTP 호출은 httpx로 하고 timeout을 반드시 지정한다(14번).
@@ -822,7 +828,7 @@ src/test/...           # main과 같은 패키지 구조
 - 입력 검증(9번)은 Jakarta Bean Validation(`@Valid`, `@NotBlank`, `@Size` 등)으로 한다.
 - DB는 Spring Data JPA로 다룬다. 직접 쿼리가 필요하면 `@Query`에 파라미터를 바인딩한다. 테이블 구조 변경은 Flyway 마이그레이션으로만 하고, 운영에서는 `spring.jpa.hibernate.ddl-auto=validate`로 둔다(`create`·`update` 금지).
 - DB를 쓰는 기능을 만들거나 고치면 `DATABASE.md`를 열어 따른다. 접속 정보는 `application.yml`에서 환경 변수 `DB_HOST`·`DB_PORT`·`DB_NAME`·`DB_USER`·`DB_PASSWORD`로 읽고, `DB_SSLMODE`를 주소의 `sslmode`에 넣는다. `DATABASE_URL`은 쓰지 않는다.
-- SQLite에서 옮길 때는 JDBC 드라이버와 Hibernate 방언을 PostgreSQL용으로 바꾸고 Flyway로 PostgreSQL용 마이그레이션을 새로 만든다(`MIGRATE-SQLITE.md`의 "SQLite를 PostgreSQL로 옮기기").
+- SQLite에서 옮길 때는 JDBC 드라이버와 Hibernate 방언을 PostgreSQL용으로 바꾸고 Flyway로 PostgreSQL용 마이그레이션을 새로 만든다(`MIGRATE-SQLITE.md`의 "SQLite를 PostgreSQL로 옮기기"). MySQL·MariaDB는 `MIGRATE-MYSQL.md`, MongoDB는 `MIGRATE-MONGODB.md`를 연다.
 - 의존성은 생성자 주입만 쓴다. 필드에 `@Autowired`를 붙이지 않는다.
 - 인증·권한은 Spring Security로 처리한다. 권한 확인은 `common/security/`의 한 곳에 두고 `@PreAuthorize` 등으로 모든 조회 경로에 적용한다(10번).
 - 오류는 `@RestControllerAdvice`에서 공통 응답으로 바꾼다. `server.error.include-stacktrace=never`, `server.error.include-message=never`로 둔다.
@@ -1003,7 +1009,7 @@ management:
 
 ### 검사 후 안내
 
-검사에서 SQLite를 쓴 흔적(공통 13번 미달)이 나오면 리포트에 적고, 고치는 방법으로 "SQLite를 PostgreSQL로 옮기기"(`MIGRATE-SQLITE.md`)를 안내한다.
+검사에서 SQLite를 쓴 흔적(공통 13번 미달)이 나오면 리포트에 적고, 고치는 방법으로 "SQLite를 PostgreSQL로 옮기기"(`MIGRATE-SQLITE.md`)를 안내한다. MySQL·MariaDB를 쓴 흔적이면 `MIGRATE-MYSQL.md`, MongoDB를 쓴 흔적이면 `MIGRATE-MONGODB.md`를 같은 방법으로 안내한다.
 
 점수와 리포트 경로를 알리고, 핸드오프 기준을 채우지 못했으면 아래 문장으로 묻는다. 사용자가 답하기 전에는 리팩토링을 시작하지 않는다. 마이그레이션 요청으로 시작했으면 이미 동의한 것이므로 묻지 않고 "마이그레이션 대화"를 따른다.
 
@@ -1285,7 +1291,7 @@ spring:
 
 - 코드·설정·파일에서 SQLite를 쓴 흔적을 발견했다. SQLite 드라이버·패키지(`sqlite3`, `better-sqlite3`, `sqlite-jdbc` 등), `.db`·`.sqlite` 파일, `sqlite:` 연결 문자열, ORM의 SQLite 방언 설정이 대상이다.
 - AX 검사에서 SQLite 때문에 공통 13번이 미달이다.
-- 사용자가 DB를 PostgreSQL로 바꿔 달라고 요청했다.
+- 사용자가 SQLite를 쓰는 앱의 DB를 PostgreSQL로 바꿔 달라고 요청했다.
 
 작업 방식(`WORKFLOW.md`)·공통 규칙(`SECURITY.md`)·커밋 규칙(`COMMIT.md`)과 해당 스택 규칙을 함께 적용한다. 이 부분은 그 규칙을 대신하지 않는다. DB 전환은 큰 변경이므로 `REFACTOR.md`와 `DATABASE.md`도 함께 연다.
 
@@ -1297,3 +1303,118 @@ spring:
 4. 스키마 옮기기: ORM 방언과 드라이버를 PostgreSQL용으로 바꾸고, Alembic(PY-3)이나 Flyway(JV-3)로 PostgreSQL용 마이그레이션을 새로 만든다. 만드는 방법은 `DATABASE.md`의 "테이블 구조 바꾸기"를 따른다. SQLite와 달라서 깨지기 쉬운 것을 점검한다: 날짜·시간 타입, 불리언, 자동 증가 ID, 대소문자 구분 비교, SQLite 전용 문법.
 5. 데이터 옮기기: 기존 `.db`에 남길 데이터가 있으면 PostgreSQL로 옮기고, 테이블별 건수를 옮기기 전과 비교해 사용자에게 알린다. 원본 `.db` 파일은 지우지 않고 보관·삭제를 사용자에게 맡긴다. `.db` 파일은 커밋하지 않는다(3번).
 6. 확인: 앱 실행과 테스트를 PostgreSQL로 돌려 통과를 확인한다. 통과하면 SQLite 의존성, 설정, 안 쓰는 코드를 지우고 `README.md`에 DB 실행 방법과 `DB_HOST`·`DB_PORT`·`DB_NAME`·`DB_USER`·`DB_PASSWORD` 항목을 적는다.
+
+## MySQL·MariaDB를 PostgreSQL로 옮기기
+
+이 부분은 MySQL이나 MariaDB를 쓰는 앱을 PostgreSQL로 옮기는 순서다. 아래 상황이 되면 처음부터 끝까지 읽고 그대로 따른다.
+
+- 코드·설정·파일에서 앱의 DB로 MySQL이나 MariaDB를 쓴 흔적을 발견했다. 드라이버·패키지(`mysql2`, `mysqlclient`, `PyMySQL`, `aiomysql`, `mysql-connector-j`, `mariadb-java-client` 등), `mysql:`·`mariadb:`로 시작하는 연결 문자열(`mysql+pymysql:`, `jdbc:mysql:` 포함), ORM의 MySQL 방언 설정, `compose.yaml`의 `mysql`·`mariadb` 이미지가 대상이다.
+- AX 검사에서 MySQL·MariaDB 때문에 공통 13번이 미달이다.
+- 사용자가 MySQL·MariaDB를 쓰는 앱의 DB를 PostgreSQL로 바꿔 달라고 요청했다.
+
+작업 방식(`WORKFLOW.md`)·공통 규칙(`SECURITY.md`)·커밋 규칙(`COMMIT.md`)과 해당 스택 규칙을 함께 적용한다. 이 부분은 그 규칙을 대신하지 않는다. DB 전환은 큰 변경이므로 `REFACTOR.md`와 `DATABASE.md`도 함께 연다.
+
+13번에 따라 앱의 DB는 PostgreSQL만 쓴다. MySQL·MariaDB를 쓰는 앱은 사용자가 따로 요청하지 않아도 에이전트가 아래 순서로 PostgreSQL로 옮긴다. 사용자는 개발자가 아닐 수 있으므로 명령과 설정은 에이전트가 실행하고, 사용자에게는 결과와 확인이 필요한 것만 쉬운 말로 알린다. DB 전환은 `REFACTOR.md`의 "규격화와 리팩토링"이 말하는 큰 변경이므로 한 단계씩 하고 단계마다 테스트를 실행한 뒤 커밋한다.
+
+1. 찾기: MySQL·MariaDB를 쓴 흔적을 찾는다. 위의 드라이버·패키지, 연결 문자열, ORM 방언 설정과 함께 직접 쓴 쿼리, 표 정의(`.sql` 파일, 마이그레이션 파일, ORM 모델), DB 안에 만든 프로시저·트리거·이벤트·뷰가 대상이다. 찾으면 어디에 쓰이는지와 데이터가 들어 있는지를 쉬운 말로 알린다.
+   - 이 앱이 자기 데이터를 저장하는 DB만 옮긴다. 다른 사내 시스템의 MySQL을 읽기만 하는 연결이거나 다른 앱이 같은 DB를 함께 쓰고 있으면 옮기지 말고 사용자에게 알리고 묻는다.
+   - Next.js나 표준 밖 서버(Express 등)가 DB에 직접 접근하면 그 코드는 백엔드로 옮기는 대상이다(TS-4, `WORKFLOW.md`의 "스택 판별"). DB 전환과 한 번에 섞지 말고 계획에서 단계를 나눈다.
+2. 계획 설명과 확인: 무엇이 바뀌는지(DB 종류, 연결 설정, 표 정의, 쿼리, 데이터 이동)와 사용자가 할 일을 설명하고 확인을 받은 뒤 시작한다. 확인 없이 데이터를 지우거나 덮어쓰지 않는다(7번).
+   - 옮길 표의 수, 표마다 데이터를 옮길지, 기존 DB에 접속할 수 있는지를 함께 정한다. 개인정보가 든 표가 있으면 어떤 항목인지 알린다(4번).
+   - 기존 DB를 지금도 쓰고 있으면 언제 사용을 멈추고 마지막으로 옮길지 정한다. 옮기는 동안 새로 저장한 데이터는 빠질 수 있다.
+3. 내 PC의 PostgreSQL 준비: `DATABASE.md`를 열어 "내 PC에서 개발하기"대로 PostgreSQL 18을 켜고, "연결"대로 접속 정보를 읽게 한다. 명령은 에이전트가 안내하거나 실행한다.
+4. 스키마 옮기기: 아래 순서로 한다. 표를 만드는 방법은 `DATABASE.md`의 "테이블 구조 바꾸기"를 따른다.
+   - ① 드라이버: MySQL 드라이버를 PostgreSQL용으로 바꾼다. Python은 psycopg, Java·Kotlin은 `org.postgresql:postgresql`이다. Flyway를 쓰면 `flyway-mysql`을 `flyway-database-postgresql`로 바꾼다.
+   - ② 표 정의: 타입과 문법을 PostgreSQL에 맞게 옮긴다.
+     - `AUTO_INCREMENT` → 자동 증가 열 `GENERATED BY DEFAULT AS IDENTITY`. `ALWAYS`로 만들면 5번에서 기존 ID를 그대로 넣을 수 없다.
+     - `TINYINT(1)`·`BIT(1)` → `boolean`. 0과 1 말고 다른 값이 들어 있으면 `smallint`로 둔다. 그 밖의 `TINYINT`는 `smallint`다.
+     - `INT UNSIGNED` → `bigint`, `BIGINT UNSIGNED` → `numeric(20,0)`. 실제 값이 `bigint` 범위 안이면 `bigint`로 해도 된다. 음수를 막던 열이면 `CHECK (열 >= 0)`을 둔다.
+     - `DATETIME` → `timestamp`, `TIMESTAMP` → `timestamptz`. `DATETIME`에는 시간대가 없으므로 어느 시간대로 저장했는지(한국 시간인지 UTC인지) 코드에서 확인해 `README.md`에 적는다.
+     - `DOUBLE` → `double precision`, `DECIMAL` → `numeric`(자릿수 그대로), `JSON` → `jsonb`, `BLOB` 계열 → `bytea`, `TINYTEXT`·`MEDIUMTEXT`·`LONGTEXT` → `text`, `YEAR` → `smallint`.
+     - `ENUM` → `text`와 `CHECK (열 IN (…))`. `SET` → 따로 표.
+     - 백틱으로 감싼 이름 → 감싸지 않은 소문자 이름. `user`·`order`처럼 PostgreSQL 예약어인 이름은 `users`·`orders`처럼 바꾸고 코드도 함께 고친다.
+     - `ENGINE`·`CHARSET`·`COLLATE` 설정은 지운다. 표 안에 적은 `KEY`는 `CREATE INDEX`로 옮긴다. 인덱스 이름은 표가 달라도 겹칠 수 없다.
+     - 외래 키 열에는 인덱스를 따로 만든다. MySQL은 자동으로 만들지만 PostgreSQL은 만들지 않는다.
+     - `ON UPDATE CURRENT_TIMESTAMP`는 PostgreSQL에 없다. 수정 시각은 ORM 설정(SQLAlchemy `onupdate`, JPA `@UpdateTimestamp`)으로 채운다.
+     - `FULLTEXT` 인덱스는 PostgreSQL에 없다. 쓸 수 있는 확장(`DATABASE.md`의 확장 목록) 안에서 `pg_trgm` 같은 방법으로 바꾼다.
+   - ③ 쿼리: MySQL에만 있는 문법과, 문법은 같아도 결과가 달라지는 것을 바꾼다.
+     - `LIMIT a, b` → `LIMIT b OFFSET a`(순서가 바뀐다).
+     - `ON DUPLICATE KEY UPDATE` → `ON CONFLICT (유일 열) DO UPDATE SET 열 = EXCLUDED.열`. `INSERT IGNORE` → `ON CONFLICT DO NOTHING`. `REPLACE INTO`도 `ON CONFLICT`로 바꾸되, 행을 지우고 다시 넣던 동작에 기대는 코드가 있는지 본다.
+     - `IFNULL` → `COALESCE`, `IF(a, b, c)` → `CASE WHEN a THEN b ELSE c END`, `GROUP_CONCAT` → `string_agg`, `DATE_FORMAT` → `to_char`, `DATE_ADD` → `+ interval`, `LAST_INSERT_ID()` → `RETURNING id`.
+     - 대소문자: MySQL은 보통 `=`·`LIKE`·유일 제약에서 대소문자를 가리지 않지만 PostgreSQL은 가린다. 이메일·아이디·검색처럼 가리지 않아야 하는 곳은 양쪽을 `lower()`로 감싸거나 `ILIKE`를 쓰고, 유일 제약은 `lower(열)` 유일 인덱스로 만든다.
+     - 정렬: 오름차순에서 빈 값(NULL)이 MySQL은 맨 앞, PostgreSQL은 맨 뒤에 온다. 순서가 중요하면 `NULLS FIRST`를 적는다.
+     - 나눗셈: 정수끼리 나누면 MySQL은 소수, PostgreSQL은 정수가 나온다. 소수가 필요하면 `numeric`으로 바꿔 나눈다.
+     - 묶기: `GROUP BY`에 없는 열을 집계 없이 `SELECT`에 쓰면 오류가 난다.
+     - 비교: `boolean` 열을 `= 1`로, 숫자 열을 문자 타입 값으로 비교하면 오류가 난다. 타입을 맞춘다. 문자열은 큰따옴표가 아니라 작은따옴표로 감싼다.
+     - 오류 처리: PostgreSQL은 트랜잭션 안에서 쿼리 하나가 실패하면 되돌리기 전까지 다음 쿼리도 실패한다. 중복 오류를 잡고 이어 가는 코드는 `ON CONFLICT`나 세이브포인트로 바꾼다.
+     - 프로시저·트리거·이벤트는 그대로 옮기지 않는다. 업무 로직은 백엔드 코드로 옮긴다.
+   - ④ ORM: ORM을 쓰면 DB 종류 설정(방언)을 PostgreSQL로 바꾼다. 모델에서 MySQL 전용 타입(`sqlalchemy.dialects.mysql` 등)과 `columnDefinition`을 바꾸고, 쿼리는 직접 쓴 것(`text()`, `nativeQuery` 등)만 ③대로 고친다. 스택 규칙에 없는 ORM이면 스택 규칙의 ORM(PY-3, JV-3)으로 옮긴다.
+   - ⑤ 마이그레이션: Alembic(PY-3)이나 Flyway(JV-3)로 PostgreSQL용 첫 마이그레이션 파일을 새로 만들고, 빈 DB에 적용해 표가 모두 생기는지 확인한다. MySQL용 옛 마이그레이션 파일은 PostgreSQL에서 실행되지 않게 마이그레이션 폴더에서 뺀다. PostgreSQL에 적용한 적이 없는 파일이고 커밋 기록에 남아 있다. 배포 때 적용하는 방법은 `DATABASE.md`의 표를 따른다.
+5. 데이터 옮기기: 남길 데이터가 있으면 한 번 쓰는 스크립트로 옮긴다. 표는 4번에서 만든 것을 쓰고, 옮기는 도구가 표를 새로 만들게 하지 않는다.
+   - 기존 DB는 읽기만 한다. 쓰기 권한이 없는 계정이 있으면 그 계정을 쓴다. 접속 정보는 사용자가 `.env`에 `MYSQL_HOST`·`MYSQL_USER`·`MYSQL_PASSWORD`처럼 앱의 `DB_*`와 다른 이름으로 직접 넣게 하고, 대화에 붙여 넣게 하지 않는다(1번).
+   - 스크립트와 에이전트는 실제 값을 화면·로그에 출력하지 않는다. 표 이름, 건수, 문제가 있는 행의 ID만 남긴다(2번, 12번).
+   - 다른 표가 가리키는 표(부모)부터 넣는다. 몇백~몇천 행씩 나눠 읽고 쓴다. 기존 ID를 그대로 넣어 표 사이의 연결을 지킨다.
+   - 옮기면서 값을 바꾼다: 0·1 → `boolean`, `0000-00-00` 날짜 → 빈 값(NULL), 문자열 속 NUL 문자 → 제거. 연결 문자 집합은 `utf8mb4`로 하고, `TIMESTAMP`를 읽는 연결의 시간대는 UTC로 맞춘다. 바꿀 수 없는 행은 조용히 버리지 말고 건수와 이유를 사용자에게 알린다.
+   - 다 넣은 뒤 자동 증가 번호를 표마다 맞춘다. 맞추지 않으면 새로 저장할 때 ID가 겹쳐 실패한다.
+
+     ```sql
+     SELECT setval(pg_get_serial_sequence('users', 'id'), COALESCE(max(id), 1), max(id) IS NOT NULL) FROM users;
+     ```
+
+   - 테이블별 건수를 옮기기 전과 비교하고, 금액·수량 열의 합계와 날짜 열의 최솟값·최댓값도 맞는지 확인해 사용자에게 알린다. 다르면 원인을 찾은 뒤 다시 옮긴다. 다시 옮기려고 내 PC의 PostgreSQL을 비울 때도 확인을 받는다(7번).
+   - 내 PC에 옮긴 데이터는 서버로 가지 않는다. 서버에 필요한 데이터는 `DATABASE.md`의 "데이터 넣기"대로 환경마다 넣는다. 마이그레이션 파일에는 코드표와 설정값만 넣는다.
+   - 기존 DB와 내보낸 파일은 지우지 않고 보관·삭제를 사용자에게 맡긴다. 내보낸 파일(`.sql`·`.csv` 등)은 커밋하지 않는다(3번).
+6. 확인: 앱 실행과 테스트를 PostgreSQL로 돌려 통과를 확인한다. 로그인, 검색, 목록 정렬, 합계, 중복 저장처럼 ③에서 결과가 달라질 수 있는 기능은 옮기기 전과 비교한다. 통과하면 MySQL 의존성, 설정, `MYSQL_*` 항목, 옮기는 스크립트, 안 쓰는 코드를 지우고 `README.md`에 DB 실행 방법과 `DATABASE.md`의 "연결"이 정한 환경 변수 항목을 적는다.
+
+## MongoDB를 PostgreSQL로 옮기기
+
+이 부분은 MongoDB를 쓰는 앱을 PostgreSQL로 옮기는 순서다. 아래 상황이 되면 처음부터 끝까지 읽고 그대로 따른다.
+
+- 코드·설정·파일에서 앱의 DB로 MongoDB를 쓴 흔적을 발견했다. 드라이버·ODM(`mongodb`, `mongoose`, `pymongo`, `motor`, `beanie`, `mongoengine`, Spring Data MongoDB 등), `mongodb:`·`mongodb+srv:`로 시작하는 연결 문자열, ORM의 MongoDB 설정(Prisma `provider = "mongodb"` 등), `compose.yaml`의 `mongo` 이미지가 대상이다.
+- AX 검사에서 MongoDB 때문에 공통 13번이 미달이다.
+- 사용자가 MongoDB를 쓰는 앱의 DB를 PostgreSQL로 바꿔 달라고 요청했다.
+
+작업 방식(`WORKFLOW.md`)·공통 규칙(`SECURITY.md`)·커밋 규칙(`COMMIT.md`)과 해당 스택 규칙을 함께 적용한다. 이 부분은 그 규칙을 대신하지 않는다. DB 전환은 큰 변경이므로 `REFACTOR.md`와 `DATABASE.md`도 함께 연다.
+
+13번에 따라 앱의 DB는 PostgreSQL만 쓴다. MongoDB를 쓰는 앱은 사용자가 따로 요청하지 않아도 에이전트가 아래 순서로 PostgreSQL로 옮긴다. MongoDB는 표가 아니라 문서(항목이 저마다 다를 수 있는 묶음)로 저장하므로 표를 새로 설계하고 DB를 쓰는 코드를 거의 모두 바꿔야 한다. 일이 많으므로 2번의 확인을 받기 전에는 고치지 않는다. 사용자는 개발자가 아닐 수 있으므로 명령과 설정은 에이전트가 실행하고, 사용자에게는 결과와 확인이 필요한 것만 쉬운 말로 알린다. DB 전환은 `REFACTOR.md`의 "규격화와 리팩토링"이 말하는 큰 변경이므로 한 단계씩 하고 단계마다 테스트를 실행한 뒤 커밋한다.
+
+1. 찾기: MongoDB를 쓴 흔적을 찾는다. 위의 드라이버·ODM, 연결 문자열, 설정과 함께 컬렉션(문서를 모아 둔 단위)마다 모델 정의, 읽고 쓰는 코드, 인덱스를 찾는다. 찾으면 어디에 쓰이는지와 데이터가 들어 있는지를 쉬운 말로 알린다.
+   - 이 앱이 자기 데이터를 저장하는 DB만 옮긴다. 다른 사내 시스템의 MongoDB를 읽기만 하는 연결이거나 다른 앱이 같은 DB를 함께 쓰고 있으면 옮기지 말고 사용자에게 알리고 묻는다.
+   - 모델 정의와 실제 문서는 다를 수 있다. 기존 DB에 접속할 수 있으면 컬렉션마다 필드 이름, 타입, 그 필드가 있는 문서의 수를 세는 스크립트로 실제 모양을 확인한다. 값은 출력하지 않는다(2번, 12번).
+   - 표로 바로 옮길 수 없는 기능을 쓰는지 본다: 파일 저장(GridFS), 자동 만료(TTL 인덱스), 변경 알림(change stream), 전문 검색·위치 검색·벡터 검색.
+   - Next.js나 표준 밖 서버(Express 등)가 DB에 직접 접근하면 그 코드는 백엔드로 옮기는 대상이다(TS-4, `WORKFLOW.md`의 "스택 판별"). 계획에 함께 넣는다.
+2. 계획 설명과 확인: 바꿀 컬렉션의 수와 범위(고칠 화면과 기능)를 먼저 알리고, 무엇이 바뀌는지(DB 종류, 연결 설정, 저장 구조, 코드, 데이터 이동)와 사용자가 할 일을 설명해 확인을 받은 뒤 시작한다. 확인 없이 데이터를 지우거나 덮어쓰지 않는다(7번).
+   - `컬렉션 | 문서 수 | 만들 표 | 쓰는 기능 | 데이터를 옮길지` 표로 정리해 보여 준다. 개인정보가 든 컬렉션이 있으면 어떤 항목인지 알린다(4번).
+   - 서로 연결된 컬렉션을 묶어 옮기는 순서를 정한다. 한 번에 전부 바꾸지 않고 묶음 하나씩 4번을 하고 테스트한다.
+   - 기존 DB를 지금도 쓰고 있으면 언제 사용을 멈추고 마지막으로 옮길지 정한다. 옮기는 동안 새로 저장한 데이터는 빠질 수 있다.
+3. 내 PC의 PostgreSQL 준비: `DATABASE.md`를 열어 "내 PC에서 개발하기"대로 PostgreSQL 18을 켜고, "연결"대로 접속 정보를 읽게 한다. 명령은 에이전트가 안내하거나 실행한다.
+4. 스키마 옮기기: 아래 순서로 한다. 표는 Alembic(PY-3)이나 Flyway(JV-3) 마이그레이션 파일로 만들고, 방법은 `DATABASE.md`의 "테이블 구조 바꾸기"를 따른다.
+   - ① 표 정하기: 컬렉션마다 표를 정한다. 문서를 통째로 `jsonb` 열 하나에 넣지 않는다. 그러면 타입 확인, 유일 제약, 표 사이의 연결을 DB가 지켜 주지 못한다.
+     - 늘 함께 읽는 값 → 한 표의 열. 문서 안에 하나만 든 문서(예: 주소)도 열로 펼친다.
+     - 문서의 배열(예: 주문 안의 주문 항목) → 따로 표. 부모 표를 가리키는 외래 키를 두고, 순서가 뜻이 있으면 순서 열(`position`)을 둔다.
+     - 값의 배열(예: 태그) → 검색하거나 세는 값이면 따로 표, 보여 주기만 하면 `jsonb` 열.
+     - 문서마다 모양이 다르고 통째로만 읽고 쓰는 값(외부 서비스 응답, 화면 설정 등) → `jsonb` 열. 검색 조건, 정렬, 합계, 권한 확인에 쓰는 값은 `jsonb` 안에 두지 않고 열로 뺀다.
+     - 다른 컬렉션을 가리키는 값(`ref`, `DBRef`, ID를 담은 필드) → 외래 키. 여러 개끼리 서로 가리키면 연결 표를 만든다.
+     - `_id`가 `ObjectId`면 24자 문자열 그대로 `text` 기본 키로 옮긴다. 다른 문서의 참조와 이미 공유한 주소가 그대로 맞는다. 새로 만드는 행의 ID는 `DEFAULT gen_random_uuid()::text`로 만든다. `_id`가 숫자나 UUID면 그 타입을 쓴다.
+     - 타입: 날짜 → `timestamptz`, 정수 → `integer`나 `bigint`, 소수 → `double precision`, 금액과 `Decimal128` → `numeric`, 이진 데이터 → `bytea`. 한 필드에 타입이 섞여 있으면 하나로 정하고 바꾸는 방법을 적어 둔다.
+     - 모든 문서에 있고 빈 값이 없는 필드만 `NOT NULL`로 둔다. 모델의 필수·기본값·허용 값 설정은 `NOT NULL`·`DEFAULT`·`CHECK`와 입력 검증(9번)으로 옮긴다.
+     - 인덱스와 유일 제약을 다시 만든다. 유일 제약이 있는 열에 빈 값이 여럿이어도 PostgreSQL은 막지 않는다. 막아야 하면 `NOT NULL`을 함께 둔다. 외래 키 열에는 인덱스를 따로 만든다.
+     - 바로 옮길 수 없는 기능: 파일은 17번대로 파일 저장 위치에 두고 DB에는 정보만 둔다. 자동 만료는 만료 시각 열을 두고 조회할 때 지난 것을 뺀다. 검색은 `DATABASE.md`의 확장 목록 안에서 바꾼다. 대신할 방법이 없으면 멈추고 사용자에게 알린다.
+   - ② 코드 바꾸기: 드라이버·ODM 코드를 PostgreSQL용 ORM으로 바꾼다. Python은 SQLAlchemy와 psycopg(PY-3), Java·Kotlin은 Spring Data JPA(JV-3)를 쓴다. DB를 쓰는 코드는 repository로 모은다.
+     - `populate`·`$lookup` → 조인, `$group` → `GROUP BY`, `$push`·`$pull` → 자식 표에 행 넣기·지우기, `$regex` 대소문자 무시 → `ILIKE`. 사용자가 넣은 검색어의 `%`·`_`는 이스케이프한다.
+     - `$inc` → `UPDATE … SET n = n + 1`, `upsert` → `ON CONFLICT DO UPDATE`, `findOneAndUpdate` → `UPDATE … RETURNING`. 읽은 뒤 계산해서 저장하는 코드로 바꾸지 않는다. 동시에 들어온 요청의 변경이 사라진다.
+     - 문서 하나를 저장하던 일이 여러 표에 저장하는 일이 되면 트랜잭션 하나로 묶는다. 도중에 실패했을 때 일부만 남지 않게 한다.
+     - 목록을 읽을 때 자식 표를 행마다 따로 조회하지 않는다. 조인이나 한 번에 읽기(SQLAlchemy `selectinload`, JPA `@EntityGraph`)를 쓴다.
+     - ODM이 저장 전후에 하던 일(비밀번호 해시, 수정 시각, 가상 필드, 응답에서 필드 빼기)을 빠짐없이 옮긴다. 응답에서 빼던 필드가 다시 나가지 않는지 확인한다(4번).
+     - API 응답의 모양(`_id`, 안에 든 배열 등)은 그대로 둔다. 바꿔야 하면 화면 코드와 함께 바꾼다.
+     - 정렬: 오름차순에서 빈 값이 MongoDB는 맨 앞, PostgreSQL은 맨 뒤에 온다. 순서가 중요하면 `NULLS FIRST`를 적는다.
+5. 데이터 옮기기: 남길 데이터가 있으면 한 번 쓰는 스크립트로 4번에서 만든 표에 옮긴다.
+   - 기존 DB는 읽기만 한다. 쓰기 권한이 없는 계정이 있으면 그 계정을 쓴다. 접속 정보는 사용자가 `.env`의 `MONGODB_URI`에 직접 넣게 하고, 대화에 붙여 넣게 하지 않는다(1번).
+   - 스크립트와 에이전트는 실제 값을 화면·로그에 출력하지 않는다. 컬렉션 이름, 건수, 문제가 있는 문서의 `_id`만 남긴다(2번, 12번).
+   - 다른 표가 가리키는 표(부모)부터 넣고 자식 표는 그 뒤에 넣는다. 몇백~몇천 건씩 나눠 읽고 쓴다. 문서 하나에서 나온 행은 한 트랜잭션에 넣는다.
+   - 없는 필드와 `null`은 빈 값(NULL)으로 넣는다. MongoDB의 날짜는 UTC이므로 UTC로 읽어 넣는다. 문자열 속 NUL 문자는 제거한다.
+   - 정한 타입과 맞지 않거나, 가리키는 문서가 없거나, 유일 제약에 걸리는 문서는 조용히 버리거나 고치지 않는다. 건수와 이유를 사용자에게 알리고 어떻게 할지 정한다.
+   - 컬렉션의 문서 수와 표의 행 수, 배열 길이의 합과 자식 표의 행 수를 비교하고, 금액·수량의 합계도 맞는지 확인해 사용자에게 알린다. 다르면 원인을 찾은 뒤 다시 옮긴다. 다시 옮기려고 내 PC의 PostgreSQL을 비울 때도 확인을 받는다(7번).
+   - 내 PC에 옮긴 데이터는 서버로 가지 않는다. 서버에 필요한 데이터는 `DATABASE.md`의 "데이터 넣기"대로 환경마다 넣는다. 마이그레이션 파일에는 코드표와 설정값만 넣는다.
+   - 기존 DB와 내보낸 파일은 지우지 않고 보관·삭제를 사용자에게 맡긴다. 내보낸 파일(`.json`·`.bson`·`.csv` 등)은 커밋하지 않는다(3번).
+6. 확인: 앱 실행과 테스트를 PostgreSQL로 돌려 통과를 확인한다. 목록·상세·검색·합계·저장처럼 표가 나뉜 기능은 API 응답을 옮기기 전과 비교한다. 통과하면 MongoDB 의존성, 설정, `MONGODB_URI` 항목, 옮기는 스크립트, 안 쓰는 코드를 지우고 `README.md`에 DB 실행 방법과 `DATABASE.md`의 "연결"이 정한 환경 변수 항목, 컬렉션이 어느 표가 되었는지를 적는다.

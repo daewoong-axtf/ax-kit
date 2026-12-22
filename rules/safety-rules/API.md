@@ -155,6 +155,8 @@ Host: daewoong-axtf.github.io
 | `REFACTOR.md` | 리팩토링 절차 — 규격화와 리팩토링, 테스트가 없는 프로젝트, 코드 악취와 대응 기법 | 리팩토링·구조 변경, 표준 밖 스택 옮기기, 테스트가 없는 앱 (3.0.0부터) |
 | `DATABASE.md` | DB 만들기와 연결 — 내 PC의 PostgreSQL, 연결, 테이블 구조 바꾸기, 데이터 넣기 | DB를 쓰는 기능을 만들거나 고칠 때 (3.1.0에는 없고 그 뒤에 더해졌다) |
 | `MIGRATE-SQLITE.md` | SQLite를 PostgreSQL로 옮기기 | SQLite를 발견했을 때 (3.0.0부터) |
+| `MIGRATE-MYSQL.md` | MySQL·MariaDB를 PostgreSQL로 옮기기 | MySQL·MariaDB를 발견했을 때 (4.0.0에는 없고 그 뒤에 더해졌다) |
+| `MIGRATE-MONGODB.md` | MongoDB를 PostgreSQL로 옮기기 | MongoDB를 발견했을 때 (4.0.0에는 없고 그 뒤에 더해졌다) |
 
 ### Response `200 OK`
 
