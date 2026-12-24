@@ -20,6 +20,7 @@
       "release-type": "node",
       "component": "server-logger",
       "package-name": "server-logger",
+      "initial-version": "1.0.0",
       "extra-files": [{ "type": "generic", "path": "src/log.ts" }]
     },
     "rules/safety-rules": {

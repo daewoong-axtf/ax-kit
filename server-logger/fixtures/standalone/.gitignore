@@ -1,0 +1,4 @@
+# tests/standalone.test.ts가 만드는 것
+.next/
+next-env.d.ts
+lib/server/ax-server-logger.ts

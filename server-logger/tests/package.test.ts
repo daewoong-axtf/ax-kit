@@ -30,3 +30,11 @@ test("package.json은 src/log.ts를 내보낸다", () => {
   assert.deepEqual(pkg.files, ["src/log.ts"]);
   assert.equal(pkg.private, true, "GitHub Packages · npm에 올리지 않는다 (README 전달 방식)");
 });
+
+test("register는 process.env.NEXT_RUNTIME을 글자 그대로 읽는다 — Next.js가 빌드 때 바꿔 넣는 식이다 (standalone server.js는 실행 중에 채우지 않는다, PR #101 리뷰 B-1)", () => {
+  assert.match(source, /\bprocess\.env\.NEXT_RUNTIME\b/);
+  // 변수를 거친 읽기(env.NEXT_RUNTIME · env["NEXT_RUNTIME"])는 주입한 env(options.env)일 때만 허용한다
+  const indirect = source.match(/(?<!process\.)(?<!options\.)\benv(\.NEXT_RUNTIME|\[["']NEXT_RUNTIME["']\])/g) ?? [];
+  assert.deepEqual(indirect, []);
+  assert.doesNotMatch(source, /const\s*\{[^}]*NEXT_RUNTIME[^}]*\}\s*=\s*process\.env/);
+});

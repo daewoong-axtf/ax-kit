@@ -11,7 +11,8 @@
  *   (https://cloud.google.com/error-reporting/docs/formatting-error-messages)
  * 서버 코드(instrumentation · Route Handler · 서버 컴포넌트 · "use cache")의 Node 런타임에서만 쓴다. 브라우저 코드는 console을 그대로 쓴다.
  *
- * 가리기는 칸 이름(token · cookie · email 등)으로만 한다. message · error.message · stack_trace는 그대로 싣는다.
+ * 가리기는 칸 이름(token · cookie · email 등)으로 한다. 칸 안의 URL은 쿼리 · # 뒤를 뺀다.
+ * message · error.message · stack_trace와 문자열 값은 그대로 싣는다.
  * 그러니 이름 · 메일 · 사번 같은 값을 메시지에 넣지 않는다. 서버에서 BE를 부르게 되면 오류 메시지에 응답 본문을 넣지 않는다.
  *
  * 한 파일로 둔다(import 없음). 받는 저장소가 이 파일 하나만 복사해 vitest · node --test(타입 지우기) · next build에서 그대로 쓴다.
@@ -64,11 +65,23 @@ export interface LoggerOptions {
 export type Env = Partial<Record<string, string | undefined>>;
 
 /**
- * 값을 싣지 않는 칸 이름. 머리 · 쿠키 · 토큰 · 접속 키 · 비밀값 · 메일
- * (SSOT AUTH-04 · AUTH-05: 토큰은 백엔드가 쥔다). 칸 이름의 일부만 맞아도 가린다(accessToken · ownerEmail)
+ * 값을 싣지 않는 칸 이름. 머리 · 쿠키 · 토큰 · 접속 키 · 서명 키 · 비밀값 · 메일 · 전화 · 주민번호
+ * (SSOT AUTH-04 · AUTH-05: 토큰은 백엔드가 쥔다). 칸 이름의 일부만 맞아도 가린다(accessToken · ownerEmail).
+ * 칸 이름은 그대로 한 번, 낱말로 나눈 모양(userMail → user_mail, x-auth → x_auth)으로 한 번 맞춰 본다.
+ * (^|_)…(_|$)는 낱말 하나로 있을 때만 걸린다(mail · auth · tel · rrn · ssn — authorId · mailbox · hotel은 싣는다).
+ * 덜 가리는 쪽보다 더 가리는 쪽으로 틀린다: inputTokens · emailVerified · isMobile도 가린다. 덜 가리려면 secretKeys로 바꾼다
  */
 export const DEFAULT_SECRET_KEY =
-  /authorization|cookie|token|secret|password|passwd|api[-_]?key|access[-_]?key|credential|session|e-?mail/i;
+  /authorization|cookie|token|secret|password|passwd|pwd|api[-_]?key|access[-_]?key|(private|signing|encryption)[-_]?key|credential|session|jwt|bearer|(^|_)auth(_|$)|e[-_]?mail|(^|_)mail(_|$)|phone|mobile|(^|_)(tel|rrn|ssn)(_|$)/i;
+
+/** 칸 이름을 소문자 낱말과 _로 (accessToken → access_token, E-MAIL → e_mail, XMLHttpToken → xml_http_token) */
+function wordKey(key: string): string {
+  return key
+    .replace(/([a-z0-9])([A-Z])/g, "$1_$2")
+    .replace(/([A-Z]+)([A-Z][a-z])/g, "$1_$2")
+    .replace(/[^A-Za-z0-9]+/g, "_")
+    .toLowerCase();
+}
 
 /** LOG_FORMAT(json · pretty)이 있으면 따르고, 없으면 Cloud Run(K_SERVICE가 있음)에서만 JSON */
 export function pickFormat(env: Env): LogFormat {
@@ -86,6 +99,7 @@ const PRETTY_METHOD = {
 
 const REDACTED = "<REDACTED>";
 const TRUNCATED = "<TRUNCATED>";
+const UNSERIALIZABLE = "<UNSERIALIZABLE>";
 const MAX_DEPTH = 5;
 // 로거가 채우는 칸. fields로 넘겨도 덮어쓰지 못하게 뺀다
 const RESERVED_KEY = /^(severity|message|time|stack_trace|httpRequest|logging\.googleapis\.com\/.*)$/;
@@ -98,11 +112,18 @@ export function createLogger(options: LoggerOptions): Logger {
     err: (line: string) => console.error(line),
   };
   // 정규식에 g · y 깃발이 있으면 test()가 lastIndex를 옮겨 같은 칸 이름도 번갈아 놓친다. 깃발을 떼고 쓴다
-  const secret = new RegExp(secretKeys.source, secretKeys.flags.replace(/[gy]/g, ""));
+  const pattern = new RegExp(secretKeys.source, secretKeys.flags.replace(/[gy]/g, ""));
+  const secret: SecretTest = (key) => pattern.test(key) || pattern.test(wordKey(key));
 
+  // 로그를 찍다가 throw하면 부른 쪽(오류 처리 코드)까지 깨진다. 칸을 못 읽으면 칸을 버리고 메시지는 남긴다
   const write = (severity: Severity, message: string, fields: LogFields = {}) => {
     if (format() === "pretty") {
-      const rest = redact(fields, "pretty", secret) as LogFields;
+      let rest: LogFields;
+      try {
+        rest = redact(fields, "pretty", secret) as LogFields;
+      } catch {
+        rest = {};
+      }
       const args: unknown[] = [message];
       if (Object.keys(rest).length > 0) args.push(rest);
       console[PRETTY_METHOD[severity]](...args);
@@ -142,19 +163,50 @@ export function createServerLogger(options: ServerLoggerOptions = {}): Logger {
 /** 기본 옵션의 서버 로거. 가리는 칸을 바꿀 앱은 createServerLogger로 따로 만든다 */
 export const log: Logger = createServerLogger();
 
+type SecretTest = (key: string) => boolean;
+
+// BigInt는 JSON.stringify가 throw한다. 문자로 싣는다
+const bigintToString = (_key: string, value: unknown) => (typeof value === "bigint" ? value.toString() : value);
+
 function toJsonLine(
   severity: Severity,
   message: string,
   fields: LogFields,
   projectId: string | undefined,
-  time: Date,
-  secret: RegExp,
+  now: Date,
+  secret: SecretTest,
+) {
+  const time = now.toISOString();
+  try {
+    return JSON.stringify(jsonEntry(severity, message, fields, projectId, time, secret), bigintToString);
+  } catch {
+    // 칸을 읽다가 throw하는 값(getter 등)이 있으면 그 칸들을 버리고 오류만 남긴다 (순환은 redact가 MAX_DEPTH에서 끊는다)
+  }
+  try {
+    const { error } = fields;
+    const stack = error instanceof Error ? error.stack : undefined;
+    return JSON.stringify(
+      { severity, message, time, error: error === undefined ? undefined : describeError(error, secret), stack_trace: stack },
+      bigintToString,
+    );
+  } catch {
+    return JSON.stringify({ severity, message, time });
+  }
+}
+
+function jsonEntry(
+  severity: Severity,
+  message: string,
+  fields: LogFields,
+  projectId: string | undefined,
+  time: string,
+  secret: SecretTest,
 ) {
   const { error, trace, ...rest } = fields;
   const extra = Object.fromEntries(
     Object.entries(redact(rest, "json", secret) as object).filter(([key]) => !RESERVED_KEY.test(key)),
   );
-  const entry: Record<string, unknown> = { ...extra, severity, message, time: time.toISOString() };
+  const entry: Record<string, unknown> = { ...extra, severity, message, time };
   if (error !== undefined) {
     entry.error = describeError(error, secret);
     if (error instanceof Error && error.stack) entry.stack_trace = error.stack;
@@ -164,17 +216,7 @@ function toJsonLine(
     if (trace.spanId) entry["logging.googleapis.com/spanId"] = trace.spanId;
     if (trace.sampled !== undefined) entry["logging.googleapis.com/trace_sampled"] = trace.sampled;
   }
-  try {
-    return JSON.stringify(entry);
-  } catch {
-    // BigInt처럼 JSON으로 못 바꾸는 값이 있으면 그 칸들을 버리고 한 줄은 남긴다 (순환은 redact가 MAX_DEPTH에서 끊는다)
-    try {
-      return JSON.stringify({ severity, message, time: entry.time, error: entry.error, stack_trace: entry.stack_trace });
-    } catch {
-      // 오류의 cause(Error가 아닌 값)에 그런 값이 있으면 error 칸도 버린다
-      return JSON.stringify({ severity, message, time: entry.time, stack_trace: entry.stack_trace });
-    }
-  }
+  return entry;
 }
 
 interface ErrorInfo {
@@ -186,7 +228,7 @@ interface ErrorInfo {
 }
 
 /** 오류를 JSON 칸으로. cause는 두 단계까지 따라간다 (BE 호출을 감싼 오류의 원인) */
-function describeError(error: unknown, secret: RegExp, depth = 0): ErrorInfo {
+function describeError(error: unknown, secret: SecretTest, depth = 0): ErrorInfo {
   if (!(error instanceof Error)) return { message: String(error) };
   const info: ErrorInfo = { name: error.name, message: error.message };
   const digest = (error as { digest?: unknown }).digest;
@@ -198,23 +240,51 @@ function describeError(error: unknown, secret: RegExp, depth = 0): ErrorInfo {
   return info;
 }
 
-function hasToJSON(value: object): boolean {
-  return typeof (value as { toJSON?: unknown }).toJSON === "function";
+/**
+ * pretty에서 보이는 Error. 스택 · digest · cause만 남긴 사본이다. 원본을 그대로 console에 넘기면 util.inspect가
+ * 오류에 붙은 다른 칸(axios 오류의 config.headers.Authorization 같은 것)까지 찍는다
+ */
+function prettyError(error: Error, secret: SecretTest, depth = 0): Error {
+  const copy = new Error(error.message);
+  copy.stack = error.stack;
+  const digest = (error as { digest?: unknown }).digest;
+  if (digest !== undefined) Object.assign(copy, { digest: String(digest) });
+  if (error.cause !== undefined && depth < 2) {
+    copy.cause = error.cause instanceof Error ? prettyError(error.cause, secret, depth + 1) : redact(error.cause, "pretty", secret);
+  }
+  return copy;
 }
 
 /**
- * 비밀 칸 이름의 값을 가린다. toJSON이 있는 것(Date · URL)은 그대로 둬 toJSON을 살리고, 나머지 객체 · 배열 ·
- * 클래스 인스턴스는 자기 칸을 따라 들어간다(JSON.stringify가 인스턴스의 칸을 그대로 쓰므로 가려야 한다).
- * JSON에서는 칸 안의 Error를 describeError로 바꾼다(그대로 두면 {}가 된다). 너무 깊으면 잘라 가리지 못한 값이 새지 않게 한다
+ * 비밀 칸 이름의 값을 가린다. 객체 · 배열 · 클래스 인스턴스는 자기 칸을 따라 들어간다(JSON.stringify가 인스턴스의 칸을 그대로 쓰므로 가려야 한다).
+ * - Date는 그대로(toJSON · inspect). URL은 쿼리 · # 뒤를 뺀 주소 문자열로 싣는다(?token= 같은 값이 새지 않게)
+ * - 그 밖의 toJSON이 있는 것은 toJSON()의 결과를 다시 가린다(DTO의 toJSON이 비밀 칸을 내놓을 수 있다)
+ * - ["authorization", "Bearer …"]처럼 이름 · 값 두 칸 배열(머리 쌍)은 이름이 비밀이면 값을 가린다
+ * - Error는 JSON에서 describeError(그대로 두면 {}가 된다), pretty에서 prettyError로 바꾼다
+ * 너무 깊으면 잘라 가리지 못한 값이 새지 않게 한다
  */
-function redact(value: unknown, mode: LogFormat, secret: RegExp, depth = 0): unknown {
+function redact(value: unknown, mode: LogFormat, secret: SecretTest, depth = 0): unknown {
   if (value === null || typeof value !== "object") return value;
-  if (value instanceof Error) return mode === "json" ? describeError(value, secret) : value;
-  if (hasToJSON(value)) return value;
+  if (value instanceof Error) return mode === "json" ? describeError(value, secret) : prettyError(value, secret);
+  if (value instanceof Date) return value;
+  if (value instanceof URL) return `${value.origin}${value.pathname}`;
   if (depth >= MAX_DEPTH) return TRUNCATED;
-  if (Array.isArray(value)) return value.map((item) => redact(item, mode, secret, depth + 1));
+  const toJSON = (value as { toJSON?: unknown }).toJSON;
+  if (typeof toJSON === "function") {
+    let json: unknown;
+    try {
+      json = toJSON.call(value);
+    } catch {
+      return UNSERIALIZABLE;
+    }
+    return redact(json, mode, secret, depth + 1);
+  }
+  if (Array.isArray(value)) {
+    if (value.length === 2 && typeof value[0] === "string" && secret(value[0])) return [value[0], REDACTED];
+    return value.map((item) => redact(item, mode, secret, depth + 1));
+  }
   return Object.fromEntries(
-    Object.entries(value).map(([key, item]) => [key, secret.test(key) ? REDACTED : redact(item, mode, secret, depth + 1)]),
+    Object.entries(value).map(([key, item]) => [key, secret(key) ? REDACTED : redact(item, mode, secret, depth + 1)]),
   );
 }
 
@@ -340,7 +410,11 @@ export function createInstrumentation(options: InstrumentationOptions = {}): Ser
   const env = options.env ?? process.env;
   return {
     async register() {
-      if (env.NEXT_RUNTIME !== "nodejs") return;
+      // Next.js는 빌드할 때 `process.env.NEXT_RUNTIME`이라는 글자를 찾아 "nodejs" · "edge"로 바꿔 넣는다.
+      // standalone(node server.js)은 실행 중에 이 값을 채우지 않으니, env 같은 변수를 거쳐 읽으면 늘 undefined가 되어
+      // 운영에서 register가 바로 끝난다(trace 칸 · 서버 시작 줄이 빠진다). 반드시 이 식을 글자 그대로 둔다 — tests/package.test.ts
+      const runtime = options.env ? options.env.NEXT_RUNTIME : process.env.NEXT_RUNTIME;
+      if (runtime !== "nodejs") return;
       // trace 칸(logging.googleapis.com/trace)에 쓸 프로젝트 ID. Cloud Run에서만 읽는다
       const projectId = await loadProjectId(env, options.fetch);
       setProjectId(projectId, env);

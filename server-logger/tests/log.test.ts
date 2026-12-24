@@ -525,3 +525,165 @@ describe("setProjectId", () => {
     assert.equal(env.GOOGLE_CLOUD_PROJECT, "p1");
   });
 });
+
+describe("리뷰 반영 (ax-kit PR #101)", () => {
+  const redacted = (fields: Record<string, unknown>) => {
+    const { logger, entries } = jsonLogger();
+    logger.info("x", fields);
+    return entries()[0];
+  };
+
+  test("S-1 메일 칸: userMail · user_mail · E_MAIL · mailAddress · MAIL · e-mail · useremail을 가린다", () => {
+    const keys = ["userMail", "user_mail", "E_MAIL", "mailAddress", "MAIL", "e-mail", "useremail", "ownerEmail", "emailAddress"];
+    const entry = redacted(Object.fromEntries(keys.map((key) => [key, "LEAK"])));
+    for (const key of keys) assert.equal(entry[key], "<REDACTED>", key);
+  });
+
+  test("S-1 메일이 낱말로 없으면 싣는다 (mailbox · gmailLabel · hotel)", () => {
+    const entry = redacted({ mailbox: "inbox", gmailLabel: "l", hotel: "h" });
+    assert.equal(entry.mailbox, "inbox");
+    assert.equal(entry.gmailLabel, "l");
+    assert.equal(entry.hotel, "h");
+  });
+
+  test("S-2 서명 키 · JWT · bearer · auth · pwd · 전화 · 주민번호 칸을 가린다", () => {
+    const keys = [
+      "privateKey",
+      "private_key",
+      "signingKey",
+      "encryptionKey",
+      "jwt",
+      "x-goog-iap-jwt-assertion",
+      "bearer",
+      "auth",
+      "x-auth",
+      "X_AUTH",
+      "pwd",
+      "phone",
+      "phoneNumber",
+      "mobile",
+      "tel",
+      "rrn",
+      "ssn",
+      "userSsn",
+    ];
+    const entry = redacted(Object.fromEntries(keys.map((key) => [key, "LEAK"])));
+    for (const key of keys) assert.equal(entry[key], "<REDACTED>", key);
+  });
+
+  test("S-2 낱말로만 거는 이름은 다른 낱말 안에서는 싣는다 (authorId · oauthState · hotel · title · lesson)", () => {
+    const entry = redacted({ authorId: 1, oauthState: "s", title: "t", lesson: "l", hotel: "h" });
+    assert.deepEqual(
+      { authorId: entry.authorId, oauthState: entry.oauthState, title: entry.title, lesson: entry.lesson, hotel: entry.hotel },
+      { authorId: 1, oauthState: "s", title: "t", lesson: "l", hotel: "h" },
+    );
+  });
+
+  test("S-3 기본값은 LLM 사용량 칸(inputTokens 등)도 가리고, README의 예시 규칙은 사용량 칸만 싣는다", () => {
+    const usage = { inputTokens: 10, promptTokens: 3, maxTokens: 100, tokenCount: 5 };
+    const secrets = { accessToken: "LEAK", token: "LEAK", id_token: "LEAK", csrfToken: "LEAK", "x-api-token": "LEAK" };
+    const strict = redacted({ ...usage });
+    for (const key of Object.keys(usage)) assert.equal(strict[key], "<REDACTED>", `기본값: ${key}`);
+
+    // server-logger/README.md 「덜 가리기」 예시와 같은 식
+    const llmSafe = new RegExp(DEFAULT_SECRET_KEY.source.replace("token", "(^|_)token(?!_count)(_|$)"), "i");
+    assert.notEqual(llmSafe.source, DEFAULT_SECRET_KEY.source, "DEFAULT_SECRET_KEY에 token이 없어 README 예시가 바뀌지 않는다");
+    const { logger, out, entries } = jsonLogger(undefined, { secretKeys: llmSafe });
+    logger.info("x", { ...usage, ...secrets });
+    for (const [key, value] of Object.entries(usage)) assert.equal(entries()[0][key], value, key);
+    assert.doesNotMatch(out[0], /LEAK/);
+  });
+
+  test("S-4 URL 값은 쿼리 · # 뒤를 빼고 싣는다 (JSON · pretty)", (t) => {
+    const entry = redacted({ callback: new URL("https://example.com/cb?token=LEAK#frag"), list: [new URL("https://a.example/x?q=LEAK")] });
+    assert.equal(entry.callback, "https://example.com/cb");
+    assert.deepEqual(entry.list, ["https://a.example/x"]);
+
+    const info = t.mock.method(console, "info", () => {});
+    createLogger({ format: "pretty" }).info("x", { callback: new URL("https://example.com/cb?token=LEAK") });
+    assert.deepEqual(callArgs(info), ["x", { callback: "https://example.com/cb" }]);
+  });
+
+  test("S-4 직접 만든 toJSON의 결과도 가리고, toJSON이 throw하면 <UNSERIALIZABLE>", () => {
+    const dto = { toJSON: () => ({ id: 1, token: "LEAK", nested: { password: "LEAK" } }) };
+    const broken = {
+      toJSON: () => {
+        throw new Error("x");
+      },
+    };
+    const { logger, out, entries } = jsonLogger();
+    logger.info("x", { dto, broken, path: "/a" });
+    assert.doesNotMatch(out[0], /LEAK/);
+    assert.deepEqual(entries()[0].dto, { id: 1, token: "<REDACTED>", nested: { password: "<REDACTED>" } });
+    assert.equal(entries()[0].broken, "<UNSERIALIZABLE>");
+    assert.equal(entries()[0].path, "/a");
+  });
+
+  test("S-4 머리 쌍 배열([이름, 값])은 이름이 비밀이면 값을 가린다", () => {
+    const { logger, out, entries } = jsonLogger();
+    logger.info("x", {
+      headers: [
+        ["authorization", "Bearer LEAK"],
+        ["Cookie", "SESSION=LEAK"],
+        ["accept", "text/html"],
+      ],
+    });
+    assert.doesNotMatch(out[0], /LEAK/);
+    assert.deepEqual(entries()[0].headers, [
+      ["authorization", "<REDACTED>"],
+      ["Cookie", "<REDACTED>"],
+      ["accept", "text/html"],
+    ]);
+  });
+
+  test("S-5 BigInt는 문자로 싣고 다른 칸(path · trace · error)을 버리지 않는다", () => {
+    const { logger, entries } = jsonLogger("p");
+    const error = new Error("o", { cause: { n: BigInt(7) } });
+    logger.error("큰 수", { n: BigInt(1), path: "/a", error, trace: { traceId: "105445aa7843bc8bf206b12000100000" } });
+    const entry = entries()[0];
+    assert.equal(entry.n, "1");
+    assert.equal(entry.path, "/a");
+    assert.equal(entry["logging.googleapis.com/trace"], "projects/p/traces/105445aa7843bc8bf206b12000100000");
+    assert.deepEqual(entry.error, { name: "Error", message: "o", cause: { n: "7" } });
+  });
+
+  test("칸을 읽다가 throw하는 값(getter)이 있어도 로거는 throw하지 않고 오류 · 메시지는 남긴다", (t) => {
+    const hostile = Object.defineProperty({}, "boom", {
+      enumerable: true,
+      get() {
+        throw new Error("getter");
+      },
+    });
+    const { logger, err, entries } = jsonLogger();
+    const error = new Error("진짜 오류");
+    assert.doesNotThrow(() => logger.error("실패", { hostile, error }));
+    assert.equal(err.length, 1);
+    assert.equal(entries()[0].message, "실패");
+    assert.equal(entries()[0].error.message, "진짜 오류");
+    assert.equal(entries()[0].stack_trace, error.stack);
+
+    const pretty = t.mock.method(console, "error", () => {});
+    assert.doesNotThrow(() => createLogger({ format: "pretty" }).error("실패", { hostile }));
+    assert.deepEqual(callArgs(pretty), ["실패"]);
+  });
+
+  test("S-8 pretty의 Error는 스택 · digest · cause만 남긴 사본이다 (axios식 config.headers가 찍히지 않는다)", (t) => {
+    const error = t.mock.method(console, "error", () => {});
+    const axiosLike = Object.assign(new Error("Request failed", { cause: new Error("ECONNRESET") }), {
+      digest: "9",
+      config: { headers: { Authorization: "Bearer LEAK" } },
+      response: { data: { email: "LEAK" } },
+    });
+    createLogger({ format: "pretty" }).error("BE 호출 실패", { error: axiosLike });
+    const shown = (callArgs(error)[1] as { error: Error & { digest?: string; config?: unknown } }).error;
+    assert.ok(shown instanceof Error);
+    assert.notEqual(shown, axiosLike);
+    assert.equal(shown.message, "Request failed");
+    assert.equal(shown.stack, axiosLike.stack);
+    assert.equal(shown.digest, "9");
+    assert.equal((shown.cause as Error).message, "ECONNRESET");
+    assert.equal(shown.config, undefined);
+    const { inspect } = process.getBuiltinModule("node:util");
+    assert.doesNotMatch(inspect(shown, { depth: 10 }), /LEAK/);
+  });
+});

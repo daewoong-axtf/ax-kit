@@ -12,9 +12,10 @@ test('server-logger는 release-please node 패키지로 따로 릴리즈하고 �
     'release-type': 'node',
     component: 'server-logger',
     'package-name': 'server-logger',
+    'initial-version': '1.0.0',
     'extra-files': [{ type: 'generic', path: 'src/log.ts' }],
   })
-  // manifest에 아직 없으면 첫 릴리즈는 release-please 기본값 1.0.0이다. 있으면 package.json과 같아야 한다
+  // manifest에 아직 없으면 첫 릴리즈는 initial-version(1.0.0)이다. 있으면 package.json과 같아야 한다
   const manifest = json('.release-please-manifest.json')
   if (manifest['server-logger'] !== undefined) assert.equal(manifest['server-logger'], json('server-logger/package.json').version)
 })
