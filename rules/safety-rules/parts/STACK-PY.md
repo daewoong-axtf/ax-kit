@@ -125,7 +125,7 @@ path = os.path.join(UPLOAD_DIR, file.filename)
 
 FastAPI(Python) 앱은 `pyproject.toml`이 있는 폴더에 **`Procfile`** 파일이 꼭 있어야 한다. 화면과 백엔드를 나누지 않은 앱은 프로젝트 맨 위 폴더, 화면과 백엔드를 나눈 앱은 `backend/` 폴더다(13번). 서버가 앱을 어떻게 실행할지 이 파일을 보고 정한다. 없으면 빌드가 실패한다.
 
-FastAPI 프로젝트를 만들어도 이 파일은 자동으로 생기지 않으니 직접 만든다. (Next.js·Spring Boot는 필요 없다.)
+FastAPI 프로젝트를 만들어도 이 파일은 자동으로 생기지 않으니 직접 만든다. (Next.js는 필요 없다. Spring Boot는 JV-10을 따른다.)
 
 ### 만드는 법
 
