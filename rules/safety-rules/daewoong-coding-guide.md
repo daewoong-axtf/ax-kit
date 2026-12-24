@@ -325,7 +325,7 @@
   - 이유: 앱허브 개발환경은 맨 위 폴더에 앱 파일이 없고 `frontend/`·`backend/`가 둘 다 있을 때만 화면과 백엔드를 따로 만들어 함께 켠다. 다른 이름(`web/`·`api/`, `apps/web`·`apps/api` 등)을 쓰면 빌드가 실패하고, 맨 위에 앱 파일이 있으면 맨 위 폴더만 앱으로 만들어 백엔드가 켜지지 않는다.
   - 사내 표준 템플릿이 다른 폴더 이름을 쓰더라도 이 두 이름을 쓴다.
 - FastAPI + HTML, Spring Boot + Thymeleaf처럼 화면과 백엔드를 나누지 않는 앱은 맨 위 폴더에 두고 하나로 실행한다(단일 앱).
-- 앱허브 개발환경 빌드는 `Dockerfile`을 쓰지 않는다. 실행 명령은 `Procfile`(PY-10)이나 `package.json`의 `start`(TS-1)에 두고, 포트는 숫자로 고정하지 않고 환경 변수 `PORT`로 받는다(TS-1, PY-10, JV-10).
+- 앱허브 개발환경 빌드는 `Dockerfile`을 쓰지 않는다. 실행 명령은 `Procfile`(PY-10, JV-10)이나 `package.json`의 `start`(TS-1)에 두고, 포트는 숫자로 고정하지 않고 환경 변수 `PORT`로 받는다(TS-1, PY-10, JV-10).
 - 그 밖의 폴더 구조는 사내 표준 템플릿을 따른다. 템플릿이 정해져 있지 않거나 찾을 수 없으면 스택 규칙의 구조를 쓰고, 임의로 바꾸지 않는다.
 - SQLite는 쓰지 않는다. 로컬 개발도 PostgreSQL로 한다. SQLite를 발견하면 `MIGRATE-SQLITE.md`를 열어 "SQLite를 PostgreSQL로 옮기기" 순서로 마이그레이션한다.
 - 앱의 DB로 MySQL·MariaDB·MongoDB도 쓰지 않는다. MySQL·MariaDB를 발견하면 `MIGRATE-MYSQL.md`를, MongoDB를 발견하면 `MIGRATE-MONGODB.md`를 열어 PostgreSQL로 마이그레이션한다.
@@ -703,7 +703,7 @@ path = os.path.join(UPLOAD_DIR, file.filename)
 
 FastAPI(Python) 앱은 `pyproject.toml`이 있는 폴더에 **`Procfile`** 파일이 꼭 있어야 한다. 화면과 백엔드를 나누지 않은 앱은 프로젝트 맨 위 폴더, 화면과 백엔드를 나눈 앱은 `backend/` 폴더다(13번). 서버가 앱을 어떻게 실행할지 이 파일을 보고 정한다. 없으면 빌드가 실패한다.
 
-FastAPI 프로젝트를 만들어도 이 파일은 자동으로 생기지 않으니 직접 만든다. (Next.js·Spring Boot는 필요 없다.)
+FastAPI 프로젝트를 만들어도 이 파일은 자동으로 생기지 않으니 직접 만든다. (Next.js는 필요 없다. Spring Boot는 JV-10을 따른다.)
 
 #### 만드는 법
 
@@ -936,11 +936,29 @@ management:
       show-details: never
 ```
 
+#### 앱 시작 명령 (Procfile)
+
+- 앱허브에 올리는 앱은 빌드 파일이 있는 폴더(맨 위 폴더 또는 `backend/`)에 `Procfile`을 두고 `web:` 한 줄을 적는다. 화면과 백엔드를 나눈 앱의 `backend/Procfile`은 기본값을 8081로 적는다(`${PORT:-8081}`).
+
+```txt
+web: java -jar build/libs/app.jar --server.address=0.0.0.0 --server.port=${PORT:-8080}
+```
+
+- jar 이름에는 버전이 붙으므로 `app.jar`로 고정한다. 기존 앱이 Maven이면 `pom.xml`의 `<build>`에 `<finalName>app</finalName>`을 두고 `Procfile`에는 `target/app.jar`로 적는다. `build.gradle`(Groovy)이면 `bootJar { archiveFileName = 'app.jar' }`로 적는다.
+
+```kotlin
+// build.gradle.kts
+tasks.bootJar { archiveFileName = "app.jar" }
+```
+
+- `gradlew`는 실행 권한까지 커밋한다. Windows에서는 `git update-index --chmod=+x gradlew`로 준다. `.gitignore`가 `gradle/wrapper/gradle-wrapper.jar`를 빼지 않는지 확인한다.
+- Flyway는 앱이 켜지며 적용하므로 `Procfile`에 구조 적용 명령을 붙이지 않는다.
+
 #### AI 코딩 도구에 알려 줄 문장
 
 사용자가 AI 코딩 도구에 Spring Boot 앱의 실행·배포 설정을 요청하면 아래 문장을 쓰도록 안내한다.
 
-> 이 Spring Boot 앱은 Google Buildpacks로 빌드돼. 포트는 숫자로 고정하지 말고 `application.yml`에 `server.port: ${PORT:8080}`으로 받아 줘. 화면과 백엔드를 나눈 앱이면 백엔드는 `backend/` 폴더에 두고 `server.port: ${PORT:8081}`로 받아. API 주소는 모두 `/api/…`로 시작하게 하고, `/healthz`는 로그인 없이 200을 돌려줘(Actuator면 health를 `/healthz`로 매핑하고 상세 정보는 꺼). Spring Security에서 `/healthz`만 열고, 그 밖의 요청은 `x-goog-iap-jwt-assertion` 토큰의 서명·발급자·대상·만료를 검증하고 실패하면 401로 거절해 줘.
+> 이 Spring Boot 앱은 Google Buildpacks로 빌드돼. 빌드 파일이 있는 폴더에 `Procfile`을 만들고 `web: java -jar build/libs/app.jar --server.address=0.0.0.0 --server.port=${PORT:-8080}` 한 줄을 적어 줘(`backend/Procfile`이면 기본값은 8081, Maven이면 `target/app.jar`). jar 이름은 빌드 파일에서 `app.jar`로 고정하고, `gradlew`는 실행 권한까지 커밋해 줘. 포트는 숫자로 고정하지 말고 `application.yml`에 `server.port: ${PORT:8080}`으로 받아 줘. 화면과 백엔드를 나눈 앱이면 백엔드는 `backend/` 폴더에 두고 `server.port: ${PORT:8081}`로 받아. API 주소는 모두 `/api/…`로 시작하게 하고, `/healthz`는 로그인 없이 200을 돌려줘(Actuator면 health를 `/healthz`로 매핑하고 상세 정보는 꺼). Spring Security에서 `/healthz`만 열고, 그 밖의 요청은 `x-goog-iap-jwt-assertion` 토큰의 서명·발급자·대상·만료를 검증하고 실패하면 401로 거절해 줘.
 
 ## AX 검사 절차
 
