@@ -1,0 +1,26 @@
+{
+  "name": "@ax-kit/server-logger",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "AX Next.js 서버 로그 — Cloud Logging 한 줄 JSON · 민감 칸 가리기 · instrumentation(onRequestError)",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=24"
+  },
+  "exports": {
+    ".": "./src/log.ts"
+  },
+  "files": [
+    "src/log.ts"
+  ],
+  "scripts": {
+    "test": "node --test \"tests/**/*.test.ts\"",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.fe.json"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.2",
+    "next": "16.4.5",
+    "typescript": "~5.9.3"
+  }
+}

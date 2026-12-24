@@ -5,6 +5,7 @@
 | 폴더 | 내용 | 먼저 읽을 것 |
 | --- | --- | --- |
 | `design-system/` | Daewoong Design System | [design-system/design/README.md](design-system/design/README.md) — 읽는 순서, 정본 우선순위(`tokens.json` > `components/<name>.md` > `catalog.html`), 금지사항 |
+| `server-logger/` | FE(Next.js) 서버 로그 공통 코드 | [server-logger/README.md](server-logger/README.md) — 받는 저장소가 `src/log.ts` 한 파일을 복사한다. import를 더하지 않고, 앱마다 다른 것은 옵션으로 둔다 |
 | `rules/` | AI 코딩 규칙 원문 | [rules/README.md](rules/README.md) — 폴더 구성, 고치고 배포하는 순서 |
 | `plugins/` | 팀 Claude 스킬(플러그인 마켓플레이스) | [plugins/README.md](plugins/README.md) — 추가하는 법. 스킬 원문은 받은 그대로 넣는다 |
 

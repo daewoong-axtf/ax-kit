@@ -1,0 +1,20 @@
+{
+  // 시험 · 타입 확인용. 시험 파일은 node --test로 .ts를 바로 돌려 확장자를 붙여 import한다
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2023"],
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
+    "types": ["node"],
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "isolatedModules": true,
+    "verbatimModuleSyntax": true,
+    "erasableSyntaxOnly": true,
+    "allowImportingTsExtensions": true
+  },
+  "include": ["src/**/*.ts", "tests/**/*.ts"],
+  // Next.js 타입 확인은 tsconfig.fe.json(moduleResolution bundler)이 한다
+  "exclude": ["tests/next-types.ts"]
+}

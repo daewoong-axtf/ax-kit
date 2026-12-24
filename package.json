@@ -1,14 +1,14 @@
 {
   "name": "ax-kit",
   "private": true,
-  "description": "대웅 AX 공용 기준 — 디자인 시스템 · 규칙 · Claude 스킬. 폴더마다 따로 버전을 매긴다",
+  "description": "대웅 AX 공용 기준 — 디자인 시스템 · 서버 로그 · 규칙 · Claude 스킬. 폴더마다 따로 버전을 매긴다",
   "license": "UNLICENSED",
   "type": "module",
   "engines": {
     "node": ">=24"
   },
   "scripts": {
-    "test": "pnpm -C design-system test && node --test \"tests/**/*.test.ts\"",
+    "test": "pnpm -C design-system test && pnpm -C server-logger typecheck && pnpm -C server-logger test && node --test \"tests/**/*.test.ts\"",
     "build:rules": "node scripts/build-rules.ts",
     "prepare": "husky"
   },

@@ -1,0 +1,17 @@
+{
+  // 받는 저장소(ax-desk-fe · ax-app-hub-fe)의 Next.js tsconfig와 같은 조건으로 src/log.ts를 확인한다
+  // (target ES2017 · moduleResolution bundler · strict). tests/next-types.ts는 Next.js 16 instrumentation 타입에 맞는지 본다
+  "compilerOptions": {
+    "target": "ES2017",
+    "lib": ["dom", "dom.iterable", "esnext"],
+    "module": "esnext",
+    "moduleResolution": "bundler",
+    "types": ["node"],
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "isolatedModules": true
+  },
+  "files": ["src/log.ts", "tests/next-types.ts"]
+}

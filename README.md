@@ -1,10 +1,11 @@
 # ax-kit
 
-대웅 AX 서비스가 함께 쓰는 기준을 한 저장소에서 관리한다. 폴더마다 따로 버전을 매긴다. 한 폴더를 고쳐도 다른 폴더의 버전은 오르지 않는다.
+대웅 AX 서비스가 함께 쓰는 기준과 공통 코드를 한 저장소에서 관리한다. 폴더마다 따로 버전을 매긴다. 한 폴더를 고쳐도 다른 폴더의 버전은 오르지 않는다.
 
 | 폴더 | 내용 | 태그 | AI에 붙여 넣기 |
 | --- | --- | --- | --- |
 | [`design-system/`](design-system/README.md) | Daewoong Design System — 토큰 · 컴포넌트 명세 · [카탈로그](https://daewoong-axtf.github.io/ax-kit/design/catalog.html) · Storybook | [![design-system](https://img.shields.io/github/v/tag/daewoong-axtf/ax-kit?filter=design-system-v*&sort=semver&label=%EC%B5%9C%EC%8B%A0)](https://github.com/daewoong-axtf/ax-kit/tags) | [설치 프롬프트](https://daewoong-axtf.github.io/ax-kit/guides/design-system/latest.md) |
+| [`server-logger/`](server-logger/README.md) | Next.js 서버 로그 — Cloud Logging 한 줄 JSON · 민감 칸 가리기 · `instrumentation.ts` | [![server-logger](https://img.shields.io/github/v/tag/daewoong-axtf/ax-kit?filter=server-logger-v*&sort=semver&label=%EC%B5%9C%EC%8B%A0)](https://github.com/daewoong-axtf/ax-kit/tags) | 붙여 넣지 않는다. 받는 저장소가 `src/log.ts`를 복사한다 |
 | [`rules/safety-rules/`](rules/README.md) | AI로 만든 웹앱 최소 안전 규칙 | [![safety-rules](https://img.shields.io/github/v/tag/daewoong-axtf/ax-kit?filter=safety-rules-v*&sort=semver&label=%EC%B5%9C%EC%8B%A0)](https://github.com/daewoong-axtf/ax-kit/tags) | [설치 지시문](https://daewoong-axtf.github.io/ax-kit/guides/safety-rules/latest.md) · [통합본](https://daewoong-axtf.github.io/ax-kit/guides/safety-rules/latest/daewoong-coding-guide.md) |
 | [`plugins/`](plugins/README.md) | 팀 Claude 스킬 — 플러그인 마켓플레이스 `ax-kit` | 플러그인마다 `<이름>-vX.Y.Z` | [설치 · 쓰는 법](plugins/README.md) |
 
@@ -74,7 +75,7 @@ AX Desk의 코딩 가이드 화면은 Pages에 올린 게시물을 읽는다. �
 
 ```bash
 pnpm install
-pnpm test                 # 디자인 시스템 가드 테스트 + 게시물 빌드 테스트 + 규칙 통합본 가드
+pnpm test                 # 디자인 시스템 가드 테스트 + 서버 로그 시험 · 타입 확인 + 게시물 빌드 테스트 + 규칙 통합본 가드
 pnpm build:rules          # rules/safety-rules/parts/ → daewoong-coding-guide.md
 pnpm -C design-system build
 ```

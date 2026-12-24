@@ -16,6 +16,12 @@
       "component": "design-system",
       "package-name": "design-system"
     },
+    "server-logger": {
+      "release-type": "node",
+      "component": "server-logger",
+      "package-name": "server-logger",
+      "extra-files": [{ "type": "generic", "path": "src/log.ts" }]
+    },
     "rules/safety-rules": {
       "release-type": "simple",
       "component": "safety-rules",

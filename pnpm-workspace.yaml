@@ -1,5 +1,6 @@
 packages:
   - design-system
+  - server-logger
 
 onlyBuiltDependencies:
   - esbuild
