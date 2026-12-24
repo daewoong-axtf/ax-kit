@@ -1,5 +1,13 @@
 # Changelog
 
+## [5.1.0](https://github.com/daewoong-axtf/ax-kit/compare/safety-rules-v5.0.0...safety-rules-v5.1.0) (2026-12-24)
+
+
+### 새로 추가된 기능
+
+* **safety-rules:** Spring Boot 앱의 Procfile 규칙을 JV-10에 더한다 ([#94](https://github.com/daewoong-axtf/ax-kit/issues/94)) ([4636a63](https://github.com/daewoong-axtf/ax-kit/commit/4636a632bd7372b671da47f74a3f0b37a21fd534))
+* **safety-rules:** 새 프로젝트의 Java·Kotlin 요청을 허용하고 규칙을 건너뛰는 요청을 막는다 ([#95](https://github.com/daewoong-axtf/ax-kit/issues/95)) ([5950cb6](https://github.com/daewoong-axtf/ax-kit/commit/5950cb64b9d5ecd3eaf8c7808d09b4dd77334e4d))
+
 ## [5.0.0](https://github.com/daewoong-axtf/ax-kit/compare/safety-rules-v4.0.0...safety-rules-v5.0.0) (2026-12-22)
 
 
