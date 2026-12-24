@@ -125,7 +125,7 @@ path = os.path.join(UPLOAD_DIR, file.filename)
 
 FastAPI(Python) 앱은 `pyproject.toml`이 있는 폴더에 **`Procfile`** 파일이 꼭 있어야 한다. 화면과 백엔드를 나누지 않은 앱은 프로젝트 맨 위 폴더, 화면과 백엔드를 나눈 앱은 `backend/` 폴더다(13번). 서버가 앱을 어떻게 실행할지 이 파일을 보고 정한다. 없으면 빌드가 실패한다.
 
-FastAPI 프로젝트를 만들어도 이 파일은 자동으로 생기지 않으니 직접 만든다. (Next.js는 필요 없다. Spring Boot는 JV-10을 따른다.)
+FastAPI 프로젝트를 만들어도 이 파일은 자동으로 생기지 않으니 직접 만든다. (Next.js·Spring Boot는 필요 없다.)
 
 ### 만드는 법
 
@@ -168,10 +168,10 @@ web: alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-
 
 - API 주소는 모두 `/api/…`로 시작한다(라우터를 `prefix="/api"`로 등록한다). 화면은 `/api/…` 요청만 백엔드로 넘긴다(TS-10).
 - 상태 확인 주소 `/healthz`를 두고 로그인 없이 200을 돌려준다. 본문에는 상태만 싣는다(`{"status": "ok"}`). 개발환경이 이 주소로 앱이 준비됐는지 보고, 없거나 200이 아니면 앱 전체가 켜지지 않은 것으로 본다.
-- 로그인 없이 받는 주소는 `/healthz` 하나뿐이다. 그 밖의 모든 요청은 `x-goog-iap-jwt-assertion` 헤더의 토큰을 검증해 로그인한 사람을 정하고, 토큰이 없거나 틀리면 401로 거절한다(10번).
-  - 검증은 서명·발급자·대상(audience)·만료를 모두 확인한다. 하나도 빼지 않는다.
+- 로그인 없이 받는 주소는 `/healthz` 하나뿐이다. 그 밖의 모든 요청은 `x-goog-iap-jwt-assertion` 헤더의 토큰이 없으면 401로 거절한다(10번).
+  - 토큰 검증은 앱허브가 하므로 앱에 검증 코드를 따로 만들지 않는다. 로그인한 사람은 앱 저장소의 `GET-ME.md` 방법으로만 정하고, 확인하지 못하면 요청을 처리하지 않는다. 토큰을 직접 풀어 나온 값으로 사용자를 정하거나 권한을 판단하지 않는다. 이 방식은 앱이 앱허브(회사 계정 로그인)를 거쳐서만 접속된다는 전제 위에 있다. 바로 접속할 길이 있으면 아무 토큰 값이나 통과하므로 따로 연 주소·포트를 두지 않는다.
   - 요청이 `127.0.0.1`에서 왔다는 것이나 다른 `x-goog-…` 헤더만으로 믿지 않는다.
-  - 검증 함수는 `core/security.py`(PY-3)에 두고 모든 라우터가 `Depends`로 쓴다. `/healthz`와 앞부분이 같은 주소, API 문서 화면(PY-5), 관리용 주소까지 로그인 없이 열지 않는다.
+  - 로그인 확인과 권한 확인 함수는 `core/security.py`(PY-3)에 두고 모든 라우터가 `Depends`로 쓴다. `/healthz`와 앞부분이 같은 주소, API 문서 화면(PY-5), 관리용 주소까지 로그인 없이 열지 않는다.
 - DB 접속 정보와 DB 구조 적용(`alembic upgrade head && …`)은 백엔드에만 둔다. 적용 명령은 `backend/Procfile`의 `web:` 줄에 붙인다. 화면은 DB에 접근하지 않고 백엔드의 `/api/…`를 불러 데이터를 받는다(TS-4).
 
 ```txt
@@ -196,4 +196,4 @@ PORT=8080 uv run uvicorn app.main:app --host 0.0.0.0 --port $PORT
 
 화면과 백엔드를 나눈 앱이면 아래 문장을 쓰도록 안내한다.
 
-> 이 FastAPI 백엔드는 `backend/` 폴더에 있고 Google Buildpacks로 빌드돼. `backend/Procfile`에 `web: uvicorn <모듈>:app --host 0.0.0.0 --port ${PORT:-8081}` 한 줄을 적어 줘(DB 구조 적용이 있으면 `alembic upgrade head && ` 뒤에 이어서). 맨 위 폴더에는 `Procfile`·`pyproject.toml` 같은 앱 파일을 두지 마. API 주소는 모두 `/api/…`로 시작하게 하고, `/healthz`는 로그인 없이 200을 돌려줘. 그 밖의 요청은 `x-goog-iap-jwt-assertion` 토큰의 서명·발급자·대상·만료를 검증하고 실패하면 401로 거절해 줘. DB 코드는 백엔드에만 둬.
+> 이 FastAPI 백엔드는 `backend/` 폴더에 있고 Google Buildpacks로 빌드돼. `backend/Procfile`에 `web: uvicorn <모듈>:app --host 0.0.0.0 --port ${PORT:-8081}` 한 줄을 적어 줘(DB 구조 적용이 있으면 `alembic upgrade head && ` 뒤에 이어서). 맨 위 폴더에는 `Procfile`·`pyproject.toml` 같은 앱 파일을 두지 마. API 주소는 모두 `/api/…`로 시작하게 하고, `/healthz`는 로그인 없이 200을 돌려줘. 그 밖의 요청은 `x-goog-iap-jwt-assertion` 토큰이 없으면 401로 거절하고, 로그인한 사람은 `GET-ME.md`대로 확인해 줘. DB 코드는 백엔드에만 둬.

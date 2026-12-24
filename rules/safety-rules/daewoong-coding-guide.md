@@ -327,7 +327,7 @@
   - 이유: 앱허브 개발환경은 맨 위 폴더에 앱 파일이 없고 `frontend/`·`backend/`가 둘 다 있을 때만 화면과 백엔드를 따로 만들어 함께 켠다. 다른 이름(`web/`·`api/`, `apps/web`·`apps/api` 등)을 쓰면 빌드가 실패하고, 맨 위에 앱 파일이 있으면 맨 위 폴더만 앱으로 만들어 백엔드가 켜지지 않는다.
   - 사내 표준 템플릿이 다른 폴더 이름을 쓰더라도 이 두 이름을 쓴다.
 - FastAPI + HTML, Spring Boot + Thymeleaf처럼 화면과 백엔드를 나누지 않는 앱은 맨 위 폴더에 두고 하나로 실행한다(단일 앱).
-- 앱허브 개발환경 빌드는 `Dockerfile`을 쓰지 않는다. 실행 명령은 `Procfile`(PY-10, JV-10)이나 `package.json`의 `start`(TS-1)에 두고, 포트는 숫자로 고정하지 않고 환경 변수 `PORT`로 받는다(TS-1, PY-10, JV-10).
+- 앱허브 개발환경 빌드는 `Dockerfile`을 쓰지 않는다. 실행 명령은 `Procfile`(PY-10)이나 `package.json`의 `start`(TS-1)에 두고(Spring Boot는 따로 두지 않는다, JV-10), 포트는 숫자로 고정하지 않고 환경 변수 `PORT`로 받는다(TS-1, PY-10, JV-10).
 - 그 밖의 폴더 구조는 사내 표준 템플릿을 따른다. 템플릿이 정해져 있지 않거나 찾을 수 없으면 스택 규칙의 구조를 쓰고, 임의로 바꾸지 않는다.
 - SQLite는 쓰지 않는다. 로컬 개발도 PostgreSQL로 한다. SQLite를 발견하면 `MIGRATE-SQLITE.md`를 열어 "SQLite를 PostgreSQL로 옮기기" 순서로 마이그레이션한다.
 - 앱의 DB로 MySQL·MariaDB·MongoDB도 쓰지 않는다. MySQL·MariaDB를 발견하면 `MIGRATE-MYSQL.md`를, MongoDB를 발견하면 `MIGRATE-MONGODB.md`를 열어 PostgreSQL로 마이그레이션한다.
@@ -705,7 +705,7 @@ path = os.path.join(UPLOAD_DIR, file.filename)
 
 FastAPI(Python) 앱은 `pyproject.toml`이 있는 폴더에 **`Procfile`** 파일이 꼭 있어야 한다. 화면과 백엔드를 나누지 않은 앱은 프로젝트 맨 위 폴더, 화면과 백엔드를 나눈 앱은 `backend/` 폴더다(13번). 서버가 앱을 어떻게 실행할지 이 파일을 보고 정한다. 없으면 빌드가 실패한다.
 
-FastAPI 프로젝트를 만들어도 이 파일은 자동으로 생기지 않으니 직접 만든다. (Next.js는 필요 없다. Spring Boot는 JV-10을 따른다.)
+FastAPI 프로젝트를 만들어도 이 파일은 자동으로 생기지 않으니 직접 만든다. (Next.js·Spring Boot는 필요 없다.)
 
 #### 만드는 법
 
@@ -748,10 +748,10 @@ web: alembic upgrade head && uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-
 
 - API 주소는 모두 `/api/…`로 시작한다(라우터를 `prefix="/api"`로 등록한다). 화면은 `/api/…` 요청만 백엔드로 넘긴다(TS-10).
 - 상태 확인 주소 `/healthz`를 두고 로그인 없이 200을 돌려준다. 본문에는 상태만 싣는다(`{"status": "ok"}`). 개발환경이 이 주소로 앱이 준비됐는지 보고, 없거나 200이 아니면 앱 전체가 켜지지 않은 것으로 본다.
-- 로그인 없이 받는 주소는 `/healthz` 하나뿐이다. 그 밖의 모든 요청은 `x-goog-iap-jwt-assertion` 헤더의 토큰을 검증해 로그인한 사람을 정하고, 토큰이 없거나 틀리면 401로 거절한다(10번).
-  - 검증은 서명·발급자·대상(audience)·만료를 모두 확인한다. 하나도 빼지 않는다.
+- 로그인 없이 받는 주소는 `/healthz` 하나뿐이다. 그 밖의 모든 요청은 `x-goog-iap-jwt-assertion` 헤더의 토큰이 없으면 401로 거절한다(10번).
+  - 토큰 검증은 앱허브가 하므로 앱에 검증 코드를 따로 만들지 않는다. 로그인한 사람은 앱 저장소의 `GET-ME.md` 방법으로만 정하고, 확인하지 못하면 요청을 처리하지 않는다. 토큰을 직접 풀어 나온 값으로 사용자를 정하거나 권한을 판단하지 않는다. 이 방식은 앱이 앱허브(회사 계정 로그인)를 거쳐서만 접속된다는 전제 위에 있다. 바로 접속할 길이 있으면 아무 토큰 값이나 통과하므로 따로 연 주소·포트를 두지 않는다.
   - 요청이 `127.0.0.1`에서 왔다는 것이나 다른 `x-goog-…` 헤더만으로 믿지 않는다.
-  - 검증 함수는 `core/security.py`(PY-3)에 두고 모든 라우터가 `Depends`로 쓴다. `/healthz`와 앞부분이 같은 주소, API 문서 화면(PY-5), 관리용 주소까지 로그인 없이 열지 않는다.
+  - 로그인 확인과 권한 확인 함수는 `core/security.py`(PY-3)에 두고 모든 라우터가 `Depends`로 쓴다. `/healthz`와 앞부분이 같은 주소, API 문서 화면(PY-5), 관리용 주소까지 로그인 없이 열지 않는다.
 - DB 접속 정보와 DB 구조 적용(`alembic upgrade head && …`)은 백엔드에만 둔다. 적용 명령은 `backend/Procfile`의 `web:` 줄에 붙인다. 화면은 DB에 접근하지 않고 백엔드의 `/api/…`를 불러 데이터를 받는다(TS-4).
 
 ```txt
@@ -776,7 +776,7 @@ PORT=8080 uv run uvicorn app.main:app --host 0.0.0.0 --port $PORT
 
 화면과 백엔드를 나눈 앱이면 아래 문장을 쓰도록 안내한다.
 
-> 이 FastAPI 백엔드는 `backend/` 폴더에 있고 Google Buildpacks로 빌드돼. `backend/Procfile`에 `web: uvicorn <모듈>:app --host 0.0.0.0 --port ${PORT:-8081}` 한 줄을 적어 줘(DB 구조 적용이 있으면 `alembic upgrade head && ` 뒤에 이어서). 맨 위 폴더에는 `Procfile`·`pyproject.toml` 같은 앱 파일을 두지 마. API 주소는 모두 `/api/…`로 시작하게 하고, `/healthz`는 로그인 없이 200을 돌려줘. 그 밖의 요청은 `x-goog-iap-jwt-assertion` 토큰의 서명·발급자·대상·만료를 검증하고 실패하면 401로 거절해 줘. DB 코드는 백엔드에만 둬.
+> 이 FastAPI 백엔드는 `backend/` 폴더에 있고 Google Buildpacks로 빌드돼. `backend/Procfile`에 `web: uvicorn <모듈>:app --host 0.0.0.0 --port ${PORT:-8081}` 한 줄을 적어 줘(DB 구조 적용이 있으면 `alembic upgrade head && ` 뒤에 이어서). 맨 위 폴더에는 `Procfile`·`pyproject.toml` 같은 앱 파일을 두지 마. API 주소는 모두 `/api/…`로 시작하게 하고, `/healthz`는 로그인 없이 200을 돌려줘. 그 밖의 요청은 `x-goog-iap-jwt-assertion` 토큰이 없으면 401로 거절하고, 로그인한 사람은 `GET-ME.md`대로 확인해 줘. DB 코드는 백엔드에만 둬.
 
 ## Java·Kotlin + Spring Boot 규칙
 
@@ -915,10 +915,11 @@ val target = java.nio.file.Path.of(uploadDir, fileName)
   - 포트 기본값은 8081로 적는다(`server.port: ${PORT:8081}`). 개발환경은 백엔드에 `PORT`로 8081을 넣고, 내 PC에서 `PORT` 없이 켜도 화면의 기본 연결 주소(`http://127.0.0.1:8081`, TS-10)와 맞는다.
   - API 주소는 모두 `/api/…`로 시작한다(`@RequestMapping("/api/users")`). 화면은 `/api/…` 요청만 백엔드로 넘긴다(TS-10).
   - 상태 확인 주소 `/healthz`를 두고 로그인 없이 200을 돌려준다. 본문에는 상태만 싣는다. 개발환경이 이 주소로 앱이 준비됐는지 보고, 없거나 200이 아니면 앱 전체가 켜지지 않은 것으로 본다. Actuator를 쓰면 `health`를 `/healthz`로 매핑하고(`management.endpoints.web.base-path: /`, `management.endpoints.web.path-mapping.health: healthz`) 상세 정보를 끈다(`management.endpoint.health.show-details: never`). Actuator를 쓰지 않으면 `/healthz` Controller를 따로 둔다.
-  - 로그인 없이 받는 주소는 `/healthz` 하나뿐이다. Spring Security 설정에서 `/healthz`만 `permitAll()`로 열고, 그 밖의 모든 요청은 `x-goog-iap-jwt-assertion` 헤더의 토큰을 검증해 로그인한 사람을 정한다. 토큰이 없거나 틀리면 401로 거절한다(10번, JV-3).
-    - 검증은 서명·발급자·대상(audience)·만료를 모두 확인한다. 하나도 빼지 않는다.
+  - 로그인 없이 받는 주소는 `/healthz` 하나뿐이다. Spring Security 설정에서 `/healthz`만 `permitAll()`로 열고, 그 밖의 모든 요청은 `x-goog-iap-jwt-assertion` 헤더의 토큰이 없으면 401로 거절한다(10번, JV-3).
+    - 토큰 검증은 앱허브가 하므로 앱에 검증 코드를 따로 만들지 않는다. 로그인한 사람은 앱 저장소의 `GET-ME.md` 방법으로만 정하고, 확인하지 못하면 요청을 처리하지 않는다. 토큰을 직접 풀어 나온 값으로 사용자를 정하거나 권한을 판단하지 않는다.
+    - 이 방식은 앱이 앱허브(회사 계정 로그인)를 거쳐서만 접속된다는 전제 위에 있다. 바로 접속할 길이 있으면 아무 토큰 값이나 통과하므로 따로 연 주소·포트를 두지 않는다.
     - 요청이 `127.0.0.1`에서 왔다는 것이나 다른 `x-goog-…` 헤더만으로 믿지 않는다.
-    - 검증과 권한 확인은 `common/security/`(JV-2) 한 곳에 둔다. `/healthz`와 앞부분이 같은 주소, 다른 Actuator 엔드포인트(JV-3), API 문서 화면, 관리용 주소까지 로그인 없이 열지 않는다.
+    - 로그인 확인과 권한 확인은 `common/security/`(JV-2) 한 곳에 두고 모든 요청에 적용한다. `/healthz`와 앞부분이 같은 주소, 다른 Actuator 엔드포인트(JV-3), API 문서 화면, 관리용 주소까지 로그인 없이 열지 않는다.
   - DB 접속 정보와 Flyway 마이그레이션은 백엔드에만 둔다. 화면은 DB에 접근하지 않고 백엔드의 `/api/…`를 불러 데이터를 받는다(TS-4).
 
 ```yaml
@@ -938,29 +939,26 @@ management:
       show-details: never
 ```
 
-#### 앱 시작 명령 (Procfile)
+#### 앱 시작 명령 (Procfile 없이)
 
-- 앱허브에 올리는 앱은 빌드 파일이 있는 폴더(맨 위 폴더 또는 `backend/`)에 `Procfile`을 두고 `web:` 한 줄을 적는다. 화면과 백엔드를 나눈 앱의 `backend/Procfile`은 기본값을 8081로 적는다(`${PORT:-8081}`).
-
-```txt
-web: java -jar build/libs/app.jar --server.address=0.0.0.0 --server.port=${PORT:-8080}
-```
-
-- jar 이름에는 버전이 붙으므로 `app.jar`로 고정한다. 기존 앱이 Maven이면 `pom.xml`의 `<build>`에 `<finalName>app</finalName>`을 두고 `Procfile`에는 `target/app.jar`로 적는다. `build.gradle`(Groovy)이면 `bootJar { archiveFileName = 'app.jar' }`로 적는다.
+- 앱허브에 올리는 앱은 `Procfile`을 만들지 않는다. 개발환경(Google Buildpacks)이 빌드에서 나온 jar 가운데 실행할 수 있는 것(매니페스트에 `Main-Class`가 있는 것)을 찾아 `java -jar`로 켠다. 이미 `Procfile`이 있는 앱은 그대로 둬도 된다(그 `web:` 줄이 쓰인다).
+- jar 이름은 고정하지 않는다. 대신 빌드 파일이 있는 폴더(맨 위 폴더 또는 `backend/`)에서 실행할 수 있는 jar가 하나만 나오게 한다. 둘 이상이면 빌더가 오류를 낸다. 함께 나오는 `-plain.jar`는 `Main-Class`가 없어 세지 않는다. 여러 모듈 Gradle 프로젝트에서 모듈마다 실행할 수 있는 jar가 나와도 빌더가 오류를 내므로, 실행할 모듈 하나만 `bootJar`를 만든다.
+- 포트는 위처럼 `server.port: ${PORT:8080}`(`backend/`는 `${PORT:8081}`)으로 받는다.
+- `application.yml`에 `server.address`를 적지 않는다. `127.0.0.1`로 적으면 배포한 앱에 접속되지 않는다. 내 PC에서는 다른 PC가 접속하지 못하게 `bootRun`에만 준다(`build.gradle`(Groovy)이면 `tasks.named('bootRun') { systemProperty 'server.address', '127.0.0.1' }`).
 
 ```kotlin
 // build.gradle.kts
-tasks.bootJar { archiveFileName = "app.jar" }
+tasks.bootRun { systemProperty("server.address", "127.0.0.1") }
 ```
 
 - `gradlew`는 실행 권한까지 커밋한다. Windows에서는 `git update-index --chmod=+x gradlew`로 준다. `.gitignore`가 `gradle/wrapper/gradle-wrapper.jar`를 빼지 않는지 확인한다.
-- Flyway는 앱이 켜지며 적용하므로 `Procfile`에 구조 적용 명령을 붙이지 않는다.
+- Flyway는 앱이 켜지며 적용하므로 구조 적용 명령을 따로 두지 않는다.
 
 #### AI 코딩 도구에 알려 줄 문장
 
 사용자가 AI 코딩 도구에 Spring Boot 앱의 실행·배포 설정을 요청하면 아래 문장을 쓰도록 안내한다.
 
-> 이 Spring Boot 앱은 Google Buildpacks로 빌드돼. 빌드 파일이 있는 폴더에 `Procfile`을 만들고 `web: java -jar build/libs/app.jar --server.address=0.0.0.0 --server.port=${PORT:-8080}` 한 줄을 적어 줘(`backend/Procfile`이면 기본값은 8081, Maven이면 `target/app.jar`). jar 이름은 빌드 파일에서 `app.jar`로 고정하고, `gradlew`는 실행 권한까지 커밋해 줘. 포트는 숫자로 고정하지 말고 `application.yml`에 `server.port: ${PORT:8080}`으로 받아 줘. 화면과 백엔드를 나눈 앱이면 백엔드는 `backend/` 폴더에 두고 `server.port: ${PORT:8081}`로 받아. API 주소는 모두 `/api/…`로 시작하게 하고, `/healthz`는 로그인 없이 200을 돌려줘(Actuator면 health를 `/healthz`로 매핑하고 상세 정보는 꺼). Spring Security에서 `/healthz`만 열고, 그 밖의 요청은 `x-goog-iap-jwt-assertion` 토큰의 서명·발급자·대상·만료를 검증하고 실패하면 401로 거절해 줘.
+> 이 Spring Boot 앱은 Google Buildpacks로 빌드돼. `Procfile`은 만들지 말고, 실행할 수 있는 jar가 하나만 나오게 해 줘. `gradlew`는 실행 권한까지 커밋해 줘. 포트는 숫자로 고정하지 말고 `application.yml`에 `server.port: ${PORT:8080}`으로 받아 줘. `server.address`는 `application.yml`에 적지 말고 `bootRun`에서만 `127.0.0.1`로 줘. 화면과 백엔드를 나눈 앱이면 백엔드는 `backend/` 폴더에 두고 `server.port: ${PORT:8081}`로 받아. API 주소는 모두 `/api/…`로 시작하게 하고, `/healthz`는 로그인 없이 200을 돌려줘(Actuator면 health를 `/healthz`로 매핑하고 상세 정보는 꺼). Spring Security에서 `/healthz`만 열고, 그 밖의 요청은 `x-goog-iap-jwt-assertion` 토큰이 없으면 401로 거절하고, 로그인한 사람은 `GET-ME.md`대로 확인해 줘.
 
 ## AX 검사 절차
 
