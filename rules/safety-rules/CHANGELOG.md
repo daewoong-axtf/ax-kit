@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.2.0](https://github.com/daewoong-axtf/ax-kit/compare/safety-rules-v5.1.0...safety-rules-v5.2.0) (2026-12-24)
+
+
+### 새로 추가된 기능
+
+* **safety-rules:** Spring Boot는 Procfile 없이 켜고, 앱허브 앱은 로그인 토큰을 직접 검증하지 않는다 ([#99](https://github.com/daewoong-axtf/ax-kit/issues/99)) ([8b6dd2c](https://github.com/daewoong-axtf/ax-kit/commit/8b6dd2c8619d02f23017fef6d3e8ddc5566ff46a))
+
 ## [5.1.0](https://github.com/daewoong-axtf/ax-kit/compare/safety-rules-v5.0.0...safety-rules-v5.1.0) (2026-12-24)
 
 
