@@ -4,7 +4,7 @@ Java·Kotlin 백엔드 코드와 Spring Boot가 제공하는 Thymeleaf 화면에
 
 ## JV-1. 버전과 도구
 
-- Java 25 LTS 또는 Kotlin 2.4를 쓴다. 한 모듈 안에서 두 언어를 섞지 않는다. 언어는 템플릿이나 기존 코드를 따르고, 둘 다 없으면 Java를 쓴다.
+- Java 25 LTS 또는 Kotlin 2.4를 쓴다. 한 모듈 안에서 두 언어를 섞지 않는다. 언어는 템플릿이나 기존 코드를 따르고, 둘 다 없으면 사용자가 말한 언어를 쓴다. 말하지 않았으면 Java를 쓴다.
 - JDK 배포처는 템플릿을 따르고, 없으면 Eclipse Temurin을 쓴다. Spring Boot는 지원 중인 최신 안정 버전을 spring.io에서 확인해 고정한다.
 - 빌드는 Gradle Kotlin DSL(`build.gradle.kts`)과 Gradle Wrapper(`gradlew`, `gradle/wrapper/`)를 쓰고 커밋한다. 새 프로젝트에 Maven을 쓰지 않는다. 기존 Maven 프로젝트는 전환을 제안한다.
 - Java 버전은 toolchain(`JavaLanguageVersion.of(25)`)으로, Kotlin 버전은 Kotlin 플러그인 버전으로 고정한다.
