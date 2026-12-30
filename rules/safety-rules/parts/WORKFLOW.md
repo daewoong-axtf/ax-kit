@@ -28,6 +28,7 @@
 | SQLite를 쓴 흔적을 발견함(`sqlite3`·`better-sqlite3`·`sqlite-jdbc` 등 패키지, `.db`·`.sqlite` 파일, `sqlite:` 연결 문자열) · SQLite를 쓰는 앱의 DB를 PostgreSQL로 바꿔 달라는 요청 | `MIGRATE-SQLITE.md` | SQLite를 PostgreSQL로 옮기기(찾기, 계획 확인, 내 PC의 PostgreSQL 준비, 스키마·데이터 옮기기, 확인) |
 | MySQL·MariaDB를 쓴 흔적을 발견함(`mysql2`·`mysqlclient`·`PyMySQL`·`mysql-connector-j`·`mariadb-java-client` 등 패키지, `mysql:`·`mariadb:` 연결 문자열, ORM의 MySQL 방언) · MySQL·MariaDB를 쓰는 앱의 DB를 PostgreSQL로 바꿔 달라는 요청 | `MIGRATE-MYSQL.md` | MySQL·MariaDB를 PostgreSQL로 옮기기(찾기, 계획 확인, 내 PC의 PostgreSQL 준비, 스키마·쿼리·데이터 옮기기, 확인) |
 | MongoDB를 쓴 흔적을 발견함(`mongodb`·`mongoose`·`pymongo`·Spring Data MongoDB 등 패키지, `mongodb:`·`mongodb+srv:` 연결 문자열) · MongoDB를 쓰는 앱의 DB를 PostgreSQL로 바꿔 달라는 요청 | `MIGRATE-MONGODB.md` | MongoDB를 PostgreSQL로 옮기기(찾기, 계획 확인, 내 PC의 PostgreSQL 준비, 컬렉션을 표로 바꾸기, 코드·데이터 옮기기, 확인) |
+| 이미 Java로 만든 앱의 Java 버전을 올림 · Java와 Gradle 버전이 맞지 않아 빌드나 배포가 실패함 | `STACK-JV.md` | Java 버전 올리기(JV-11) — Gradle, 플러그인, `project.toml`을 함께 맞추기 |
 | 코드를 읽거나 쓴다("스택 판별"로 정한 스택마다) | `STACK-TS.md` · `STACK-PY.md` · `STACK-JV.md` | TS 규칙 · PY 규칙 · JV 규칙 |
 
 ## 이런 규칙을 정한 이유

@@ -43,7 +43,7 @@ rules/safety-rules/
     COMMIT.md                 늘 읽음. 커밋 규칙
     STACK-TS.md               코드를 다룰 때 그 스택 하나. TypeScript + React(Next.js) 규칙 (TS-1~TS-10)
     STACK-PY.md               코드를 다룰 때 그 스택 하나. Python + FastAPI 규칙 (PY-1~PY-10)
-    STACK-JV.md               코드를 다룰 때 그 스택 하나. Java·Kotlin + Spring Boot 규칙 (JV-1~JV-10)
+    STACK-JV.md               코드를 다룰 때 그 스택 하나. Java·Kotlin + Spring Boot 규칙 (JV-1~JV-11)
     AX-CHECK.md               상황별. 검사·점검 요청 등 — 채점 방법, 리포트 양식, 마이그레이션 대화, 리팩토링, 핸드오프
     REFACTOR.md               상황별. 리팩토링할 때 — 규격화와 리팩토링, 테스트가 없는 프로젝트, 코드 악취와 대응 기법
     DATABASE.md               상황별. DB를 쓰는 기능을 만들거나 고칠 때 — 내 PC의 PostgreSQL, 연결, 테이블 구조 바꾸기, 데이터 넣기

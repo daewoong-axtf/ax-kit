@@ -13,7 +13,7 @@
 | 커밋 규칙 | `COMMIT.md` | 커밋 메시지, 커밋 단위, 커밋하지 않는 것 | 항상 |
 | TypeScript + React(Next.js) 규칙 | `STACK-TS.md` | 프론트엔드의 도구·구조·아키텍처·코드 스타일(TS-1~TS-10) | 프론트엔드 코드(FastAPI + HTML, Spring Boot + Thymeleaf 구조 제외) |
 | Python + FastAPI 규칙 | `STACK-PY.md` | 백엔드의 도구·구조·아키텍처·코드 스타일(PY-1~PY-10) | Python 백엔드 코드, FastAPI가 제공하는 HTML 화면 |
-| Java·Kotlin + Spring Boot 규칙 | `STACK-JV.md` | 백엔드의 도구·구조·아키텍처·코드 스타일(JV-1~JV-10) | Java·Kotlin 백엔드 코드, Spring Boot가 제공하는 Thymeleaf 화면 |
+| Java·Kotlin + Spring Boot 규칙 | `STACK-JV.md` | 백엔드의 도구·구조·아키텍처·코드 스타일(JV-1~JV-11) | Java·Kotlin 백엔드 코드, Spring Boot가 제공하는 Thymeleaf 화면 |
 | AX 검사 절차 | `AX-CHECK.md` | 채점 방법, 리포트 양식, 검사 후 안내, 마이그레이션 대화, 리팩토링, 핸드오프 | 검사·점검·규칙 마이그레이션 요청, 새 앱 첫 기능 완성·공유 전, 리포트가 없는 기존 앱 |
 | 리팩토링 절차 | `REFACTOR.md` | 규격화와 리팩토링, 테스트가 없는 프로젝트, 코드 악취와 대응 기법 | 리팩토링·구조 변경, 표준 밖 스택 옮기기, 테스트가 없는 앱 |
 | DB 만들기와 연결 | `DATABASE.md` | 내 PC의 PostgreSQL, 연결(접속 정보, 연결 수, SSL), 테이블 구조 바꾸기, 데이터 넣기 | DB를 쓰는 기능을 만들거나 고칠 때 |
@@ -51,6 +51,7 @@
 | SQLite를 쓴 흔적을 발견함(`sqlite3`·`better-sqlite3`·`sqlite-jdbc` 등 패키지, `.db`·`.sqlite` 파일, `sqlite:` 연결 문자열) · SQLite를 쓰는 앱의 DB를 PostgreSQL로 바꿔 달라는 요청 | `MIGRATE-SQLITE.md` | SQLite를 PostgreSQL로 옮기기(찾기, 계획 확인, 내 PC의 PostgreSQL 준비, 스키마·데이터 옮기기, 확인) |
 | MySQL·MariaDB를 쓴 흔적을 발견함(`mysql2`·`mysqlclient`·`PyMySQL`·`mysql-connector-j`·`mariadb-java-client` 등 패키지, `mysql:`·`mariadb:` 연결 문자열, ORM의 MySQL 방언) · MySQL·MariaDB를 쓰는 앱의 DB를 PostgreSQL로 바꿔 달라는 요청 | `MIGRATE-MYSQL.md` | MySQL·MariaDB를 PostgreSQL로 옮기기(찾기, 계획 확인, 내 PC의 PostgreSQL 준비, 스키마·쿼리·데이터 옮기기, 확인) |
 | MongoDB를 쓴 흔적을 발견함(`mongodb`·`mongoose`·`pymongo`·Spring Data MongoDB 등 패키지, `mongodb:`·`mongodb+srv:` 연결 문자열) · MongoDB를 쓰는 앱의 DB를 PostgreSQL로 바꿔 달라는 요청 | `MIGRATE-MONGODB.md` | MongoDB를 PostgreSQL로 옮기기(찾기, 계획 확인, 내 PC의 PostgreSQL 준비, 컬렉션을 표로 바꾸기, 코드·데이터 옮기기, 확인) |
+| 이미 Java로 만든 앱의 Java 버전을 올림 · Java와 Gradle 버전이 맞지 않아 빌드나 배포가 실패함 | `STACK-JV.md` | Java 버전 올리기(JV-11) — Gradle, 플러그인, `project.toml`을 함께 맞추기 |
 | 코드를 읽거나 쓴다("스택 판별"로 정한 스택마다) | `STACK-TS.md` · `STACK-PY.md` · `STACK-JV.md` | TS 규칙 · PY 규칙 · JV 규칙 |
 
 ### 이런 규칙을 정한 이유
@@ -787,7 +788,7 @@ Java·Kotlin 백엔드 코드와 Spring Boot가 제공하는 Thymeleaf 화면에
 - Java 25 LTS 또는 Kotlin 2.4를 쓴다. 한 모듈 안에서 두 언어를 섞지 않는다. 언어는 템플릿이나 기존 코드를 따르고, 둘 다 없으면 사용자가 말한 언어를 쓴다. 말하지 않았으면 Java를 쓴다.
 - JDK 배포처는 템플릿을 따르고, 없으면 Eclipse Temurin을 쓴다. Spring Boot는 지원 중인 최신 안정 버전을 spring.io에서 확인해 고정한다.
 - 빌드는 Gradle Kotlin DSL(`build.gradle.kts`)과 Gradle Wrapper(`gradlew`, `gradle/wrapper/`)를 쓰고 커밋한다. 새 프로젝트에 Maven을 쓰지 않는다. 기존 Maven 프로젝트는 전환을 제안한다.
-- Java 버전은 toolchain(`JavaLanguageVersion.of(25)`)으로, Kotlin 버전은 Kotlin 플러그인 버전으로 고정한다.
+- Java 버전은 toolchain(`JavaLanguageVersion.of(25)`)으로, Kotlin 버전은 Kotlin 플러그인 버전으로 고정한다. 이미 있는 앱의 Java 버전을 올릴 때는 Gradle도 함께 올린다(JV-11).
 - Spring Boot가 관리하는 라이브러리는 Spring Boot 버전을 따르고 개별 버전을 덮어쓰지 않는다. 그 밖의 라이브러리는 정확한 버전으로 적는다. 버전 범위, `+`, `latest.release`를 쓰지 않는다.
 - Gradle 의존성 잠금을 켜고 `gradle.lockfile`을 커밋한다. 취약점 점검은 `osv-scanner`로 한다.
 - 포맷과 lint는 Spotless로 묶는다.
@@ -960,6 +961,22 @@ tasks.bootRun { systemProperty("server.address", "127.0.0.1") }
 
 > 이 Spring Boot 앱은 Google Buildpacks로 빌드돼. `Procfile`은 만들지 말고, 실행할 수 있는 jar가 하나만 나오게 해 줘. `gradlew`는 실행 권한까지 커밋해 줘. 포트는 숫자로 고정하지 말고 `application.yml`에 `server.port: ${PORT:8080}`으로 받아 줘. `server.address`는 `application.yml`에 적지 말고 `bootRun`에서만 `127.0.0.1`로 줘. 화면과 백엔드를 나눈 앱이면 백엔드는 `backend/` 폴더에 두고 `server.port: ${PORT:8081}`로 받아. API 주소는 모두 `/api/…`로 시작하게 하고, `/healthz`는 로그인 없이 200을 돌려줘(Actuator면 health를 `/healthz`로 매핑하고 상세 정보는 꺼). Spring Security에서 `/healthz`만 열고, 그 밖의 요청은 `x-goog-iap-jwt-assertion` 토큰이 없으면 401로 거절하고, 로그인한 사람은 `GET-ME.md`대로 확인해 줘.
 
+### JV-11. Java 버전 올리기 (Gradle도 함께)
+
+이미 Java로 만든 Gradle 앱의 Java 버전을 올릴 때 적용한다. Java만 올리고 Gradle을 그대로 두면 앱허브 배포가 실패한다(예: Java 25 + Gradle 8). 사용자가 Java만 말했어도 아래를 한 작업으로 함께 하고, 업무 기능은 바꾸지 않는다. 아래 `25`는 예시이니 대상 Java 버전으로 바꿔 쓴다.
+
+1. Gradle Wrapper를 대상 Java로 실행되는 안정 버전으로 올린다. 버전은 기억에 의존하지 말고 Gradle 공식 호환표(docs.gradle.org의 Compatibility Matrix)에서 확인한다(Java 25는 Gradle 9.1 이상인 9.x). 래퍼 파일은 직접 고치지 않고 `./gradlew wrapper --gradle-version <버전>`으로 만든다. 지금 Gradle이 대상 Java로 켜지지 않으면 이 명령만 이전 JDK로 실행한다.
+2. 빌드 파일(`build.gradle`·`build.gradle.kts`)의 toolchain을 `JavaLanguageVersion.of(25)`로 바꾼다.
+3. Gradle 9로 올리면 빌드 파일에서 버전 계산 등에 쓰는 `exec { }`를 `providers.exec { }`로 바꾼다. Gradle 9에서 없어졌다.
+4. 플러그인·라이브러리(Spring Boot, asciidoctor, Lombok, QueryDSL 등)가 대상 Java·Gradle에서 되는지 공식 문서로 확인하고, 안 되는 것만 올린다.
+5. 저장소 맨 위에 `project.toml`을 만들어 앱허브 빌드의 Java 버전을 맞춘다. 화면과 백엔드를 나눈 앱(13번)은 `backend/`에 둔다. 파일이 이미 있으면 다른 내용은 두고 이 값만 더하거나 고친다.
+   ```toml
+   [[build.env]]
+   name = "GOOGLE_RUNTIME_VERSION"
+   value = "25"
+   ```
+6. `JAVA_HOME`을 대상 Java로 두고 `./gradlew clean assemble -x test`와 `./gradlew test`를 실행해 결과를 사용자에게 보여 준다. 빌드가 성공해야 배포한다.
+
 ## AX 검사 절차
 
 이 부분은 앱이 이 규칙을 얼마나 지키는지 점수로 검사하고, 리포트를 만들고, 리포트를 바탕으로 리팩토링한 뒤 AXTF에 핸드오프하는 방법이다. 작업 방식의 "AX 검사와 핸드오프" 표에 있는 상황이 되면 처음부터 끝까지 읽고 그대로 따른다.
@@ -1104,7 +1121,7 @@ tasks.bootRun { systemProperty("server.address", "127.0.0.1") }
 - 고치는 순서:
   1. 현재 동작을 확인하는 테스트를 먼저 만든다. 테스트가 없으면 아래 "테스트가 없는 프로젝트" 순서를 따른다.
   2. 보안 규칙(1~17번) 위반을 고친다.
-  3. 버전 고정과 도구(lint·포맷·타입 검사·테스트 명령)를 스택 규칙대로 맞춘다.
+  3. 버전 고정과 도구(lint·포맷·타입 검사·테스트 명령)를 스택 규칙대로 맞춘다. Java 버전을 올리면 `STACK-JV.md`의 JV-11을 열어 Gradle도 함께 맞춘다.
   4. 아키텍처(계층 분리, 프론트엔드·백엔드 분리)를 맞춘다.
   5. 폴더 구조와 코드 스타일을 맞춘다. 포맷은 도구로 자동 적용한다.
 - 리팩토링은 동작을 바꾸지 않는다. 기능 변경과 리팩토링을 한 커밋에 섞지 않는다.

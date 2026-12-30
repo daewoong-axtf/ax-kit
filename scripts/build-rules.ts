@@ -31,7 +31,7 @@ export const PARTS = [
   },
   {
     file: 'STACK-JV.md',
-    summary: '백엔드의 도구·구조·아키텍처·코드 스타일(JV-1~JV-10)',
+    summary: '백엔드의 도구·구조·아키텍처·코드 스타일(JV-1~JV-11)',
     scope: 'Java·Kotlin 백엔드 코드, Spring Boot가 제공하는 Thymeleaf 화면',
   },
   {
