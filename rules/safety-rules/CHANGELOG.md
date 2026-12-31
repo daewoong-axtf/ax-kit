@@ -1,5 +1,12 @@
 # Changelog
 
+## [5.3.0](https://github.com/daewoong-axtf/ax-kit/compare/safety-rules-v5.2.0...safety-rules-v5.3.0) (2026-12-31)
+
+
+### 새로 추가된 기능
+
+* **safety-rules:** Java 버전을 올릴 때 Gradle도 함께 맞추는 JV-11을 더한다 ([#102](https://github.com/daewoong-axtf/ax-kit/issues/102)) ([9b4a22a](https://github.com/daewoong-axtf/ax-kit/commit/9b4a22af74ab98e26c868dfdd481e06ea6fd9e43))
+
 ## [5.2.0](https://github.com/daewoong-axtf/ax-kit/compare/safety-rules-v5.1.0...safety-rules-v5.2.0) (2026-12-24)
 
 
