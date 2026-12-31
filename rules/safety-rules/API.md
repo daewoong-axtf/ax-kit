@@ -150,7 +150,7 @@ Host: daewoong-axtf.github.io
 | `COMMIT.md` | 커밋 규칙 | 항상 |
 | `STACK-TS.md` | TypeScript + React(Next.js) 규칙 (TS-1~TS-10) | 프론트엔드 코드 |
 | `STACK-PY.md` | Python + FastAPI 규칙 (PY-1~PY-10) | Python 백엔드 코드 |
-| `STACK-JV.md` | Java·Kotlin + Spring Boot 규칙 (JV-1~JV-10) | Java·Kotlin 백엔드 코드 |
+| `STACK-JV.md` | Java·Kotlin + Spring Boot 규칙 (JV-1~JV-11) | Java·Kotlin 백엔드 코드 |
 | `AX-CHECK.md` | AX 검사 절차 — 채점 방법, 리포트 양식, 검사 후 안내, 마이그레이션 대화, 리팩토링, 핸드오프 | 검사·점검·규칙 마이그레이션 요청, 새 앱 첫 기능 완성·공유 전, 리포트가 없는 기존 앱 (3.0.0부터) |
 | `REFACTOR.md` | 리팩토링 절차 — 규격화와 리팩토링, 테스트가 없는 프로젝트, 코드 악취와 대응 기법 | 리팩토링·구조 변경, 표준 밖 스택 옮기기, 테스트가 없는 앱 (3.0.0부터) |
 | `DATABASE.md` | DB 만들기와 연결 — 내 PC의 PostgreSQL, 연결, 테이블 구조 바꾸기, 데이터 넣기 | DB를 쓰는 기능을 만들거나 고칠 때 (3.1.0에는 없고 그 뒤에 더해졌다) |
